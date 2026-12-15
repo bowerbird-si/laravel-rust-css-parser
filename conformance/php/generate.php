@@ -717,6 +717,18 @@ function applyMutation(Document $doc, array $action): void
                 }
             }
             break;
+        case 'mutate_decl_color':
+            $blocks = $doc->getAllDeclarationBlocks();
+            $decls = $blocks[(int) $action['block_index']]->getDeclarations();
+            $val = $decls[(int) $action['decl_index']]->getValue();
+            if ($val instanceof Color) {
+                $map = [];
+                foreach ($action['components'] as $pair) {
+                    $map[$pair['key']] = buildValue($pair['value']);
+                }
+                $val->setColor($map);
+            }
+            break;
         default:
             throw new RuntimeException("Unknown mutation action: {$kind}");
     }

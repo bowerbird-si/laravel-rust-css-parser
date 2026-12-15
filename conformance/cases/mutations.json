@@ -28,14 +28,21 @@
       ]
     },
     {
-      "id": "list-remove-replace-splice",
+      "id": "list-remove",
       "op": "mutate",
       "css": ".a { color: red; } .b { color: green; } .c { color: blue; }",
       "mutations": [
-        { "action": "remove_index", "index": 0 },
+        { "action": "remove_index", "index": 0 }
+      ]
+    },
+    {
+      "id": "list-replace",
+      "op": "mutate",
+      "css": ".a { color: red; } .b { color: green; } .c { color: blue; }",
+      "mutations": [
         {
           "action": "replace_index",
-          "index": 0,
+          "index": 1,
           "items": [
             {
               "type": "DeclarationBlock",
@@ -48,10 +55,17 @@
               "declarations": [{ "property": "display", "value": { "type": "String", "value": "inline" } }]
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "list-splice",
+      "op": "mutate",
+      "css": ".a { color: red; } .b { color: green; } .c { color: blue; }",
+      "mutations": [
         {
           "action": "splice",
-          "offset": 2,
+          "offset": 1,
           "length": 1,
           "items": [
             { "type": "AtRuleStatement", "name": "layer", "arguments": "utilities" }
@@ -162,7 +176,9 @@
         { "action": "mutate_at_rule", "index": 3, "vendor_keyframe": "-webkit-keyframes", "animation_name": "new-anim" },
         { "action": "mutate_first_size", "size": 24, "unit": "rem" },
         {
-          "action": "mutate_first_color",
+          "action": "mutate_decl_color",
+          "block_index": 0,
+          "decl_index": 1,
           "components": [
             { "key": "r", "value": { "type": "Size", "size": 0, "unit": null, "is_color_component": true } },
             { "key": "g", "value": { "type": "Size", "size": 128, "unit": null, "is_color_component": true } },
