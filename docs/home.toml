@@ -1,0 +1,79 @@
+tagline = "Rust port of sabberworm/php-css-parser: CSS parser, AST, mutation, and OutputFormat renderer."
+lead = "Parses CSS stylesheets in lenient and strict modes into a typed AST covering selectors with specificity, declarations, at-rules, values, colors, calc expressions, and comments. Mutates rules and renders compact, pretty, or custom CSS with bounded input, depth, and node limits. Verified against 112 PHP-generated fixtures."
+install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-css-parser laravel-rust-css-parser"
+
+[[feature]]
+title = "Lenient and strict CSS parser"
+text = "Matches sabberworm/php-css-parser v9.5.0 across lenient recovery, strict ParseError line numbers, @charset decoding, escapes, and multibyte settings."
+
+[[feature]]
+title = "Typed AST and selector specificity"
+text = "Inspects and mutates Document, DeclarationBlock, RuleSet, AtRuleBlockList, AtRuleSet, AtRuleStatement, KeyFrame, Charset, Import, CssNamespace, and SpecificityCalculator."
+
+[[feature]]
+title = "Colors, sizes, functions, and calc"
+text = "Supports hex (#rgb/#rgba/#rrggbb/#rrggbbaa), CSS Color 4 modern rgb/hsl syntax with none and var(), all 28 size units, calc(), LineName, and unicode-range values."
+
+[[feature]]
+title = "OutputFormat presets and hooks"
+text = "Renders with create(), create_compact(), create_pretty(), or custom spacing, indentation, quoting, RGB hex shortening, comments, and content hooks."
+
+[[feature]]
+title = "Bounded untrusted CSS parsing"
+text = "Enforces ParserLimits on input size, nesting depth, total AST nodes, and values per declaration. Never fetches @import or url() targets."
+
+[[feature]]
+title = "Framework-free core plus Laravel 0.3 adapter"
+text = "Use laravel-rust-css-parser-core standalone or register CssParserServiceProvider for typed CSS_PARSER_* config and container-bound CssParserService."
+
+[[example]]
+title = "Parse, mutate, and render CSS"
+text = "Parse a stylesheet, inspect high-specificity selectors, append a declaration, and render compact CSS."
+lang = "rust"
+code = """
+use laravel_rust_css_parser::{Declaration, OutputFormat, Size, Value, parse};
+
+fn transform_css() -> Result<String, Box<dyn std::error::Error>> {
+    let mut doc = parse(".card > .title { color: #336699; margin: 0 8px; }")?;
+    if let Some(block) = doc.all_declaration_blocks_mut().first_mut() {
+        let mut padding = Declaration::new("padding", None, None);
+        padding.set_value(Some(Value::Size(Size::new(12.0, Some("px".into()), false, None))));
+        block.add_declaration(padding, None);
+    }
+    Ok(doc.render(&OutputFormat::create_compact())?)
+}
+"""
+
+[[example]]
+title = "Parse untrusted CSS with strict bounds"
+text = "Enforce strict syntax errors and tight resource limits on untrusted stylesheets."
+lang = "rust"
+code = """
+use laravel_rust_css_parser::{Document, ParseError, Parser, ParserLimits, Settings};
+
+fn parse_untrusted(css: &str) -> Result<Document, ParseError> {
+    let limits = ParserLimits::new()
+        .with_max_input_bytes(64 * 1024)
+        .with_max_nesting_depth(16)
+        .with_max_nodes(10_000);
+    let settings = Settings::create().be_strict().with_limits(limits);
+    Parser::new(css, settings).parse()
+}
+"""
+
+[[example]]
+title = "Register CssParserServiceProvider in Laravel"
+text = "Discover CSS_PARSER_* environment settings and bind CssParserService as a singleton."
+lang = "rust"
+code = """
+use laravel::Application;
+use laravel_rust_css_parser::CssParserServiceProvider;
+
+fn create_app() -> Application {
+    Application::configure()
+        .with_providers(|providers| {
+            providers.add(CssParserServiceProvider::new());
+        })
+        .create()
+}
+"""

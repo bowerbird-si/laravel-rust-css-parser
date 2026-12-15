@@ -8,4 +8,19 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ### Added
 
-- The package scaffold.
+- Framework-free `laravel-rust-css-parser-core` crate porting `sabberworm/php-css-parser` v9.5.0:
+  lenient and strict CSS parsing, charset decoding (`Parser::from_bytes`), CSS escapes, comments,
+  full document AST (`Document`, `DeclarationBlock`, `RuleSet`, `AtRuleBlockList`, `AtRuleSet`,
+  `AtRuleStatement`, `KeyFrame`, `Charset`, `Import`, `CssNamespace`, `Declaration`), selector
+  parsing and specificity (`Selector`, `CompoundSelector`, `Combinator`, `SpecificityCalculator`),
+  typed CSS values (`Size`, `Color`, `CssString`, `CssUrl`, `CssFunction`, `CalcFunction`,
+  `RuleValueList`, `CalcRuleValueList`, `LineName`, unicode ranges), AST mutations, and
+  `OutputFormat` rendering (`create`, `create_compact`, `create_pretty`, and custom options).
+- Laravel for Rust 0.3 adapter crate (`laravel-rust-css-parser`) with `CssParserConfig`
+  (`CSS_PARSER_*` environment settings), `CssParserService`, and `CssParserServiceProvider`.
+- Bounded `ParserLimits` (`max_input_bytes`, `max_nesting_depth`, `max_nodes`,
+  `max_values_per_declaration`) enforced on untrusted CSS without fetching `@import` or `url()`
+  targets, plus libFuzzer targets (`parse_css`, `parse_selector`) and threat model.
+- PHP parity oracle pinning `sabberworm/php-css-parser` v9.5.0 on PHP 8.5 with 112 conformance
+  fixtures covering all 38 abilities in `parity.toml`.
+- User documentation under `docs/` and compiled `quickstart` example.
