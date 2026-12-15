@@ -12,6 +12,7 @@
         {
             "id": "empty-document",
             "op": "parse",
+            "css": "",
             "out": {
                 "ok": true,
                 "ast": {
@@ -30,6 +31,7 @@
         {
             "id": "whitespace-only",
             "op": "parse",
+            "css": "   \n\t\r\n  ",
             "out": {
                 "ok": true,
                 "ast": {
@@ -48,6 +50,7 @@
         {
             "id": "basic-declaration-block",
             "op": "parse",
+            "css": "body {\n  color: #336699;\n  margin: 0;\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -155,6 +158,7 @@
         {
             "id": "multiple-selectors-and-combinators",
             "op": "parse",
+            "css": "main > section + article ~ aside, .card .title {\n  display: block;\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -253,6 +257,7 @@
         {
             "id": "important-flag-and-casing",
             "op": "parse",
+            "css": ".alert {\n  color: red !important;\n  background: white ! IMPORTANT;\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -316,6 +321,7 @@
         {
             "id": "custom-properties-preserve-case",
             "op": "parse",
+            "css": ":root {\n  --BrandPrimary: #112233;\n  COLOR: var(--BrandPrimary);\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -426,6 +432,7 @@
         {
             "id": "multiple-semicolons-and-no-trailing-semicolon",
             "op": "parse",
+            "css": ".box { ;; width: 10px;; height: 20px }",
             "out": {
                 "ok": true,
                 "ast": {
@@ -499,6 +506,7 @@
         {
             "id": "duplicate-properties-preserve-order",
             "op": "parse",
+            "css": ".btn {\n  background-color: #112233;\n  background-color: rgba(17, 34, 51, 0.8);\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -652,6 +660,8 @@
         {
             "id": "custom-start-line-number",
             "op": "parse",
+            "css": ".hero {\n  padding: 16px;\n}\n",
+            "line_number": 42,
             "out": {
                 "ok": true,
                 "ast": {
@@ -708,6 +718,7 @@
         {
             "id": "identifier-and-string-escapes",
             "op": "parse",
+            "css": ".icon\\:home {\n  content: \"\\00e9 \\20AC \\\"quoted\\\" \\\\slash\";\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -760,6 +771,7 @@
         {
             "id": "identifier-escaped-punctuation",
             "op": "parse",
+            "css": ".a {\n  prop\\:name: foo\\:bar;\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -811,6 +823,7 @@
         {
             "id": "charset-utf8-valid",
             "op": "parse",
+            "css": "@charset \"utf-8\";\n.title { content: \"café\"; }\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -869,6 +882,10 @@
         {
             "id": "charset-after-rule-lenient",
             "op": "parse",
+            "css": "body { color: black; }\n@charset \"utf-8\";\n",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -920,6 +937,10 @@
         {
             "id": "charset-after-rule-strict",
             "op": "parse",
+            "css": "body { color: black; }\n@charset \"utf-8\";\n",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedTokenException",
@@ -930,6 +951,10 @@
         {
             "id": "charset-in-block-lenient",
             "op": "parse",
+            "css": "@media screen {\n  @charset \"utf-8\";\n  body { color: black; }\n}\n",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -990,6 +1015,10 @@
         {
             "id": "charset-in-block-strict",
             "op": "parse",
+            "css": "@media screen {\n  @charset \"utf-8\";\n  body { color: black; }\n}\n",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedTokenException",
@@ -1000,6 +1029,10 @@
         {
             "id": "multibyte-disabled-ascii",
             "op": "parse",
+            "css": ".card { width: 100px; color: #abcdef; }",
+            "settings": {
+                "multibyte": false
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -1107,6 +1140,10 @@
         {
             "id": "multibyte-enabled-unicode",
             "op": "parse",
+            "css": ".données { content: \"Résumé — 日本語\"; }",
+            "settings": {
+                "multibyte": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -1159,6 +1196,10 @@
         {
             "id": "default-charset-setting",
             "op": "parse",
+            "css": ".note { content: \"\\0041\"; }",
+            "settings": {
+                "default_charset": "utf-8"
+            },
             "out": {
                 "ok": true,
                 "ast": {

@@ -748,10 +748,7 @@ foreach ($caseFiles as $caseFile) {
     foreach ($decoded['cases'] as $case) {
         $id = (string) $case['id'];
         $op = (string) $case['op'];
-        $entry = [
-            'id' => $id,
-            'op' => $op,
-        ];
+        $entry = $case;
 
         if ($op === 'parse') {
             $css = isset($case['css_base64'])

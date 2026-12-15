@@ -12,6 +12,7 @@
         {
             "id": "comments-every-position",
             "op": "parse",
+            "css": "/* doc lead */\n.a /* sel comment */ > .b {\n  /* decl lead */\n  color /* before colon */ : #112233;\n  /* second decl */ margin: 4px;\n}\n/* trailing doc */\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -162,6 +163,7 @@
         {
             "id": "comments-on-at-rules",
             "op": "parse",
+            "css": "/* charset note */ @charset \"utf-8\";\n/* import note */ @import url(\"https://example.com/a.css\");\n/* ns note */ @namespace \"https://example.com/ns\";\n/* layer note */ @layer base;\n/* media note */ @media screen {\n  /* inner */\n  .x { color: red; }\n}\n",
             "out": {
                 "ok": true,
                 "ast": {
@@ -297,6 +299,10 @@
         {
             "id": "unclosed-comment-lenient",
             "op": "parse",
+            "css": ".a { color: red; } /* unclosed",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -348,6 +354,10 @@
         {
             "id": "unclosed-comment-strict",
             "op": "parse",
+            "css": ".a { color: red; } /* unclosed",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedEOFException",
@@ -358,6 +368,10 @@
         {
             "id": "stray-closing-brace-lenient",
             "op": "parse",
+            "css": "} .a { color: red; } }",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -409,6 +423,10 @@
         {
             "id": "stray-closing-brace-strict",
             "op": "parse",
+            "css": "} .a { color: red; }",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "SourceException",
@@ -419,6 +437,10 @@
         {
             "id": "unclosed-media-block-lenient",
             "op": "parse",
+            "css": "@media screen { .a { color: red; }",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -479,6 +501,10 @@
         {
             "id": "unclosed-media-block-strict",
             "op": "parse",
+            "css": "@media screen { .a { color: red; }",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "SourceException",
@@ -489,6 +515,10 @@
         {
             "id": "invalid-declaration-recovery-lenient",
             "op": "parse",
+            "css": ".a {\n  color:;\n  broken-no-colon\n  margin: 8px;\n}\n",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -527,6 +557,10 @@
         {
             "id": "empty-declaration-value-strict",
             "op": "parse",
+            "css": ".a { color:; }",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedTokenException",
@@ -537,6 +571,10 @@
         {
             "id": "invalid-selector-recovery-lenient",
             "op": "parse",
+            "css": "div[unclosed( { color: red; } .ok { color: blue; }",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -588,6 +626,10 @@
         {
             "id": "invalid-selector-strict",
             "op": "parse",
+            "css": "div) { color: red; }",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedTokenException",
@@ -598,6 +640,10 @@
         {
             "id": "unclosed-string-strict",
             "op": "parse",
+            "css": ".a { content: \"unterminated; }",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedEOFException",
@@ -608,6 +654,10 @@
         {
             "id": "unclosed-declaration-block-lenient",
             "op": "parse",
+            "css": ".a { color: red",
+            "settings": {
+                "lenient": true
+            },
             "out": {
                 "ok": true,
                 "ast": {
@@ -659,6 +709,10 @@
         {
             "id": "unclosed-declaration-block-strict",
             "op": "parse",
+            "css": ".a { color: red",
+            "settings": {
+                "lenient": false
+            },
             "out": {
                 "ok": false,
                 "error_class": "UnexpectedEOFException",
