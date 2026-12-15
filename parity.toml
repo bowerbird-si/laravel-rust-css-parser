@@ -27,7 +27,7 @@ count = 112
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
 # ---------------------------------------------------------------------------
@@ -37,41 +37,74 @@ verified = 2026-12-15
 [[ability]]
 id = "parser.parse"
 upstream = "Parser::__construct($text, ?Settings $parserSettings = null, int $lineNumber = 1) / Parser::parse(): Document"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#basic-declaration-block",
+]
 
 [[ability]]
 id = "parser.settings.lenient"
 upstream = "Settings::withLenientParsing(bool $usesLenientParsing = true)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_comments_and_strict",
+  "conformance/cases/comments_and_strict.json#invalid-declaration-recovery-lenient",
+  "conformance/cases/comments_and_strict.json#stray-closing-brace-lenient",
+]
 
 [[ability]]
 id = "parser.settings.strict"
 upstream = "Settings::beStrict() / Settings::withLenientParsing(false)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_comments_and_strict",
+  "conformance/cases/comments_and_strict.json#stray-closing-brace-strict",
+  "conformance/cases/comments_and_strict.json#unclosed-media-block-strict",
+]
 
 [[ability]]
 id = "parser.settings.default_charset"
 upstream = "Settings::withDefaultCharset(string $defaultCharset)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "crates/laravel-rust-css-parser-core/tests/security.rs::from_bytes_decodes_latin1_declared_charset",
+  "conformance/cases/parse_core.json#default-charset-setting",
+]
 
 [[ability]]
 id = "parser.settings.multibyte"
 upstream = "Settings::withMultibyteSupport(bool $multibyteSupport = true)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#multibyte-disabled-ascii",
+  "conformance/cases/parse_core.json#multibyte-enabled-unicode",
+]
 
 [[ability]]
 id = "parser.escapes"
 upstream = "CSS identifier and string escape decoding (\\hhhhhh, escaped punctuation)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#identifier-and-string-escapes",
+  "conformance/cases/parse_core.json#identifier-escaped-punctuation",
+]
 
 [[ability]]
 id = "parser.line_numbers"
 upstream = "Positionable::getLineNumber(), getColumnNumber(), setPosition()"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#custom-start-line-number",
+]
 
 # ---------------------------------------------------------------------------
 # Document, CSSList & Block Queries
@@ -80,31 +113,61 @@ status = "planned"
 [[ability]]
 id = "list.document"
 upstream = "Document::parse(), Document::render(?OutputFormat = null), Document::isRootList()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#empty-document",
+  "conformance/cases/parse_core.json#basic-declaration-block",
+]
 
 [[ability]]
 id = "list.contents"
 upstream = "CSSList::getContents(), setContents(), prepend(), append(), splice(), insertBefore(), remove(), replace()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "conformance/cases/mutations.json#list-append-prepend-insert-before",
+  "conformance/cases/mutations.json#list-remove",
+  "conformance/cases/mutations.json#list-replace",
+  "conformance/cases/mutations.json#list-splice",
+]
 
 [[ability]]
 id = "list.remove_by_selector"
 upstream = "CSSList::removeDeclarationBlockBySelector($selectors, bool $removeAll = false)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "conformance/cases/mutations.json#list-remove-by-selector-single-and-all",
+  "conformance/cases/mutations.json#list-remove-by-selector-all",
+]
 
 [[ability]]
 id = "list.block_queries"
 upstream = "CSSBlockList::getAllDeclarationBlocks(), getAllRuleSets(), getAllValues()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
+  "conformance/cases/selectors_and_queries.json#query-all-declaration-blocks",
+  "conformance/cases/selectors_and_queries.json#query-all-rule-sets",
+  "conformance/cases/selectors_and_queries.json#query-all-values-default",
+  "conformance/cases/selectors_and_queries.json#query-all-values-with-pattern-and-functions",
+]
 
 [[ability]]
 id = "list.selectors_by_specificity"
 upstream = "Document::getSelectorsBySpecificity(?string $specificitySearch = null)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
+  "conformance/cases/selectors_and_queries.json#doc-specificity-all",
+  "conformance/cases/selectors_and_queries.json#doc-specificity-gte",
+  "conformance/cases/selectors_and_queries.json#doc-specificity-lt",
+]
 
 # ---------------------------------------------------------------------------
 # At-Rules
@@ -113,42 +176,79 @@ core = true
 [[ability]]
 id = "at_rule.charset"
 upstream = "Charset (@charset), getCharset(), setCharset(), atRuleName(), atRuleArgs()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/parse_core.json#charset-utf8-valid",
+  "conformance/cases/parse_core.json#charset-after-rule-strict",
+  "conformance/cases/parse_core.json#charset-in-block-strict",
+]
 
 [[ability]]
 id = "at_rule.import"
 upstream = "Import (@import), getLocation(), setLocation(), getMediaQuery(), atRuleName(), atRuleArgs()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "crates/laravel-rust-css-parser-core/tests/security.rs::import_and_url_are_pure_data_never_fetched",
+  "conformance/cases/at_rules.json#import-url-no-media",
+  "conformance/cases/at_rules.json#import-string-with-media",
+]
 
 [[ability]]
 id = "at_rule.namespace"
 upstream = "CSSNamespace (@namespace), getUrl(), setUrl(), getPrefix(), setPrefix(), atRuleName(), atRuleArgs()"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "conformance/cases/at_rules.json#namespace-default-string",
+  "conformance/cases/at_rules.json#namespace-prefixed-url",
+]
 
 [[ability]]
 id = "at_rule.keyframes"
 upstream = "KeyFrame (@keyframes / vendor-prefixed), getVendorKeyFrame(), setVendorKeyFrame(), getAnimationName(), setAnimationName()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "conformance/cases/at_rules.json#keyframes-standard",
+  "conformance/cases/at_rules.json#keyframes-vendor-prefixed",
+]
 
 [[ability]]
 id = "at_rule.block_list"
 upstream = "AtRuleBlockList (@media, @supports, @container, @layer, @scope, @starting-style, @document, @region-style, @font-feature-values)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "conformance/cases/at_rules.json#media-nested-blocks",
+  "conformance/cases/at_rules.json#container-and-scope-and-starting-style",
+  "conformance/cases/at_rules.json#document-and-region-style-and-font-feature-values",
+]
 
 [[ability]]
 id = "at_rule.set"
 upstream = "AtRuleSet (@font-face, @page, unknown block at-rules with declarations)"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "conformance/cases/at_rules.json#font-face-and-page-at-rule-sets",
+  "conformance/cases/at_rules.json#unknown-at-rule-statement-and-set",
+]
 
 [[ability]]
 id = "at_rule.statement"
 upstream = "AtRuleStatement (semicolon-terminated at-rules such as @layer reset, base;)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
+  "conformance/cases/at_rules.json#layer-statement-and-block",
+]
 
 # ---------------------------------------------------------------------------
 # RuleSets, DeclarationBlocks & Declarations
@@ -157,20 +257,38 @@ status = "planned"
 [[ability]]
 id = "ruleset.declaration_block"
 upstream = "DeclarationBlock::getSelectors(), setSelectors(), removeSelector(), getRuleSet(), render()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "conformance/cases/mutations.json#block-set-and-remove-selectors",
+  "conformance/cases/output_format.json#format-empty-selector-throws-output-exception",
+]
 
 [[ability]]
 id = "ruleset.declarations"
 upstream = "RuleSet / DeclarationList: addDeclaration(), getDeclarations(), setDeclarations(), getDeclarationsAssociative(), removeDeclaration(), removeMatchingDeclarations(), removeAllDeclarations()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
+  "conformance/cases/mutations.json#ruleset-add-declaration-before-sibling",
+  "conformance/cases/mutations.json#ruleset-remove-matching-and-single-declaration",
+  "conformance/cases/selectors_and_queries.json#query-declarations-prefix-and-associative",
+]
 
 [[ability]]
 id = "declaration.parse_and_mutate"
 upstream = "Declaration: getPropertyName(), setPropertyName(), getValue(), setValue(), addValue(), getIsImportant(), setIsImportant()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
+  "conformance/cases/mutations.json#declaration-mutate-property-value-add-value-important",
+  "conformance/cases/parse_core.json#custom-properties-preserve-case",
+]
 
 # ---------------------------------------------------------------------------
 # Selectors & Specificity
@@ -179,14 +297,25 @@ core = true
 [[ability]]
 id = "selector.parse_and_validate"
 upstream = "Selector, KeyframeSelector, CompoundSelector, Combinator: parse, validate, getComponents(), setComponents(), render()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
+  "conformance/cases/selectors_and_queries.json#selector-combinators-and-not",
+  "conformance/cases/selectors_and_queries.json#selector-escaped-colon-and-quotes",
+  "conformance/cases/selectors_and_queries.json#selector-keyframe-percentage",
+]
 
 [[ability]]
 id = "selector.specificity"
 upstream = "Selector::getSpecificity(), CompoundSelector::getSpecificity(), Combinator::getSpecificity(), SpecificityCalculator::calculate()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
+  "conformance/cases/selectors_and_queries.json#selector-id-class-attr-pseudo",
+  "conformance/cases/selectors_and_queries.json#selector-simple-element",
+]
 
 # ---------------------------------------------------------------------------
 # Values
@@ -195,54 +324,102 @@ core = true
 [[ability]]
 id = "value.size"
 upstream = "Size: numeric/unit parsing, getSize(), setSize(), getUnit(), setUnit(), isColorComponent(), isSize(), isRelative(), render()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#sizes-absolute-units",
+  "conformance/cases/values.json#sizes-relative-and-non-size-units",
+  "conformance/cases/values.json#sizes-scientific-and-large",
+]
 
 [[ability]]
 id = "value.color"
 upstream = "Color: hex (#rgb/#rgba/#rrggbb/#rrggbbaa), rgb/rgba/hsl/hsla (legacy & CSS Color 4 modern syntax, none, var fallback), getColor(), setColor(), getColorDescription()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
+  "conformance/cases/values.json#colors-hex-variants",
+  "conformance/cases/values.json#colors-modern-syntax-and-none",
+  "conformance/cases/values.json#colors-with-var-function",
+]
 
 [[ability]]
 id = "value.string"
 upstream = "CSSString: quoted & unquoted parsing, getString(), setString(), escaped rendering"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#strings-and-urls",
+]
 
 [[ability]]
 id = "value.url"
 upstream = "URL: url(...) parsing, getURL(), setURL(), quoted rendering"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "crates/laravel-rust-css-parser-core/tests/security.rs::import_and_url_are_pure_data_never_fetched",
+  "conformance/cases/values.json#strings-and-urls",
+]
 
 [[ability]]
 id = "value.function"
 upstream = "CSSFunction: getName(), setName(), getArguments(), =/space/, delimiters, lenient progid: filters"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#functions-and-operators",
+  "conformance/cases/values.json#microsoft-filter-lenient",
+  "conformance/cases/values.json#microsoft-filter-strict",
+]
 
 [[ability]]
 id = "value.calc"
 upstream = "CalcFunction & CalcRuleValueList: nested calc() arithmetic and operator whitespace validation"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#calc-basic-and-nested",
+  "conformance/cases/values.json#calc-missing-spaces-strict",
+  "conformance/cases/values.json#calc-invalid-operator-strict",
+]
 
 [[ability]]
 id = "value.list"
 upstream = "ValueList & RuleValueList: component/separator mutation and property-specific delimiter precedence"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#value-list-precedence-font-src-default",
+]
 
 [[ability]]
 id = "value.line_name"
 upstream = "LineName: CSS Grid [name ...] line name lists in strict and lenient modes"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#grid-line-names-valid",
+  "conformance/cases/values.json#grid-line-names-empty-lenient",
+  "conformance/cases/values.json#grid-line-names-empty-strict",
+]
 
 [[ability]]
 id = "value.unicode_range"
 upstream = "Unicode range primitive values (U+0025-00FF, U+4??, U+0-10FFFF)"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
+  "conformance/cases/values.json#unicode-range-values",
+]
 
 # ---------------------------------------------------------------------------
 # Comments
@@ -251,8 +428,13 @@ status = "planned"
 [[ability]]
 id = "comment.parse_and_render"
 upstream = "Comment & Commentable: parsing, attachment, getComment(), setComment(), addComments(), getComments(), setComments()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_comments_and_strict",
+  "conformance/cases/comments_and_strict.json#comments-every-position",
+  "conformance/cases/comments_and_strict.json#comments-on-at-rules",
+]
 
 # ---------------------------------------------------------------------------
 # OutputFormat & Rendering
@@ -261,22 +443,43 @@ core = true
 [[ability]]
 id = "output.presets"
 upstream = "OutputFormat::create(), createCompact(), createPretty()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_output_format",
+  "conformance/cases/output_format.json#format-default-preset",
+  "conformance/cases/output_format.json#format-compact-preset",
+  "conformance/cases/output_format.json#format-pretty-preset",
+]
 
 [[ability]]
 id = "output.spacing_and_indentation"
 upstream = "OutputFormat spacing setters, list separator overrides, setIndentation(), indentWithTabs(), indentWithSpaces()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_output_format",
+  "conformance/cases/output_format.json#format-no-trailing-semicolon-and-custom-spaces",
+  "conformance/cases/output_format.json#format-indent-with-tabs-and-block-spacing",
+]
 
 [[ability]]
 id = "output.content_hooks"
 upstream = "OutputFormat::setBeforeAtRuleBlock(), setAfterAtRuleBlock(), setBeforeDeclarationBlock(), setAfterDeclarationBlockSelectors(), setAfterDeclarationBlock()"
-status = "planned"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_output_format",
+  "conformance/cases/output_format.json#format-content-hooks",
+]
 
 [[ability]]
 id = "output.options"
 upstream = "OutputFormat::setStringQuotingType(), setRGBHashNotation(), setSemicolonAfterLastRule(), setRenderComments(), setIgnoreExceptions(), beLenient()"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_output_format",
+  "conformance/cases/output_format.json#format-single-quotes-and-no-rgb-hash",
+  "conformance/cases/output_format.json#format-render-comments-enabled",
+  "conformance/cases/output_format.json#format-empty-selector-ignored-when-lenient",
+]
