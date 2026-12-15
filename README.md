@@ -56,12 +56,12 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-css-parser/blob/mai
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-css-parser` | none | — | — | 1.99 |
+| `laravel-rust-css-parser` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
 | `laravel-rust-css-parser-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-16 tests · 112 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+20 tests · 112 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

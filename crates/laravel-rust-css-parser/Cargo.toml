@@ -1,10 +1,10 @@
 [package]
 name = "laravel-rust-css-parser"
-description = "Rust port of sabberworm/php-css-parser: CSS parser, AST, mutation, shorthand helpers, and OutputFormat renderer. Community package, not affiliated with Laravel."
+description = "Rust port of sabberworm/php-css-parser: CSS parser, AST, mutation, and OutputFormat renderer with bounded limits. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/laravel-rust-css-parser"
 readme = "README.md"
-keywords = ["laravel", "css-parser", "php-css-parser", "sabberworm"]
-categories = ["web-programming"]
+keywords = ["laravel", "css", "css-parser", "php-css-parser", "sabberworm"]
+categories = ["parser-implementations", "web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
 edition.workspace = true
@@ -15,6 +15,12 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust.workspace = true
+laravel-rust-css-parser-core = { version = "0.1.0", path = "../laravel-rust-css-parser-core" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true
