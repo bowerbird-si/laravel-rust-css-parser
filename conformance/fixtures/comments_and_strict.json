@@ -1,0 +1,670 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "comments_and_strict",
+    "cases": [
+        {
+            "id": "comments-every-position",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [
+                        {
+                            "type": "Comment",
+                            "line": 7,
+                            "text": " trailing doc "
+                        }
+                    ],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 2,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 2,
+                                    "text": " sel comment "
+                                },
+                                {
+                                    "type": "Comment",
+                                    "line": 1,
+                                    "text": " doc lead "
+                                }
+                            ],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 20,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        },
+                                        {
+                                            "type": "Combinator",
+                                            "value": ">"
+                                        },
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".b",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 4,
+                                    "column": 68,
+                                    "comments": [
+                                        {
+                                            "type": "Comment",
+                                            "line": 3,
+                                            "text": " decl lead "
+                                        },
+                                        {
+                                            "type": "Comment",
+                                            "line": 4,
+                                            "text": " before colon "
+                                        }
+                                    ],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 4,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 4,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 4,
+                                                    "size": 34.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 4,
+                                                    "size": 51.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 5,
+                                    "column": 125,
+                                    "comments": [
+                                        {
+                                            "type": "Comment",
+                                            "line": 5,
+                                            "text": " second decl "
+                                        }
+                                    ],
+                                    "property": "margin",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 5,
+                                        "size": 4.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a > .b {color: #123;margin: 4px;}",
+                    "compact": ".a>.b{color:#123;margin:4px}",
+                    "pretty": "/* trailing doc */\n\n/* sel comment */\n\n/* doc lead */\n.a > .b {\n\t/* decl lead */\n\t\n\t/* before colon */\n\tcolor: #123;\n\t/* second decl */\n\tmargin: 4px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "comments-on-at-rules",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "Charset",
+                            "line": 1,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 1,
+                                    "text": " charset note "
+                                }
+                            ],
+                            "charset": "utf-8"
+                        },
+                        {
+                            "type": "Import",
+                            "line": 2,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 2,
+                                    "text": " import note "
+                                }
+                            ],
+                            "location": {
+                                "type": "URL",
+                                "line": 2,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": 2,
+                                    "string": "https://example.com/a.css"
+                                }
+                            },
+                            "media_query": null
+                        },
+                        {
+                            "type": "CSSNamespace",
+                            "line": 3,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 3,
+                                    "text": " ns note "
+                                }
+                            ],
+                            "prefix": null,
+                            "url": {
+                                "type": "CSSString",
+                                "line": 3,
+                                "string": "https://example.com/ns"
+                            }
+                        },
+                        {
+                            "type": "AtRuleStatement",
+                            "line": 4,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 4,
+                                    "text": " layer note "
+                                }
+                            ],
+                            "name": "layer",
+                            "arguments": "base"
+                        },
+                        {
+                            "type": "AtRuleBlockList",
+                            "line": 5,
+                            "comments": [
+                                {
+                                    "type": "Comment",
+                                    "line": 5,
+                                    "text": " media note "
+                                }
+                            ],
+                            "name": "media",
+                            "arguments": "screen",
+                            "contents": [
+                                {
+                                    "type": "DeclarationBlock",
+                                    "line": 7,
+                                    "comments": [
+                                        {
+                                            "type": "Comment",
+                                            "line": 6,
+                                            "text": " inner "
+                                        }
+                                    ],
+                                    "selectors": [
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 10,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": ".x",
+                                                    "specificity": 10
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "declarations": [
+                                        {
+                                            "type": "Declaration",
+                                            "line": 7,
+                                            "column": 237,
+                                            "comments": [],
+                                            "property": "color",
+                                            "value": {
+                                                "type": "String",
+                                                "value": "red"
+                                            },
+                                            "important": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "@charset \"utf-8\";\n@import url(\"https://example.com/a.css\");\n@namespace \"https://example.com/ns\";\n@layer base;\n@media screen {.x {color: red;}}",
+                    "compact": "@charset \"utf-8\";@import url(\"https://example.com/a.css\");@namespace \"https://example.com/ns\";@layer base;@media screen{.x{color:red}}",
+                    "pretty": "\n/* charset note */\n@charset \"utf-8\";\n\n/* import note */\n@import url(\"https://example.com/a.css\");\n\n@namespace \"https://example.com/ns\";\n\n/* layer note */\n@layer base;\n\n/* media note */\n@media screen {\n\t/* inner */\n\t.x {\n\t\tcolor: red;\n\t}\n}\n"
+                }
+            }
+        },
+        {
+            "id": "unclosed-comment-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: red;}",
+                    "compact": ".a{color:red}",
+                    "pretty": "\n.a {\n\tcolor: red;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "unclosed-comment-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedEOFException",
+                "line": 1,
+                "message": "Next token was expected to have 1 chars. Context: “”. [line no: 1]"
+            }
+        },
+        {
+            "id": "stray-closing-brace-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 12,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: red;}",
+                    "compact": ".a{color:red}",
+                    "pretty": "\n.a {\n\tcolor: red;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "stray-closing-brace-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "SourceException",
+                "line": 1,
+                "message": "Unopened { [line no: 1]"
+            }
+        },
+        {
+            "id": "unclosed-media-block-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "AtRuleBlockList",
+                            "line": 1,
+                            "comments": [],
+                            "name": "media",
+                            "arguments": "screen",
+                            "contents": [
+                                {
+                                    "type": "DeclarationBlock",
+                                    "line": 1,
+                                    "comments": [],
+                                    "selectors": [
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 10,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": ".a",
+                                                    "specificity": 10
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "declarations": [
+                                        {
+                                            "type": "Declaration",
+                                            "line": 1,
+                                            "column": 26,
+                                            "comments": [],
+                                            "property": "color",
+                                            "value": {
+                                                "type": "String",
+                                                "value": "red"
+                                            },
+                                            "important": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "@media screen {.a {color: red;}}",
+                    "compact": "@media screen{.a{color:red}}",
+                    "pretty": "\n@media screen {\n\t.a {\n\t\tcolor: red;\n\t}\n}\n"
+                }
+            }
+        },
+        {
+            "id": "unclosed-media-block-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "SourceException",
+                "line": 1,
+                "message": "Unexpected end of document [line no: 1]"
+            }
+        },
+        {
+            "id": "invalid-declaration-recovery-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": []
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {}",
+                    "compact": ".a{}",
+                    "pretty": "\n.a {}\n"
+                }
+            }
+        },
+        {
+            "id": "empty-declaration-value-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Token “ ; ” (literal) not found. Got “:; ”. [line no: 1]"
+            }
+        },
+        {
+            "id": "invalid-selector-recovery-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".ok",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 41,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "blue"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".ok {color: blue;}",
+                    "compact": ".ok{color:blue}",
+                    "pretty": "\n.ok {\n\tcolor: blue;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "invalid-selector-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Token “anything but” (literal) not found. Got “)”. [line no: 1]"
+            }
+        },
+        {
+            "id": "unclosed-string-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedEOFException",
+                "line": 1,
+                "message": "Next token was expected to have 1 chars. Context: “”. [line no: 1]"
+            }
+        },
+        {
+            "id": "unclosed-declaration-block-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: red;}",
+                    "compact": ".a{color:red}",
+                    "pretty": "\n.a {\n\tcolor: red;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "unclosed-declaration-block-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedEOFException",
+                "line": 1,
+                "message": "Identifier expected. Got “” [line no: 1]"
+            }
+        }
+    ]
+}

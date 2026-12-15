@@ -1,0 +1,105 @@
+{
+  "group": "output_format",
+  "cases": [
+    {
+      "id": "format-default-preset",
+      "op": "format",
+      "css": "/* lead */\n.a > .b, .c {\n  color: rgb(255, 255, 255);\n  content: \"hi\";\n  margin: 0px 4px;\n}\n@media screen {\n  .d { padding: 8px; }\n}\n",
+      "format": { "preset": "default" }
+    },
+    {
+      "id": "format-compact-preset",
+      "op": "format",
+      "css": "/* lead */\n.a > .b, .c {\n  color: rgb(255, 255, 255);\n  content: \"hi\";\n  margin: 0px 4px;\n}\n@media screen {\n  .d { padding: 8px; }\n}\n",
+      "format": { "preset": "compact" }
+    },
+    {
+      "id": "format-pretty-preset",
+      "op": "format",
+      "css": "/* lead */\n.a > .b, .c {\n  color: rgb(255, 255, 255);\n  content: \"hi\";\n  margin: 0px 4px;\n  font-family: \"Example Sans\", serif;\n}\n@media screen {\n  .d { padding: 8px; }\n}\n",
+      "format": { "preset": "pretty" }
+    },
+    {
+      "id": "format-single-quotes-and-no-rgb-hash",
+      "op": "format",
+      "css": ".a { color: #336699; content: \"it's \\\"ok\\\"\"; background: url(\"https://example.com/a.png\"); }",
+      "format": {
+        "string_quoting_type": "'",
+        "rgb_hash_notation": false
+      }
+    },
+    {
+      "id": "format-no-trailing-semicolon-and-custom-spaces",
+      "op": "format",
+      "css": ".a > .b, .c { color: #123456; margin: 1px, 2px; }",
+      "format": {
+        "semicolon_after_last_rule": false,
+        "space_after_rule_name": "",
+        "space_before_rules": "\n",
+        "space_between_rules": "\n",
+        "space_after_rules": "\n",
+        "space_before_opening_brace": "",
+        "space_before_selector_separator": " ",
+        "space_after_selector_separator": "\n",
+        "space_around_selector_combinator": "",
+        "space_before_list_argument_separators": { ",": " " },
+        "space_after_list_argument_separators": { ",": " " },
+        "indent_with_spaces": 4
+      }
+    },
+    {
+      "id": "format-indent-with-tabs-and-block-spacing",
+      "op": "format",
+      "css": "@media screen { .a { color: red; } .b { color: blue; } }",
+      "format": {
+        "preset": "pretty",
+        "indent_with_tabs": 2,
+        "space_before_blocks": "\n",
+        "space_between_blocks": "\n",
+        "space_after_blocks": "\n"
+      }
+    },
+    {
+      "id": "format-content-hooks",
+      "op": "format",
+      "css": "@media screen { .a { color: red; } }",
+      "format": {
+        "before_at_rule_block": "/*before-at*/",
+        "after_at_rule_block": "/*after-at*/",
+        "before_declaration_block": "/*before-db*/",
+        "after_declaration_block_selectors": "/*after-sel*/",
+        "after_declaration_block": "/*after-db*/"
+      }
+    },
+    {
+      "id": "format-render-comments-enabled",
+      "op": "format",
+      "css": "/* first */ /* second */\n.a { /* prop */ color: red; }\n/* tail */\n",
+      "format": {
+        "render_comments": true
+      }
+    },
+    {
+      "id": "format-empty-selector-throws-output-exception",
+      "op": "format",
+      "css": ".a { color: red; } .b { color: blue; }",
+      "mutations": [
+        { "action": "remove_selector", "block_index": 0, "selector": ".a" }
+      ],
+      "format": {
+        "ignore_exceptions": false
+      }
+    },
+    {
+      "id": "format-empty-selector-ignored-when-lenient",
+      "op": "format",
+      "css": ".a { color: red; } .b { color: blue; }",
+      "mutations": [
+        { "action": "remove_selector", "block_index": 0, "selector": ".a" }
+      ],
+      "format": {
+        "be_lenient": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "group": "selectors_and_queries",
+  "cases": [
+    {
+      "id": "selector-simple-element",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "article"
+    },
+    {
+      "id": "selector-id-class-attr-pseudo",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "ul#nav li.active[data-state=\"open\"]:hover::before"
+    },
+    {
+      "id": "selector-combinators-and-not",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "section > div.card + p:not(.muted) ~ span:first-child"
+    },
+    {
+      "id": "selector-escaped-colon-and-quotes",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": ".sm\\:grid[data-label=\"a > b, c\"]"
+    },
+    {
+      "id": "selector-invalid-whitespace-only",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "   "
+    },
+    {
+      "id": "selector-invalid-unmatched-paren",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "div:not(.a"
+    },
+    {
+      "id": "selector-keyframe-percentage",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "50%",
+      "keyframe": true
+    },
+    {
+      "id": "selector-keyframe-from",
+      "op": "specificity",
+      "mode": "selector",
+      "selector": "from",
+      "keyframe": true
+    },
+    {
+      "id": "doc-specificity-all",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; } @media screen { #nav > a.active { color: blue; } }",
+      "search": null
+    },
+    {
+      "id": "doc-specificity-exact",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; }",
+      "search": "10"
+    },
+    {
+      "id": "doc-specificity-gte",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; } #app #main { display: block; }",
+      "search": ">= 100"
+    },
+    {
+      "id": "doc-specificity-lt",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; }",
+      "search": "< 100"
+    },
+    {
+      "id": "doc-specificity-lte-and-gt",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; }",
+      "search": "<= 10"
+    },
+    {
+      "id": "doc-specificity-gt",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "p { color: black; } .card { padding: 8px; } #hero .title { font-size: 2rem; }",
+      "search": "> 10"
+    },
+    {
+      "id": "query-all-declaration-blocks",
+      "op": "query",
+      "query": "all_declaration_blocks",
+      "css": "@charset \"utf-8\";\n@font-face { font-family: \"Example\"; }\n.a { color: red; }\n@media screen { .b { color: blue; } }\n@keyframes spin { from { opacity: 0; } }\n"
+    },
+    {
+      "id": "query-all-rule-sets",
+      "op": "query",
+      "query": "all_rule_sets",
+      "css": "@font-face { font-family: \"Example\"; }\n.a { color: red; }\n@media screen { .b { color: blue; } }\n"
+    },
+    {
+      "id": "query-all-values-default",
+      "op": "query",
+      "query": "all_values",
+      "css": ".a { margin: 10px 20px; background: url(\"https://example.com/a.png\"); width: calc(100% - 10px); color: #112233; }"
+    },
+    {
+      "id": "query-all-values-with-pattern-and-functions",
+      "op": "query",
+      "query": "all_values",
+      "css": ".a { font: bold 14px/1.5 sans-serif; font-size: clamp(12px, 2vw, 18px); margin: 4px; }",
+      "pattern": "font-",
+      "search_in_function_arguments": true
+    },
+    {
+      "id": "query-declarations-prefix-and-associative",
+      "op": "query",
+      "query": "declarations",
+      "css": ".a { font: 14px sans-serif; font-weight: 600; font-weight: 700; color: #333; }",
+      "pattern": "font-"
+    }
+  ]
+}

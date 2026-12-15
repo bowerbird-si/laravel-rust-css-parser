@@ -5,14 +5,14 @@ schema = 1
 [upstream]
 package = "sabberworm/php-css-parser"
 version = "9.5.0"
-commit = "f284e63b6e891e0c28631e54ba06c3ed102a9ef3"     # the full commit SHA of that release
+commit = "f284e63b6e891e0c28631e54ba06c3ed102a9ef3"
 license = "MIT"
 url = "https://github.com/MyIntervals/PHP-CSS-Parser"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "sabberworm/php-css-parser" = "v9.5.0"
@@ -23,19 +23,260 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 110
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Parser, Settings, Charset, Escapes & Positions
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of sabberworm/php-css-parser"
+id = "parser.parse"
+upstream = "Parser::__construct($text, ?Settings $parserSettings = null, int $lineNumber = 1) / Parser::parse(): Document"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parser.settings.lenient"
+upstream = "Settings::withLenientParsing(bool $usesLenientParsing = true)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parser.settings.strict"
+upstream = "Settings::beStrict() / Settings::withLenientParsing(false)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parser.settings.default_charset"
+upstream = "Settings::withDefaultCharset(string $defaultCharset)"
+status = "planned"
+
+[[ability]]
+id = "parser.settings.multibyte"
+upstream = "Settings::withMultibyteSupport(bool $multibyteSupport = true)"
+status = "planned"
+
+[[ability]]
+id = "parser.escapes"
+upstream = "CSS identifier and string escape decoding (\\hhhhhh, escaped punctuation)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "parser.line_numbers"
+upstream = "Positionable::getLineNumber(), getColumnNumber(), setPosition()"
+status = "planned"
+
+# ---------------------------------------------------------------------------
+# Document, CSSList & Block Queries
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "list.document"
+upstream = "Document::parse(), Document::render(?OutputFormat = null), Document::isRootList()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "list.contents"
+upstream = "CSSList::getContents(), setContents(), prepend(), append(), splice(), insertBefore(), remove(), replace()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "list.remove_by_selector"
+upstream = "CSSList::removeDeclarationBlockBySelector($selectors, bool $removeAll = false)"
+status = "planned"
+
+[[ability]]
+id = "list.block_queries"
+upstream = "CSSBlockList::getAllDeclarationBlocks(), getAllRuleSets(), getAllValues()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "list.selectors_by_specificity"
+upstream = "Document::getSelectorsBySpecificity(?string $specificitySearch = null)"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# At-Rules
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "at_rule.charset"
+upstream = "Charset (@charset), getCharset(), setCharset(), atRuleName(), atRuleArgs()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "at_rule.import"
+upstream = "Import (@import), getLocation(), setLocation(), getMediaQuery(), atRuleName(), atRuleArgs()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "at_rule.namespace"
+upstream = "CSSNamespace (@namespace), getUrl(), setUrl(), getPrefix(), setPrefix(), atRuleName(), atRuleArgs()"
+status = "planned"
+
+[[ability]]
+id = "at_rule.keyframes"
+upstream = "KeyFrame (@keyframes / vendor-prefixed), getVendorKeyFrame(), setVendorKeyFrame(), getAnimationName(), setAnimationName()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "at_rule.block_list"
+upstream = "AtRuleBlockList (@media, @supports, @container, @layer, @scope, @starting-style, @document, @region-style, @font-feature-values)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "at_rule.set"
+upstream = "AtRuleSet (@font-face, @page, unknown block at-rules with declarations)"
+status = "planned"
+core = true
+
+[[ability]]
+id = "at_rule.statement"
+upstream = "AtRuleStatement (semicolon-terminated at-rules such as @layer reset, base;)"
+status = "planned"
+
+# ---------------------------------------------------------------------------
+# RuleSets, DeclarationBlocks & Declarations
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "ruleset.declaration_block"
+upstream = "DeclarationBlock::getSelectors(), setSelectors(), removeSelector(), getRuleSet(), render()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "ruleset.declarations"
+upstream = "RuleSet / DeclarationList: addDeclaration(), getDeclarations(), setDeclarations(), getDeclarationsAssociative(), removeDeclaration(), removeMatchingDeclarations(), removeAllDeclarations()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "declaration.parse_and_mutate"
+upstream = "Declaration: getPropertyName(), setPropertyName(), getValue(), setValue(), addValue(), getIsImportant(), setIsImportant()"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Selectors & Specificity
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "selector.parse_and_validate"
+upstream = "Selector, KeyframeSelector, CompoundSelector, Combinator: parse, validate, getComponents(), setComponents(), render()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "selector.specificity"
+upstream = "Selector::getSpecificity(), CompoundSelector::getSpecificity(), Combinator::getSpecificity(), SpecificityCalculator::calculate()"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# Values
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "value.size"
+upstream = "Size: numeric/unit parsing, getSize(), setSize(), getUnit(), setUnit(), isColorComponent(), isSize(), isRelative(), render()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.color"
+upstream = "Color: hex (#rgb/#rgba/#rrggbb/#rrggbbaa), rgb/rgba/hsl/hsla (legacy & CSS Color 4 modern syntax, none, var fallback), getColor(), setColor(), getColorDescription()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.string"
+upstream = "CSSString: quoted & unquoted parsing, getString(), setString(), escaped rendering"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.url"
+upstream = "URL: url(...) parsing, getURL(), setURL(), quoted rendering"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.function"
+upstream = "CSSFunction: getName(), setName(), getArguments(), =/space/, delimiters, lenient progid: filters"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.calc"
+upstream = "CalcFunction & CalcRuleValueList: nested calc() arithmetic and operator whitespace validation"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.list"
+upstream = "ValueList & RuleValueList: component/separator mutation and property-specific delimiter precedence"
+status = "planned"
+core = true
+
+[[ability]]
+id = "value.line_name"
+upstream = "LineName: CSS Grid [name ...] line name lists in strict and lenient modes"
+status = "planned"
+
+[[ability]]
+id = "value.unicode_range"
+upstream = "Unicode range primitive values (U+0025-00FF, U+4??, U+0-10FFFF)"
+status = "planned"
+
+# ---------------------------------------------------------------------------
+# Comments
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "comment.parse_and_render"
+upstream = "Comment & Commentable: parsing, attachment, getComment(), setComment(), addComments(), getComments(), setComments()"
+status = "planned"
+core = true
+
+# ---------------------------------------------------------------------------
+# OutputFormat & Rendering
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "output.presets"
+upstream = "OutputFormat::create(), createCompact(), createPretty()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "output.spacing_and_indentation"
+upstream = "OutputFormat spacing setters, list separator overrides, setIndentation(), indentWithTabs(), indentWithSpaces()"
+status = "planned"
+core = true
+
+[[ability]]
+id = "output.content_hooks"
+upstream = "OutputFormat::setBeforeAtRuleBlock(), setAfterAtRuleBlock(), setBeforeDeclarationBlock(), setAfterDeclarationBlockSelectors(), setAfterDeclarationBlock()"
+status = "planned"
+
+[[ability]]
+id = "output.options"
+upstream = "OutputFormat::setStringQuotingType(), setRGBHashNotation(), setSemicolonAfterLastRule(), setRenderComments(), setIgnoreExceptions(), beLenient()"
 status = "planned"
 core = true

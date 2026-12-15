@@ -1,0 +1,175 @@
+{
+  "group": "mutations",
+  "cases": [
+    {
+      "id": "list-append-prepend-insert-before",
+      "op": "mutate",
+      "css": ".mid { color: #222; }",
+      "mutations": [
+        {
+          "action": "prepend_item",
+          "item": { "type": "Charset", "charset": "utf-8" }
+        },
+        {
+          "action": "append_item",
+          "item": {
+            "type": "DeclarationBlock",
+            "selectors": ".tail",
+            "declarations": [
+              { "property": "margin", "value": { "type": "Size", "size": 0, "unit": null } }
+            ]
+          }
+        },
+        {
+          "action": "insert_before_index",
+          "index": 1,
+          "item": { "type": "Import", "url": "https://example.com/reset.css", "media_query": "screen" }
+        }
+      ]
+    },
+    {
+      "id": "list-remove-replace-splice",
+      "op": "mutate",
+      "css": ".a { color: red; } .b { color: green; } .c { color: blue; }",
+      "mutations": [
+        { "action": "remove_index", "index": 0 },
+        {
+          "action": "replace_index",
+          "index": 0,
+          "items": [
+            {
+              "type": "DeclarationBlock",
+              "selectors": ".b1",
+              "declarations": [{ "property": "display", "value": { "type": "String", "value": "block" } }]
+            },
+            {
+              "type": "DeclarationBlock",
+              "selectors": ".b2",
+              "declarations": [{ "property": "display", "value": { "type": "String", "value": "inline" } }]
+            }
+          ]
+        },
+        {
+          "action": "splice",
+          "offset": 2,
+          "length": 1,
+          "items": [
+            { "type": "AtRuleStatement", "name": "layer", "arguments": "utilities" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "list-remove-by-selector-single-and-all",
+      "op": "mutate",
+      "css": ".b, .a { color: red; } .c { color: green; } .a, .b { color: blue; }",
+      "mutations": [
+        { "action": "remove_block_by_selector", "selectors": ".a, .b", "remove_all": false }
+      ]
+    },
+    {
+      "id": "list-remove-by-selector-all",
+      "op": "mutate",
+      "css": ".b, .a { color: red; } .c { color: green; } .a, .b { color: blue; }",
+      "mutations": [
+        { "action": "remove_block_by_selector", "selectors": ".a, .b", "remove_all": true }
+      ]
+    },
+    {
+      "id": "block-set-and-remove-selectors",
+      "op": "mutate",
+      "css": ".old { color: red; }",
+      "mutations": [
+        { "action": "set_selectors", "block_index": 0, "selectors": ".alpha, .beta > span" },
+        { "action": "remove_selector", "block_index": 0, "selector": ".alpha" }
+      ]
+    },
+    {
+      "id": "ruleset-add-declaration-before-sibling",
+      "op": "mutate",
+      "css": ".card { color: red; padding: 8px; margin: 4px; }",
+      "mutations": [
+        {
+          "action": "add_declaration",
+          "block_index": 0,
+          "sibling_index": 1,
+          "declaration": {
+            "property": "background",
+            "value": { "type": "String", "value": "white" },
+            "important": true
+          }
+        },
+        {
+          "action": "add_declaration",
+          "block_index": 0,
+          "declaration": {
+            "property": "border-radius",
+            "value": { "type": "Size", "size": 4, "unit": "px" }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruleset-remove-matching-and-single-declaration",
+      "op": "mutate",
+      "css": ".card { font: 14px sans-serif; font-weight: 700; color: red; margin: 4px; }",
+      "mutations": [
+        { "action": "remove_matching_declarations", "block_index": 0, "pattern": "font-" },
+        { "action": "remove_declaration_index", "block_index": 0, "decl_index": 0 }
+      ]
+    },
+    {
+      "id": "ruleset-remove-all-and-set-declarations",
+      "op": "mutate",
+      "css": ".card { color: red; margin: 4px; }",
+      "mutations": [
+        { "action": "remove_all_declarations", "block_index": 0 },
+        {
+          "action": "set_declarations",
+          "block_index": 0,
+          "declarations": [
+            { "property": "opacity", "value": { "type": "Size", "size": 0.5, "unit": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "declaration-mutate-property-value-add-value-important",
+      "op": "mutate",
+      "css": ".card { margin: 10px; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "property": "padding",
+          "add_value": { "type": "Size", "size": 20, "unit": "px" },
+          "add_value_type": " ",
+          "important": true,
+          "comments": [" updated "]
+        }
+      ],
+      "format": { "render_comments": true }
+    },
+    {
+      "id": "at-rules-and-values-mutate",
+      "op": "mutate",
+      "css": "@charset \"iso-8859-1\";\n@import url(\"https://example.com/old.css\");\n@namespace old url(\"https://example.com/old-ns\");\n@keyframes old-anim { from { width: 10px; color: #112233; } }\n.box { width: 10px; color: #112233; }\n",
+      "mutations": [
+        { "action": "mutate_at_rule", "index": 0, "charset": "utf-8" },
+        { "action": "mutate_at_rule", "index": 1, "url": "https://example.com/new.css" },
+        { "action": "mutate_at_rule", "index": 2, "prefix": "svg", "url": "https://example.com/svg" },
+        { "action": "mutate_at_rule", "index": 3, "vendor_keyframe": "-webkit-keyframes", "animation_name": "new-anim" },
+        { "action": "mutate_first_size", "size": 24, "unit": "rem" },
+        {
+          "action": "mutate_first_color",
+          "components": [
+            { "key": "r", "value": { "type": "Size", "size": 0, "unit": null, "is_color_component": true } },
+            { "key": "g", "value": { "type": "Size", "size": 128, "unit": null, "is_color_component": true } },
+            { "key": "b", "value": { "type": "Size", "size": 255, "unit": null, "is_color_component": true } }
+          ]
+        }
+      ]
+    }
+  ]
+}

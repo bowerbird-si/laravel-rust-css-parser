@@ -1,0 +1,82 @@
+{
+  "group": "at_rules",
+  "cases": [
+    {
+      "id": "import-url-no-media",
+      "op": "parse",
+      "css": "@import url(\"https://example.com/reset.css\");\n"
+    },
+    {
+      "id": "import-string-with-media",
+      "op": "parse",
+      "css": "@import \"https://example.com/print.css\" print and (min-width: 500px);\n"
+    },
+    {
+      "id": "import-unquoted-url-with-media",
+      "op": "parse",
+      "css": "@import url(https://example.com/theme.css) screen;\n"
+    },
+    {
+      "id": "namespace-default-string",
+      "op": "parse",
+      "css": "@namespace \"https://example.com/ns/html\";\n"
+    },
+    {
+      "id": "namespace-prefixed-url",
+      "op": "parse",
+      "css": "@namespace svg url(\"https://example.com/ns/svg\");\n"
+    },
+    {
+      "id": "keyframes-standard",
+      "op": "parse",
+      "css": "@keyframes fade-in {\n  from { opacity: 0; }\n  50% { opacity: 0.5; }\n  to { opacity: 1; }\n}\n"
+    },
+    {
+      "id": "keyframes-vendor-prefixed",
+      "op": "parse",
+      "css": "@-webkit-keyframes slide-up {\n  0% { transform: translateY(10px); }\n  100% { transform: translateY(0); }\n}\n"
+    },
+    {
+      "id": "media-nested-blocks",
+      "op": "parse",
+      "css": "@media screen and (min-width: 768px) {\n  @supports (display: grid) {\n    .grid { display: grid; }\n  }\n}\n"
+    },
+    {
+      "id": "media-unmatched-parens-lenient",
+      "op": "parse",
+      "css": "@media screen and (min-width: 768px { .card { color: red; } }",
+      "settings": { "lenient": true }
+    },
+    {
+      "id": "media-unmatched-parens-strict",
+      "op": "parse",
+      "css": "@media screen and (min-width: 768px { .card { color: red; } }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "container-and-scope-and-starting-style",
+      "op": "parse",
+      "css": "@container card (min-width: 400px) {\n  .title { font-size: 1.5rem; }\n}\n@scope (.card) to (.footer) {\n  p { color: #222222; }\n}\n@starting-style {\n  .dialog { opacity: 0; }\n}\n"
+    },
+    {
+      "id": "layer-statement-and-block",
+      "op": "parse",
+      "css": "@layer reset, base, components;\n@layer base {\n  body { margin: 0; }\n}\n@layer {\n  .anon { padding: 4px; }\n}\n"
+    },
+    {
+      "id": "document-and-region-style-and-font-feature-values",
+      "op": "parse",
+      "css": "@-moz-document url-prefix(\"https://example.com/\") {\n  .box { color: blue; }\n}\n@region-style .flow {\n  p { color: green; }\n}\n@font-feature-values ExampleFont {\n  @styleset { alt-a: 1; }\n}\n"
+    },
+    {
+      "id": "font-face-and-page-at-rule-sets",
+      "op": "parse",
+      "css": "@font-face {\n  font-family: \"Example Sans\";\n  src: url(\"https://example.com/font.woff2\") format(\"woff2\"), url(\"https://example.com/font.woff\") format(\"woff\");\n  unicode-range: U+0025-00FF;\n}\n@page :first {\n  margin: 2cm;\n}\n"
+    },
+    {
+      "id": "unknown-at-rule-statement-and-set",
+      "op": "parse",
+      "css": "@custom-flag enable;\n@counter-style thumbs {\n  system: cyclic;\n  suffix: \" \";\n}\n"
+    }
+  ]
+}

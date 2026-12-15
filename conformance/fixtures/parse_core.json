@@ -1,0 +1,1212 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "parse_core",
+    "cases": [
+        {
+            "id": "empty-document",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": []
+                },
+                "rendered": {
+                    "default": "",
+                    "compact": "",
+                    "pretty": ""
+                }
+            }
+        },
+        {
+            "id": "whitespace-only",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": []
+                },
+                "rendered": {
+                    "default": "",
+                    "compact": "",
+                    "pretty": ""
+                }
+            }
+        },
+        {
+            "id": "basic-declaration-block",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "body",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 14,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 2,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 51.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 102.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 153.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 3,
+                                    "column": 33,
+                                    "comments": [],
+                                    "property": "margin",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 3,
+                                        "size": 0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "body {color: #369;margin: 0;}",
+                    "compact": "body{color:#369;margin:0}",
+                    "pretty": "\nbody {\n\tcolor: #369;\n\tmargin: 0;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "multiple-selectors-and-combinators",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 4,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "main",
+                                            "specificity": 1
+                                        },
+                                        {
+                                            "type": "Combinator",
+                                            "value": ">"
+                                        },
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "section",
+                                            "specificity": 1
+                                        },
+                                        {
+                                            "type": "Combinator",
+                                            "value": "+"
+                                        },
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "article",
+                                            "specificity": 1
+                                        },
+                                        {
+                                            "type": "Combinator",
+                                            "value": "~"
+                                        },
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "aside",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Selector",
+                                    "specificity": 20,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".card",
+                                            "specificity": 10
+                                        },
+                                        {
+                                            "type": "Combinator",
+                                            "value": " "
+                                        },
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".title",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 58,
+                                    "comments": [],
+                                    "property": "display",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "block"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "main > section + article ~ aside, .card .title {display: block;}",
+                    "compact": "main>section+article~aside,.card .title{display:block}",
+                    "pretty": "\nmain > section + article ~ aside, .card .title {\n\tdisplay: block;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "important-flag-and-casing",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".alert",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 16,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": true
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 3,
+                                    "column": 46,
+                                    "comments": [],
+                                    "property": "background",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "white"
+                                    },
+                                    "important": true
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".alert {color: red !important;background: white !important;}",
+                    "compact": ".alert{color:red !important;background:white !important}",
+                    "pretty": "\n.alert {\n\tcolor: red !important;\n\tbackground: white !important;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "custom-properties-preserve-case",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ":root",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 24,
+                                    "comments": [],
+                                    "property": "--BrandPrimary",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 2,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 34.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 51.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 3,
+                                    "column": 42,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "CSSFunction",
+                                        "line": 3,
+                                        "name": "var",
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "--BrandPrimary"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ":root {--BrandPrimary: #123;color: var(--BrandPrimary);}",
+                    "compact": ":root{--BrandPrimary:#123;color:var(--BrandPrimary)}",
+                    "pretty": "\n:root {\n\t--BrandPrimary: #123;\n\tcolor: var(--BrandPrimary);\n}\n"
+                }
+            }
+        },
+        {
+            "id": "multiple-semicolons-and-no-trailing-semicolon",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".box",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "width",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 10.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 30,
+                                    "comments": [],
+                                    "property": "height",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 20.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".box {width: 10px;height: 20px;}",
+                    "compact": ".box{width:10px;height:20px}",
+                    "pretty": "\n.box {\n\twidth: 10px;\n\theight: 20px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "duplicate-properties-preserve-order",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".btn",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 25,
+                                    "comments": [],
+                                    "property": "background-color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 2,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 34.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 2,
+                                                    "size": 51.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 3,
+                                    "column": 54,
+                                    "comments": [],
+                                    "property": "background-color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 3,
+                                        "mode": "rgba",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 3,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 3,
+                                                    "size": 34.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 3,
+                                                    "size": 51.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "a",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 3,
+                                                    "size": 0.8,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".btn {background-color: #123;background-color: rgba(17,34,51,.8);}",
+                    "compact": ".btn{background-color:#123;background-color:rgba(17,34,51,.8)}",
+                    "pretty": "\n.btn {\n\tbackground-color: #123;\n\tbackground-color: rgba(17, 34, 51, .8);\n}\n"
+                }
+            }
+        },
+        {
+            "id": "custom-start-line-number",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 42,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 42,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".hero",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 43,
+                                    "column": 17,
+                                    "comments": [],
+                                    "property": "padding",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 43,
+                                        "size": 16.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".hero {padding: 16px;}",
+                    "compact": ".hero{padding:16px}",
+                    "pretty": "\n.hero {\n\tpadding: 16px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "identifier-and-string-escapes",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".icon\\:home",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 23,
+                                    "comments": [],
+                                    "property": "content",
+                                    "value": {
+                                        "type": "CSSString",
+                                        "line": 2,
+                                        "string": "é€\"quoted\" \\slash"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".icon\\:home {content: \"é€\\\"quoted\\\" \\\\slash\";}",
+                    "compact": ".icon\\:home{content:\"é€\\\"quoted\\\" \\\\slash\"}",
+                    "pretty": "\n.icon\\:home {\n\tcontent: \"é€\\\"quoted\\\" \\\\slash\";\n}\n"
+                }
+            }
+        },
+        {
+            "id": "identifier-escaped-punctuation",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 17,
+                                    "comments": [],
+                                    "property": "prop\\:name",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "foo\\:bar"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {prop\\:name: foo\\:bar;}",
+                    "compact": ".a{prop\\:name:foo\\:bar}",
+                    "pretty": "\n.a {\n\tprop\\:name: foo\\:bar;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "charset-utf8-valid",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "Charset",
+                            "line": 1,
+                            "comments": [],
+                            "charset": "utf-8"
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 2,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".title",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 2,
+                                    "column": 34,
+                                    "comments": [],
+                                    "property": "content",
+                                    "value": {
+                                        "type": "CSSString",
+                                        "line": 2,
+                                        "string": "café"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "@charset \"utf-8\";\n.title {content: \"café\";}",
+                    "compact": "@charset \"utf-8\";.title{content:\"café\"}",
+                    "pretty": "\n@charset \"utf-8\";\n\n.title {\n\tcontent: \"café\";\n}\n"
+                }
+            }
+        },
+        {
+            "id": "charset-after-rule-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "body",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 12,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "black"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "body {color: black;}",
+                    "compact": "body{color:black}",
+                    "pretty": "\nbody {\n\tcolor: black;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "charset-after-rule-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 2,
+                "message": "@charset must be the first parseable token in a document [line no: 2]"
+            }
+        },
+        {
+            "id": "charset-in-block-lenient",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "AtRuleBlockList",
+                            "line": 1,
+                            "comments": [],
+                            "name": "media",
+                            "arguments": "screen",
+                            "contents": [
+                                {
+                                    "type": "DeclarationBlock",
+                                    "line": 3,
+                                    "comments": [],
+                                    "selectors": [
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 1,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": "body",
+                                                    "specificity": 1
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "declarations": [
+                                        {
+                                            "type": "Declaration",
+                                            "line": 3,
+                                            "column": 50,
+                                            "comments": [],
+                                            "property": "color",
+                                            "value": {
+                                                "type": "String",
+                                                "value": "black"
+                                            },
+                                            "important": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "@media screen {body {color: black;}}",
+                    "compact": "@media screen{body{color:black}}",
+                    "pretty": "\n@media screen {\n\tbody {\n\t\tcolor: black;\n\t}\n}\n"
+                }
+            }
+        },
+        {
+            "id": "charset-in-block-strict",
+            "op": "parse",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 2,
+                "message": "@charset may only occur in root document [line no: 2]"
+            }
+        },
+        {
+            "id": "multibyte-disabled-ascii",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".card",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 13,
+                                    "comments": [],
+                                    "property": "width",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 100.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 27,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 171.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 205.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 239.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".card {width: 100px;color: #abcdef;}",
+                    "compact": ".card{width:100px;color:#abcdef}",
+                    "pretty": "\n.card {\n\twidth: 100px;\n\tcolor: #abcdef;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "multibyte-enabled-unicode",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".données",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 18,
+                                    "comments": [],
+                                    "property": "content",
+                                    "value": {
+                                        "type": "CSSString",
+                                        "line": 1,
+                                        "string": "Résumé — 日本語"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".données {content: \"Résumé — 日本語\";}",
+                    "compact": ".données{content:\"Résumé — 日本語\"}",
+                    "pretty": "\n.données {\n\tcontent: \"Résumé — 日本語\";\n}\n"
+                }
+            }
+        },
+        {
+            "id": "default-charset-setting",
+            "op": "parse",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".note",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "content",
+                                    "value": {
+                                        "type": "CSSString",
+                                        "line": 1,
+                                        "string": "A"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".note {content: \"A\";}",
+                    "compact": ".note{content:\"A\"}",
+                    "pretty": "\n.note {\n\tcontent: \"A\";\n}\n"
+                }
+            }
+        }
+    ]
+}

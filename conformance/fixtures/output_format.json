@@ -1,0 +1,95 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "output_format",
+    "cases": [
+        {
+            "id": "format-default-preset",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": ".a > .b, .c {color: #fff;content: \"hi\";margin: 0px 4px;}\n@media screen {.d {padding: 8px;}}"
+            }
+        },
+        {
+            "id": "format-compact-preset",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": ".a>.b,.c{color:#fff;content:\"hi\";margin:0px 4px}@media screen{.d{padding:8px}}"
+            }
+        },
+        {
+            "id": "format-pretty-preset",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": "\n/* lead */\n.a > .b, .c {\n\tcolor: #fff;\n\tcontent: \"hi\";\n\tmargin: 0px 4px;\n\tfont-family: \"Example Sans\", serif;\n}\n\n@media screen {\n\t.d {\n\t\tpadding: 8px;\n\t}\n}\n"
+            }
+        },
+        {
+            "id": "format-single-quotes-and-no-rgb-hash",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": ".a {color: rgb(51,102,153);content: 'it\\'s \"ok\"';background: url('https://example.com/a.png');}"
+            }
+        },
+        {
+            "id": "format-no-trailing-semicolon-and-custom-spaces",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": ".a>.b ,\n.c{\n    color:#123456;\n    margin:1px , 2px\n}"
+            }
+        },
+        {
+            "id": "format-indent-with-tabs-and-block-spacing",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": "\n@media screen {\n\t\t.a {\n\t\t\t\tcolor: red;\n\t\t}\n\t\t.b {\n\t\t\t\tcolor: blue;\n\t\t}\n}\n"
+            }
+        },
+        {
+            "id": "format-content-hooks",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": "/*before-at*/@media screen {/*before-db*/.a/*after-sel*/ {color: red;}/*after-db*/}/*after-at*/"
+            }
+        },
+        {
+            "id": "format-render-comments-enabled",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": "/* tail *//* first */\n/* second */.a {/* prop */color: red;}"
+            }
+        },
+        {
+            "id": "format-empty-selector-throws-output-exception",
+            "op": "format",
+            "out": {
+                "ok": false,
+                "error_class": "OutputException",
+                "line": 1,
+                "message": "Attempt to print declaration block with missing selector [line no: 1]"
+            }
+        },
+        {
+            "id": "format-empty-selector-ignored-when-lenient",
+            "op": "format",
+            "out": {
+                "ok": true,
+                "rendered": ".b {color: blue;}"
+            }
+        }
+    ]
+}

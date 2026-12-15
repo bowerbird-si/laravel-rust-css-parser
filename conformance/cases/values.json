@@ -1,0 +1,124 @@
+{
+  "group": "values",
+  "cases": [
+    {
+      "id": "sizes-absolute-units",
+      "op": "parse",
+      "css": ".u {\n  a: 1px 2pt 3pc 4cm 5mm 6mozmm 7in;\n  b: 10vh 20dvh 30svh 40lvh 50vw 60vmin 70vmax 1.5rem;\n}\n"
+    },
+    {
+      "id": "sizes-relative-and-non-size-units",
+      "op": "parse",
+      "css": ".u {\n  a: 50% 1.2em 2ex 3ch 1fr;\n  b: 90deg 100grad 1.5rad 0.5turn 2s 250ms 440Hz 2.4kHz;\n  c: 0 -0.5px .75em -.25rem 1.25;\n}\n"
+    },
+    {
+      "id": "sizes-scientific-and-large",
+      "op": "parse",
+      "css": ".sci {\n  z-index: 10000000000000000000000;\n  a: 1e2px;\n  b: 2.5e-1em;\n  c: 3e+2ms;\n  d: 1.5E-4;\n}\n"
+    },
+    {
+      "id": "colors-hex-variants",
+      "op": "parse",
+      "css": ".c {\n  c3: #abc;\n  c4: #abcd;\n  c6: #aabbcc;\n  c6b: #123456;\n  c8: #11223380;\n}\n"
+    },
+    {
+      "id": "colors-hex-invalid-strict",
+      "op": "parse",
+      "css": ".c { color: #12345; }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "colors-legacy-rgb-rgba-hsl-hsla",
+      "op": "parse",
+      "css": ".c {\n  a: rgb(255, 0, 128);\n  b: rgb(100%, 50%, 0%);\n  c: rgba(10, 20, 30, 0.5);\n  d: hsl(120, 50%, 50%);\n  e: hsla(240, 100%, 50%, 0.25);\n  f: RGB(17, 34, 51);\n}\n"
+    },
+    {
+      "id": "colors-modern-syntax-and-none",
+      "op": "parse",
+      "css": ".c {\n  a: rgb(255 0 128);\n  b: rgb(255 0 128 / 0.5);\n  c: rgb(255 50% 0 / 50%);\n  d: hsl(120deg 50% 50% / 0.75);\n  e: rgb(none 128 255 / 0.5);\n  f: hsl(none 50% 40%);\n}\n"
+    },
+    {
+      "id": "colors-with-var-function",
+      "op": "parse",
+      "css": ".c {\n  a: rgb(var(--r), 10, 20);\n  b: rgba(var(--rgb-triplet) / 0.5);\n  c: rgb(var(--triplet));\n}\n"
+    },
+    {
+      "id": "colors-modern-missing-slash-strict",
+      "op": "parse",
+      "css": ".c { color: rgb(255 0 0 0.5); }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "colors-empty-args-strict",
+      "op": "parse",
+      "css": ".c { color: rgb(); }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "strings-and-urls",
+      "op": "parse",
+      "css": ".media {\n  content: 'single \"quoted\"\\Aline2';\n  background-image: url(https://example.com/bg.png), url('https://example.com/fg.png');\n}\n"
+    },
+    {
+      "id": "functions-and-operators",
+      "op": "parse",
+      "css": ".fx {\n  background: linear-gradient(90deg, #112233 0%, #445566 100%);\n  width: clamp(10rem, 5vw + 2rem, 40rem);\n  color: oklch(65% 0.15 240);\n  filter: alpha(opacity=80);\n}\n"
+    },
+    {
+      "id": "microsoft-filter-lenient",
+      "op": "parse",
+      "css": ".ie { filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000',endColorstr='#00000000',GradientType=1); }",
+      "settings": { "lenient": true }
+    },
+    {
+      "id": "microsoft-filter-strict",
+      "op": "parse",
+      "css": ".ie { filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000'); }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "calc-basic-and-nested",
+      "op": "parse",
+      "css": ".layout {\n  width: calc(100% - 2rem);\n  height: calc((100vh - 4rem) / 2 + 10px * 2);\n}\n"
+    },
+    {
+      "id": "calc-missing-spaces-strict",
+      "op": "parse",
+      "css": ".layout { width: calc(100%-2rem); }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "calc-invalid-operator-strict",
+      "op": "parse",
+      "css": ".layout { width: calc(100% 2rem); }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "value-list-precedence-font-src-default",
+      "op": "parse",
+      "css": ".text {\n  font: bold 14px/1.5 \"Example Sans\", Georgia, serif;\n  src: url(\"https://example.com/a.woff2\") format(\"woff2\"), local(\"Example\");\n  grid-area: 1 / 2 / 3 / 4;\n  transition: opacity 200ms ease, transform 300ms linear;\n}\n"
+    },
+    {
+      "id": "grid-line-names-valid",
+      "op": "parse",
+      "css": ".grid {\n  grid-template-columns: [main-start] 1fr [content-start sidebar-start] 200px [main-end];\n}\n"
+    },
+    {
+      "id": "grid-line-names-empty-lenient",
+      "op": "parse",
+      "css": ".grid { grid-template-columns: [] 1fr; }",
+      "settings": { "lenient": true }
+    },
+    {
+      "id": "grid-line-names-empty-strict",
+      "op": "parse",
+      "css": ".grid { grid-template-columns: [] 1fr; }",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "unicode-range-values",
+      "op": "parse",
+      "css": "@font-face {\n  unicode-range: U+26, U+0025-00FF, U+4??, U+0-10FFFF;\n}\n"
+    }
+  ]
+}

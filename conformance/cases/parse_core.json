@@ -1,0 +1,108 @@
+{
+  "group": "parse_core",
+  "cases": [
+    {
+      "id": "empty-document",
+      "op": "parse",
+      "css": ""
+    },
+    {
+      "id": "whitespace-only",
+      "op": "parse",
+      "css": "   \n\t\r\n  "
+    },
+    {
+      "id": "basic-declaration-block",
+      "op": "parse",
+      "css": "body {\n  color: #336699;\n  margin: 0;\n}\n"
+    },
+    {
+      "id": "multiple-selectors-and-combinators",
+      "op": "parse",
+      "css": "main > section + article ~ aside, .card .title {\n  display: block;\n}\n"
+    },
+    {
+      "id": "important-flag-and-casing",
+      "op": "parse",
+      "css": ".alert {\n  color: red !important;\n  background: white ! IMPORTANT;\n}\n"
+    },
+    {
+      "id": "custom-properties-preserve-case",
+      "op": "parse",
+      "css": ":root {\n  --BrandPrimary: #112233;\n  COLOR: var(--BrandPrimary);\n}\n"
+    },
+    {
+      "id": "multiple-semicolons-and-no-trailing-semicolon",
+      "op": "parse",
+      "css": ".box { ;; width: 10px;; height: 20px }"
+    },
+    {
+      "id": "duplicate-properties-preserve-order",
+      "op": "parse",
+      "css": ".btn {\n  background-color: #112233;\n  background-color: rgba(17, 34, 51, 0.8);\n}\n"
+    },
+    {
+      "id": "custom-start-line-number",
+      "op": "parse",
+      "css": ".hero {\n  padding: 16px;\n}\n",
+      "line_number": 42
+    },
+    {
+      "id": "identifier-and-string-escapes",
+      "op": "parse",
+      "css": ".icon\\:home {\n  content: \"\\00e9 \\20AC \\\"quoted\\\" \\\\slash\";\n}\n"
+    },
+    {
+      "id": "identifier-escaped-punctuation",
+      "op": "parse",
+      "css": ".a {\n  prop\\:name: foo\\:bar;\n}\n"
+    },
+    {
+      "id": "charset-utf8-valid",
+      "op": "parse",
+      "css": "@charset \"utf-8\";\n.title { content: \"café\"; }\n"
+    },
+    {
+      "id": "charset-after-rule-lenient",
+      "op": "parse",
+      "css": "body { color: black; }\n@charset \"utf-8\";\n",
+      "settings": { "lenient": true }
+    },
+    {
+      "id": "charset-after-rule-strict",
+      "op": "parse",
+      "css": "body { color: black; }\n@charset \"utf-8\";\n",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "charset-in-block-lenient",
+      "op": "parse",
+      "css": "@media screen {\n  @charset \"utf-8\";\n  body { color: black; }\n}\n",
+      "settings": { "lenient": true }
+    },
+    {
+      "id": "charset-in-block-strict",
+      "op": "parse",
+      "css": "@media screen {\n  @charset \"utf-8\";\n  body { color: black; }\n}\n",
+      "settings": { "lenient": false }
+    },
+    {
+      "id": "multibyte-disabled-ascii",
+      "op": "parse",
+      "css": ".card { width: 100px; color: #abcdef; }",
+      "settings": { "multibyte": false }
+    },
+    {
+      "id": "multibyte-enabled-unicode",
+      "op": "parse",
+      "css": ".données { content: \"Résumé — 日本語\"; }",
+      "settings": { "multibyte": true }
+    },
+    {
+      "id": "default-charset-setting",
+      "op": "parse",
+      "css": ".note { content: \"\\0041\"; }",
+      "settings": { "default_charset": "utf-8" }
+    }
+  ]
+}

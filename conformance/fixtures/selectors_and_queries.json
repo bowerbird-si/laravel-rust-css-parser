@@ -1,0 +1,487 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "selectors_and_queries",
+    "cases": [
+        {
+            "id": "selector-simple-element",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "article",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "article",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-id-class-attr-pseudo",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 133,
+                "rendered": "ul#nav li.active[data-state=\"open\"]:hover::before",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 133,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "ul#nav",
+                            "specificity": 101
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": " "
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "li.active[data-state=\"open\"]:hover::before",
+                            "specificity": 32
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-combinators-and-not",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 34,
+                "rendered": "section > div.card + p:not(.muted) ~ span:first-child",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 34,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "section",
+                            "specificity": 1
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": ">"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "div.card",
+                            "specificity": 11
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": "+"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "p:not(.muted)",
+                            "specificity": 11
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": "~"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "span:first-child",
+                            "specificity": 11
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-escaped-colon-and-quotes",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 22,
+                "rendered": ".sm\\:grid[data-label=\"a > b, c\"]",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 22,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": ".sm\\:grid[data-label=\"a > b, c\"]",
+                            "specificity": 22
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-invalid-whitespace-only",
+            "op": "specificity",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Token “selector” (literal) not found. Got “”. [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-invalid-unmatched-paren",
+            "op": "specificity",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Token “)” (literal) not found. Got “”. [line no: 1]",
+                "is_valid": true
+            }
+        },
+        {
+            "id": "selector-keyframe-percentage",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "50%",
+                "selector": {
+                    "type": "KeyframeSelector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "50%",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-keyframe-from",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "from",
+                "selector": {
+                    "type": "KeyframeSelector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "from",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "doc-specificity-all",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": "p",
+                        "specificity": 1
+                    },
+                    {
+                        "rendered": ".card",
+                        "specificity": 10
+                    },
+                    {
+                        "rendered": "#hero .title",
+                        "specificity": 110
+                    },
+                    {
+                        "rendered": "#nav > a.active",
+                        "specificity": 111
+                    }
+                ]
+            }
+        },
+        {
+            "id": "doc-specificity-exact",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": ".card",
+                        "specificity": 10
+                    }
+                ]
+            }
+        },
+        {
+            "id": "doc-specificity-gte",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": "#hero .title",
+                        "specificity": 110
+                    },
+                    {
+                        "rendered": "#app #main",
+                        "specificity": 200
+                    }
+                ]
+            }
+        },
+        {
+            "id": "doc-specificity-lt",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": "p",
+                        "specificity": 1
+                    },
+                    {
+                        "rendered": ".card",
+                        "specificity": 10
+                    }
+                ]
+            }
+        },
+        {
+            "id": "doc-specificity-lte-and-gt",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": "p",
+                        "specificity": 1
+                    },
+                    {
+                        "rendered": ".card",
+                        "specificity": 10
+                    }
+                ]
+            }
+        },
+        {
+            "id": "doc-specificity-gt",
+            "op": "specificity",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": "#hero .title",
+                        "specificity": 110
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-all-declaration-blocks",
+            "op": "query",
+            "out": {
+                "ok": true,
+                "blocks": [
+                    ".a {color: red;}",
+                    ".b {color: blue;}"
+                ]
+            }
+        },
+        {
+            "id": "query-all-rule-sets",
+            "op": "query",
+            "out": {
+                "ok": true,
+                "rule_sets": [
+                    "@font-face {font-family: \"Example\";}",
+                    "color: red;",
+                    "color: blue;"
+                ]
+            }
+        },
+        {
+            "id": "query-all-values-default",
+            "op": "query",
+            "out": {
+                "ok": true,
+                "values": [
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 10.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 20.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "URL",
+                        "line": 1,
+                        "url": {
+                            "type": "CSSString",
+                            "line": 1,
+                            "string": "https://example.com/a.png"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-all-values-with-pattern-and-functions",
+            "op": "query",
+            "out": {
+                "ok": true,
+                "values": [
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 14.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 1.5,
+                        "unit": null,
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 12.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 2.0,
+                        "unit": "vw",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 18.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-declarations-prefix-and-associative",
+            "op": "query",
+            "out": {
+                "ok": true,
+                "declarations": [
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 9,
+                        "comments": [],
+                        "property": "font",
+                        "value": {
+                            "type": "RuleValueList",
+                            "line": 1,
+                            "separator": " ",
+                            "components": [
+                                {
+                                    "type": "Size",
+                                    "line": 1,
+                                    "size": 14.0,
+                                    "unit": "px",
+                                    "is_color_component": false,
+                                    "is_size": true,
+                                    "is_relative": false
+                                },
+                                {
+                                    "type": "String",
+                                    "value": "sans-serif"
+                                }
+                            ]
+                        },
+                        "important": false
+                    },
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 39,
+                        "comments": [],
+                        "property": "font-weight",
+                        "value": {
+                            "type": "Size",
+                            "line": 1,
+                            "size": 600.0,
+                            "unit": null,
+                            "is_color_component": false,
+                            "is_size": true,
+                            "is_relative": true
+                        },
+                        "important": false
+                    },
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 57,
+                        "comments": [],
+                        "property": "font-weight",
+                        "value": {
+                            "type": "Size",
+                            "line": 1,
+                            "size": 700.0,
+                            "unit": null,
+                            "is_color_component": false,
+                            "is_size": true,
+                            "is_relative": true
+                        },
+                        "important": false
+                    }
+                ],
+                "associative": {
+                    "font": "font: 14px sans-serif;",
+                    "font-weight": "font-weight: 700;"
+                }
+            }
+        }
+    ]
+}
