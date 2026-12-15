@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-css-parser-conformance",
+    "description": "The PHP oracle for laravel-rust-css-parser's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "sabberworm/php-css-parser": "v9.5.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
