@@ -5,7 +5,7 @@ Install `laravel-rust-css-parser`, parse a CSS stylesheet into a typed AST, muta
 ## Prerequisites
 
 - Rust toolchain meeting the MSRV declared in `Cargo.toml`
-- `laravel-rust` 0.3 if you use the Laravel adapter crate (`laravel-rust-css-parser-core` has no framework dependency)
+- `laravel-rust` 0.4 if you use the Laravel adapter crate (`laravel-rust-css-parser-core` has no framework dependency)
 
 ## Installation
 

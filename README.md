@@ -94,7 +94,7 @@ Use `laravel-rust-css-parser-core` for framework-free projects or `laravel-rust-
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-css-parser` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-css-parser` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-css-parser-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

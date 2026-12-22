@@ -16,7 +16,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   typed CSS values (`Size`, `Color`, `CssString`, `CssUrl`, `CssFunction`, `CalcFunction`,
   `RuleValueList`, `CalcRuleValueList`, `LineName`, unicode ranges), AST mutations, and
   `OutputFormat` rendering (`create`, `create_compact`, `create_pretty`, and custom options).
-- Laravel for Rust 0.3 adapter crate (`laravel-rust-css-parser`) with `CssParserConfig`
+- Laravel for Rust 0.4 adapter crate (`laravel-rust-css-parser`) with `CssParserConfig`
   (`CSS_PARSER_*` environment settings), `CssParserService`, and `CssParserServiceProvider`.
 - Bounded `ParserLimits` (`max_input_bytes`, `max_nesting_depth`, `max_nodes`,
   `max_values_per_declaration`) enforced on untrusted CSS without fetching `@import` or `url()`
