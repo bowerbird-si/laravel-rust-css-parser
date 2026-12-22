@@ -237,10 +237,11 @@ impl Size {
 
 /// Formats an `f64` identically to PHP 8.5's `Size::render()`.
 ///
-/// PHP casts float to string with 14 significant digits (`precision = 14`); if that produces
-/// scientific notation (`abs >= 1e14` or `0 < abs < 1e-4`), `Size::render()` formats with
-/// `sprintf('%f', $size)` (6 decimal places, fixed point) and strips trailing zeros and a trailing
-/// decimal point, then removes any leading `0` before `.`.
+/// PHP casts a float to a string with at most 14 significant digits, rounding half to even. It
+/// uses scientific notation when the rounded value has more than 14 digits before the decimal
+/// point or fewer than 4 zeros after it. `Size::render()` then formats with `sprintf('%f', $size)`
+/// (6 decimal places, fixed point) and strips trailing zeros and a trailing decimal point.
+/// Either way, a leading `0` before the point is dropped.
 #[must_use]
 pub(crate) fn format_php_css_float(val: f64) -> String {
     if val == 0.0 {
@@ -250,18 +251,23 @@ pub(crate) fn format_php_css_float(val: f64) -> String {
             "0".to_string()
         };
     }
-    if !val.is_finite() {
-        return format!("{val}");
+    if val.is_nan() {
+        return "NAN".to_string();
+    }
+    if val.is_infinite() {
+        return if val > 0.0 { "INF" } else { "-INF" }.to_string();
     }
 
-    let abs = val.abs();
-    let raw = if !(1e-4..1e14).contains(&abs) {
+    let exponent = rounded_decimal_exponent(val.abs());
+    let raw = if !(-4..=13).contains(&exponent) {
         // PHP's `(string) $float` uses scientific notation here, so `Size::render()` falls back
         // to `sprintf('%f', $this->size)` followed by `preg_replace('/\.?0+$/', '', ...)`.
         let s = format!("{val:.6}");
         strip_php_sprintf_trailing_zeros(&s)
     } else {
-        format_php_14_sig_digits(val)
+        let decimals = (13 - exponent) as usize;
+        let s = format!("{val:.decimals$}");
+        strip_php_sprintf_trailing_zeros(&s)
     };
 
     if let Some(rest) = raw.strip_prefix("0.") {
@@ -290,13 +296,14 @@ fn strip_php_sprintf_trailing_zeros(s: &str) -> String {
     }
 }
 
-fn format_php_14_sig_digits(val: f64) -> String {
-    // Format with 14 significant digits matching PHP's `precision = 14` float-to-string.
-    let abs = val.abs();
-    let exp = abs.log10().floor() as i32;
-    let decimals = (13 - exp).max(0) as usize;
-    let s = format!("{val:.decimals$}");
-    strip_php_sprintf_trailing_zeros(&s)
+/// The decimal exponent of `abs` once PHP rounds it to 14 significant digits. Rounding
+/// `99999999999999.9` gives `1.0E+14`, so its exponent is 14 there, not 13.
+fn rounded_decimal_exponent(abs: f64) -> i32 {
+    let scientific = format!("{abs:.13e}");
+    scientific
+        .split_once('e')
+        .and_then(|(_, exponent)| exponent.parse().ok())
+        .unwrap_or(0)
 }
 
 /// A CSS string value (`Sabberworm\CSS\Value\CSSString`).
@@ -532,7 +539,7 @@ impl Color {
         }
         let full = format!("{:02x}{:02x}{:02x}", channels[0], channels[1], channels[2]);
         let bytes = full.as_bytes();
-        if bytes.len() == 6 && bytes[0] == bytes[1] && bytes[2] == bytes[3] && bytes[4] == bytes[5] {
+        if bytes[0] == bytes[1] && bytes[2] == bytes[3] && bytes[4] == bytes[5] {
             format!("#{}{}{}", bytes[0] as char, bytes[2] as char, bytes[4] as char)
         } else {
             format!("#{full}")

@@ -23,12 +23,12 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 112
+count = 263
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-15
+verified = 2026-12-22
 
 # ---------------------------------------------------------------------------
 # Parser, Settings, Charset, Escapes & Positions
@@ -42,6 +42,10 @@ core = true
 tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
   "conformance/cases/parse_core.json#basic-declaration-block",
+  "conformance/cases/recovery.json#stray-closing-braces-between-rules",
+  "conformance/cases/recovery.json#unquoted-import-location-at-eof-lenient",
+  "conformance/cases/recovery.json#calc-whitespace-only-lenient",
+  "conformance/cases/unicode_whitespace.json#unicode-whitespace-only-document",
 ]
 
 [[ability]]
@@ -84,7 +88,35 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
   "conformance/cases/parse_core.json#multibyte-disabled-ascii",
   "conformance/cases/parse_core.json#multibyte-enabled-unicode",
+  "conformance/cases/unicode_whitespace.json#nbsp-joins-compound-selector",
+  "conformance/cases/unicode_whitespace.json#nel-separates-declarations",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_unicode_whitespace",
 ]
+
+[[ability]]
+id = "parser.settings.multibyte_off_non_ascii"
+upstream = "Settings::withMultibyteSupport(false) on input that is not ASCII"
+status = "diverged"
+reason = "Without multibyte support PHP reads single bytes and fails with a RuntimeException on most non-ASCII input. The port always reads Unicode text, so that non-ASCII input parses; the setting only limits case folding and whitespace to ASCII."
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/divergences.rs::without_multibyte_support_the_port_still_reads_characters",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_differences",
+  "conformance/cases/differences.json#diff-multibyte-off-non-ascii-value",
+  "conformance/cases/differences.json#diff-multibyte-off-non-ascii-selector",
+]
+
+[[ability]]
+id = "parser.charset.non_utf8_text"
+upstream = "Settings::withDefaultCharset() with a non-UTF-8 charset, and an @charset rule inside the document"
+status = "diverged"
+reason = "PHP reads the text in that charset from the @charset rule on and fails with a RuntimeException on most non-ASCII input. The port parses UTF-8 text: decode bytes first with Parser::from_bytes, which honours both."
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/security.rs::from_bytes_decodes_latin1_declared_charset",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_differences",
+  "conformance/cases/differences.json#diff-charset-rule-non-utf8",
+  "conformance/cases/differences.json#diff-default-charset-non-utf8",
+]
+
 
 [[ability]]
 id = "parser.escapes"
@@ -95,6 +127,8 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
   "conformance/cases/parse_core.json#identifier-and-string-escapes",
   "conformance/cases/parse_core.json#identifier-escaped-punctuation",
+  "conformance/cases/value_lists.json#escaped-space-between-words",
+  "conformance/cases/value_lists.json#escaped-space-after-other-separator",
 ]
 
 [[ability]]
@@ -104,6 +138,8 @@ status = "covered"
 tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
   "conformance/cases/parse_core.json#custom-start-line-number",
+  "conformance/cases/recovery.json#failed-search-reports-last-line",
+  "conformance/cases/recovery.json#selector-error-line-inside-nested-block",
 ]
 
 # ---------------------------------------------------------------------------
@@ -132,7 +168,23 @@ tests = [
   "conformance/cases/mutations.json#list-remove",
   "conformance/cases/mutations.json#list-replace",
   "conformance/cases/mutations.json#list-splice",
+  "conformance/cases/selectors_edge.json#mutate-replace-with-two-items",
+  "conformance/cases/selectors_edge.json#mutate-splice-negative-offset-and-length",
+  "conformance/cases/selectors_edge.json#mutate-insert-before-unknown-sibling-appends",
 ]
+
+[[ability]]
+id = "list.contents_after_remove"
+upstream = "CSSList::replace() and CSSList::insertBefore() after CSSList::remove() or removeDeclarationBlockBySelector()"
+status = "diverged"
+reason = "A PHP list keeps a gap where an item was removed, and replace() and insertBefore() then mistake the stored key for a position: they act on a later item, or append. The port's lists are dense, so both act on the item they are given."
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_differences",
+  "crates/laravel-rust-css-parser-core/tests/divergences.rs::replace_and_insert_before_act_on_the_item_after_a_remove",
+  "conformance/cases/differences.json#diff-replace-after-remove-acts-on-next-item",
+  "conformance/cases/differences.json#diff-insert-before-after-remove-replaces-next",
+]
+
 
 [[ability]]
 id = "list.remove_by_selector"
@@ -142,6 +194,8 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
   "conformance/cases/mutations.json#list-remove-by-selector-single-and-all",
   "conformance/cases/mutations.json#list-remove-by-selector-all",
+  "conformance/cases/selectors_edge.json#mutate-remove-block-by-selector-keeps-nested",
+  "conformance/cases/selectors_edge.json#mutate-remove-block-by-selector-first-match-only",
 ]
 
 [[ability]]
@@ -155,6 +209,9 @@ tests = [
   "conformance/cases/selectors_and_queries.json#query-all-rule-sets",
   "conformance/cases/selectors_and_queries.json#query-all-values-default",
   "conformance/cases/selectors_and_queries.json#query-all-values-with-pattern-and-functions",
+  "conformance/cases/selectors_edge.json#query-all-values-skips-colors",
+  "conformance/cases/selectors_edge.json#query-all-values-in-function-arguments",
+  "conformance/cases/selectors_edge.json#query-all-rule-sets-nested",
 ]
 
 [[ability]]
@@ -167,6 +224,9 @@ tests = [
   "conformance/cases/selectors_and_queries.json#doc-specificity-all",
   "conformance/cases/selectors_and_queries.json#doc-specificity-gte",
   "conformance/cases/selectors_and_queries.json#doc-specificity-lt",
+  "conformance/cases/selectors_edge.json#filter-leading-space-in-search",
+  "conformance/cases/selectors_edge.json#filter-empty-search",
+  "conformance/cases/selectors_edge.json#filter-huge-search",
 ]
 
 # ---------------------------------------------------------------------------
@@ -195,6 +255,8 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/security.rs::import_and_url_are_pure_data_never_fetched",
   "conformance/cases/at_rules.json#import-url-no-media",
   "conformance/cases/at_rules.json#import-string-with-media",
+  "conformance/cases/unicode_whitespace.json#form-feed-kept-in-import-media-query",
+  "conformance/cases/recovery.json#unquoted-import-location-at-eof-lenient",
 ]
 
 [[ability]]
@@ -205,6 +267,7 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
   "conformance/cases/at_rules.json#namespace-default-string",
   "conformance/cases/at_rules.json#namespace-prefixed-url",
+  "conformance/cases/recovery.json#namespace-string-prefix-and-url",
 ]
 
 [[ability]]
@@ -216,6 +279,7 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_at_rules",
   "conformance/cases/at_rules.json#keyframes-standard",
   "conformance/cases/at_rules.json#keyframes-vendor-prefixed",
+  "conformance/cases/unicode_whitespace.json#form-feed-kept-in-keyframes-name",
 ]
 
 [[ability]]
@@ -228,6 +292,7 @@ tests = [
   "conformance/cases/at_rules.json#media-nested-blocks",
   "conformance/cases/at_rules.json#container-and-scope-and-starting-style",
   "conformance/cases/at_rules.json#document-and-region-style-and-font-feature-values",
+  "conformance/cases/unicode_whitespace.json#form-feed-kept-in-media-query",
 ]
 
 [[ability]]
@@ -263,6 +328,10 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_mutations",
   "conformance/cases/mutations.json#block-set-and-remove-selectors",
   "conformance/cases/output_format.json#format-empty-selector-throws-output-exception",
+  "conformance/cases/selectors_edge.json#mutate-set-selectors-array",
+  "conformance/cases/selectors_edge.json#mutate-set-selectors-empty-string-fails",
+  "conformance/cases/selectors_edge.json#mutate-set-selectors-trailing-comma-fails",
+  "conformance/cases/selectors_edge.json#format-strict-block-without-selectors-fails",
 ]
 
 [[ability]]
@@ -276,7 +345,30 @@ tests = [
   "conformance/cases/mutations.json#ruleset-add-declaration-before-sibling",
   "conformance/cases/mutations.json#ruleset-remove-matching-and-single-declaration",
   "conformance/cases/selectors_and_queries.json#query-declarations-prefix-and-associative",
+  "conformance/cases/selectors_edge.json#query-declarations-associative-order",
+  "conformance/cases/selectors_edge.json#query-declarations-empty-pattern-match",
 ]
+
+[[ability]]
+id = "ruleset.legacy_rule_names"
+upstream = "RuleSet::addRule() / getRules() / getRulesAssoc() / setRules() / removeRule() / removeMatchingRules() / removeAllRules(), Declaration::getRule() / setRule() and the class alias Rule (deprecated since 9.2)"
+status = "covered"
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/legacy_names.rs::legacy_rule_names_match_declaration_names",
+]
+
+[[ability]]
+id = "ruleset.declarations_after_rename"
+upstream = "RuleSet::getDeclarations(), getDeclarationsAssociative() and removeMatchingDeclarations() after Declaration::setPropertyName()"
+status = "diverged"
+reason = "PHP files each declaration under the property name it was added with and keeps searching by that name, so a declaration renamed with setPropertyName() is still found and removed under its old name. The port searches by the current property name."
+tests = [
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_differences",
+  "crates/laravel-rust-css-parser-core/tests/divergences.rs::search_uses_the_current_property_name",
+  "conformance/cases/differences.json#diff-remove-after-rename-removes-under-old-name",
+  "conformance/cases/differences.json#diff-remove-after-rename-misses-new-name",
+]
+
 
 [[ability]]
 id = "declaration.parse_and_mutate"
@@ -288,6 +380,7 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_parse_core",
   "conformance/cases/mutations.json#declaration-mutate-property-value-add-value-important",
   "conformance/cases/parse_core.json#custom-properties-preserve-case",
+  "conformance/cases/selectors_edge.json#mutate-declaration-add-value-list",
 ]
 
 # ---------------------------------------------------------------------------
@@ -304,6 +397,10 @@ tests = [
   "conformance/cases/selectors_and_queries.json#selector-combinators-and-not",
   "conformance/cases/selectors_and_queries.json#selector-escaped-colon-and-quotes",
   "conformance/cases/selectors_and_queries.json#selector-keyframe-percentage",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_edge",
+  "conformance/cases/unicode_whitespace.json#nbsp-inside-compound-selector-validation",
+  "conformance/cases/selectors_edge.json#selector-unterminated-quote-before-final-newline",
+  "conformance/cases/selectors_edge.json#selector-astral-character-is-invalid",
 ]
 
 [[ability]]
@@ -315,6 +412,8 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_selectors_and_queries",
   "conformance/cases/selectors_and_queries.json#selector-id-class-attr-pseudo",
   "conformance/cases/selectors_and_queries.json#selector-simple-element",
+  "conformance/cases/selectors_edge.json#selector-pseudo-class-prefix-not-counted",
+  "conformance/cases/selectors_edge.json#selector-pseudo-element-case-insensitive",
 ]
 
 # ---------------------------------------------------------------------------
@@ -331,6 +430,13 @@ tests = [
   "conformance/cases/values.json#sizes-absolute-units",
   "conformance/cases/values.json#sizes-relative-and-non-size-units",
   "conformance/cases/values.json#sizes-scientific-and-large",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_numbers_and_colors",
+  "conformance/cases/numbers_and_colors.json#size-leading-number-of-malformed-run",
+  "conformance/cases/numbers_and_colors.json#size-infinite",
+  "conformance/cases/numbers_and_colors.json#size-rounds-up-to-scientific-notation",
+  "conformance/cases/selectors_edge.json#mutate-first-size-inside-list",
+  "conformance/cases/selectors_edge.json#mutate-first-size-ignores-function-arguments",
+  "conformance/cases/selectors_edge.json#mutate-first-size-infinite",
 ]
 
 [[ability]]
@@ -344,6 +450,12 @@ tests = [
   "conformance/cases/values.json#colors-hex-variants",
   "conformance/cases/values.json#colors-modern-syntax-and-none",
   "conformance/cases/values.json#colors-with-var-function",
+  "conformance/cases/numbers_and_colors.json#hex-partial-digits",
+  "conformance/cases/numbers_and_colors.json#hex-negative-components",
+  "conformance/cases/numbers_and_colors.json#hex-multibyte-expanded",
+  "conformance/cases/numbers_and_colors.json#hex-multibyte-rejected",
+  "conformance/cases/numbers_and_colors.json#rgb-out-of-range-components",
+  "conformance/cases/numbers_and_colors.json#rgb-hash-short-variant",
 ]
 
 [[ability]]
@@ -377,6 +489,7 @@ tests = [
   "conformance/cases/values.json#functions-and-operators",
   "conformance/cases/values.json#microsoft-filter-lenient",
   "conformance/cases/values.json#microsoft-filter-strict",
+  "conformance/cases/recovery.json#failed-function-operator-recovery",
 ]
 
 [[ability]]
@@ -389,6 +502,9 @@ tests = [
   "conformance/cases/values.json#calc-basic-and-nested",
   "conformance/cases/values.json#calc-missing-spaces-strict",
   "conformance/cases/values.json#calc-invalid-operator-strict",
+  "conformance/cases/recovery.json#calc-whitespace-only-lenient",
+  "conformance/cases/recovery.json#calc-empty-is-valid",
+  "conformance/cases/recovery.json#calc-whitespace-only-inside-function",
 ]
 
 [[ability]]
@@ -399,6 +515,10 @@ core = true
 tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
   "conformance/cases/values.json#value-list-precedence-font-src-default",
+  "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_value_lists",
+  "conformance/cases/value_lists.json#escaped-space-after-other-separator",
+  "conformance/cases/value_lists.json#whitespace-before-comma",
+  "conformance/cases/value_lists.json#mixed-separator-precedence",
 ]
 
 [[ability]]
@@ -419,6 +539,7 @@ status = "covered"
 tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_values",
   "conformance/cases/values.json#unicode-range-values",
+  "conformance/cases/value_lists.json#unicode-range-after-values",
 ]
 
 # ---------------------------------------------------------------------------
@@ -434,6 +555,7 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_comments_and_strict",
   "conformance/cases/comments_and_strict.json#comments-every-position",
   "conformance/cases/comments_and_strict.json#comments-on-at-rules",
+  "conformance/cases/unicode_whitespace.json#nbsp-ends-comment-run",
 ]
 
 # ---------------------------------------------------------------------------
@@ -461,6 +583,10 @@ tests = [
   "crates/laravel-rust-css-parser-core/tests/conformance.rs::conformance_output_format",
   "conformance/cases/output_format.json#format-no-trailing-semicolon-and-custom-spaces",
   "conformance/cases/output_format.json#format-indent-with-tabs-and-block-spacing",
+  "conformance/cases/selectors_edge.json#format-list-separator-overrides",
+  "conformance/cases/selectors_edge.json#format-selector-separator-and-combinator-spacing",
+  "conformance/cases/selectors_edge.json#format-indent-with-spaces-and-tabs",
+  "conformance/cases/selectors_edge.json#format-indent-with-three-tabs",
 ]
 
 [[ability]]
@@ -482,4 +608,5 @@ tests = [
   "conformance/cases/output_format.json#format-single-quotes-and-no-rgb-hash",
   "conformance/cases/output_format.json#format-render-comments-enabled",
   "conformance/cases/output_format.json#format-empty-selector-ignored-when-lenient",
+  "conformance/cases/selectors_edge.json#format-lenient-skips-block-without-selectors",
 ]

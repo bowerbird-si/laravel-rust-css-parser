@@ -11,6 +11,7 @@ use crate::ast::{
 };
 use crate::comment::Comment;
 use crate::error::{ParseError, TokenMatchType};
+use crate::output::OutputFormat;
 use crate::selector::{Combinator, CompoundSelector, Selector, SelectorComponent};
 use crate::settings::{ParserLimits, Settings};
 use crate::value::{
@@ -333,7 +334,7 @@ impl ParserState {
         let mut consumed = String::new();
         loop {
             while let Some(ch) = self.peek_char() {
-                if is_php_whitespace(ch) {
+                if self.is_whitespace(ch) {
                     consumed.push_str(&self.consume_count(1)?);
                 } else {
                     break;
@@ -370,7 +371,6 @@ impl ParserState {
     ) -> Result<String, ParseError> {
         let mut out = String::new();
         let start_pos = self.pos;
-        let start_line = self.line_number;
 
         comments.extend(self.consume_comments()?);
         while !self.is_end() {
@@ -381,9 +381,6 @@ impl ParserState {
                     out.push(ch);
                 } else if !consume_end {
                     self.pos = self.pos.saturating_sub(1);
-                    if ch == '\n' {
-                        self.line_number = self.line_number.saturating_sub(1);
-                    }
                 }
                 return Ok(out);
             }
@@ -396,7 +393,6 @@ impl ParserState {
         }
 
         self.pos = start_pos;
-        self.line_number = start_line;
         let stop_desc: Vec<String> = stop_chars.iter().map(char::to_string).collect();
         Err(ParseError::unexpected_eof(
             format!("One of (\"{}\")", stop_desc.join("\",\"")),
@@ -427,7 +423,7 @@ impl ParserState {
                 }
                 if hex.len() < 6
                     && let Some(ws) = self.peek_char()
-                    && is_php_whitespace(ws)
+                    && self.is_whitespace(ws)
                 {
                     if self.comes("\r\n", false) {
                         self.consume_count(2)?;
@@ -504,8 +500,45 @@ impl ParserState {
     }
 }
 
-fn is_php_whitespace(c: char) -> bool {
+impl ParserState {
+    /// Whether `c` is whitespace for `Sabberworm\CSS\Parsing\ParserState`, whose `\s` patterns run
+    /// in UTF-8 mode: ASCII whitespace plus the Unicode spaces PHP's regex engine matches there
+    /// when multibyte support is on.
+    fn is_whitespace(&self, c: char) -> bool {
+        if self.settings.has_multibyte_support() {
+            is_pcre_space(c)
+        } else {
+            is_ascii_whitespace(c)
+        }
+    }
+}
+
+fn is_ascii_whitespace(c: char) -> bool {
     matches!(c, ' ' | '\t' | '\n' | '\r' | '\x0C' | '\x0B')
+}
+
+/// Whether `c` is whitespace for a PHP regular expression in UTF-8 mode (`\s`): ASCII whitespace,
+/// U+0085, U+00A0 and the Unicode space separators.
+pub(crate) fn is_pcre_space(c: char) -> bool {
+    is_ascii_whitespace(c)
+        || matches!(
+            c,
+            '\u{0085}'
+                | '\u{00A0}'
+                | '\u{1680}'
+                | '\u{180E}'
+                | '\u{2028}'
+                | '\u{2029}'
+                | '\u{202F}'
+                | '\u{205F}'
+                | '\u{3000}'
+        )
+        || ('\u{2000}'..='\u{200A}').contains(&c)
+}
+
+/// PHP's `trim()` with its default character list.
+pub(crate) fn php_trim(s: &str) -> &str {
+    s.trim_matches(|c| matches!(c, ' ' | '\n' | '\r' | '\t' | '\x0B' | '\0'))
 }
 
 fn first_utf8_byte(c: char) -> u8 {
@@ -602,48 +635,58 @@ fn parse_list_item(
     existing_count: usize,
 ) -> Result<ListItemParse, ParseError> {
     let is_root = kind == ListKind::Document;
-    if state.comes("@", false) {
-        let Some(at_rule) = parse_at_rule(state)? else {
-            return Ok(ListItemParse::EndOfList);
-        };
-        if let CssListItem::Charset(ref charset) = at_rule {
-            if !is_root {
-                return Err(ParseError::unexpected_token(
-                    "@charset may only occur in root document",
-                    "",
-                    TokenMatchType::Custom,
-                    Some(state.current_line()),
-                ));
-            }
-            if existing_count > 0 {
-                return Err(ParseError::unexpected_token(
-                    "@charset must be the first parseable token in a document",
-                    "",
-                    TokenMatchType::Custom,
-                    Some(state.current_line()),
-                ));
-            }
-            state.set_charset(charset.charset().to_string());
+    loop {
+        if state.comes("@", false) {
+            return parse_at_rule_item(state, is_root, existing_count);
         }
-        Ok(ListItemParse::Item(at_rule))
-    } else if state.comes("}", false) {
-        if is_root {
-            if state.lenient() {
-                state.consume_count(1)?;
-                if state.is_end() {
-                    return Ok(ListItemParse::Skip);
-                }
-                return parse_list_item(state, kind, existing_count);
-            }
+        if !state.comes("}", false) {
+            break;
+        }
+        if !is_root {
+            return Ok(ListItemParse::EndOfList);
+        }
+        if !state.lenient() {
             return Err(ParseError::source("Unopened {", Some(state.current_line())));
         }
-        Ok(ListItemParse::EndOfList)
-    } else {
-        match parse_declaration_block(state, kind == ListKind::KeyFrame)? {
-            Some(block) => Ok(ListItemParse::Item(CssListItem::DeclarationBlock(block))),
-            None => Ok(ListItemParse::Skip),
+        state.consume_count(1)?;
+        if state.is_end() {
+            return Ok(ListItemParse::Skip);
         }
     }
+    match parse_declaration_block(state, kind == ListKind::KeyFrame)? {
+        Some(block) => Ok(ListItemParse::Item(CssListItem::DeclarationBlock(block))),
+        None => Ok(ListItemParse::Skip),
+    }
+}
+
+fn parse_at_rule_item(
+    state: &mut ParserState,
+    is_root: bool,
+    existing_count: usize,
+) -> Result<ListItemParse, ParseError> {
+    let Some(at_rule) = parse_at_rule(state)? else {
+        return Ok(ListItemParse::EndOfList);
+    };
+    if let CssListItem::Charset(charset) = &at_rule {
+        if !is_root {
+            return Err(ParseError::unexpected_token(
+                "@charset may only occur in root document",
+                "",
+                TokenMatchType::Custom,
+                Some(state.current_line()),
+            ));
+        }
+        if existing_count > 0 {
+            return Err(ParseError::unexpected_token(
+                "@charset must be the first parseable token in a document",
+                "",
+                TokenMatchType::Custom,
+                Some(state.current_line()),
+            ));
+        }
+        state.set_charset(charset.charset().to_string());
+    }
+    Ok(ListItemParse::Item(at_rule))
 }
 
 fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseError> {
@@ -660,7 +703,7 @@ fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseEr
         let mut media_query = None;
         if !state.comes(";", false) {
             let raw = state.consume_until(&[';'], true, false, false, &mut ignored)?;
-            let trimmed = raw.trim();
+            let trimmed = php_trim(&raw);
             if !trimmed.is_empty() {
                 media_query = Some(trimmed.to_string());
             }
@@ -687,7 +730,7 @@ fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseEr
         let mut kf = KeyFrame::new(Some(line));
         kf.set_vendor_keyframe(identifier);
         let anim_name = state.consume_until(&['{'], false, false, true, &mut ignored)?;
-        kf.set_animation_name(anim_name.trim().to_string());
+        kf.set_animation_name(php_trim(&anim_name).to_string());
         state.enter_nesting()?;
         let mut contents = Vec::new();
         let mut comments = Vec::new();
@@ -711,13 +754,19 @@ fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseEr
             (None, first)
         };
         state.consume_until(&[';'], true, true, true, &mut ignored)?;
+        // PHP hands the offending value to its exception: a plain string as written, anything
+        // else as a `TypeError`. The port reports the rendered value instead of failing.
+        let describe = |value: &Value| match value {
+            Value::Raw(text) => text.clone(),
+            other => other.render(&OutputFormat::create()),
+        };
         let prefix_str = match prefix {
             None => None,
-            Some(Value::Raw(s)) => Some(s),
-            Some(_) => {
+            Some(Value::Raw(text)) => Some(text),
+            Some(other) => {
                 return Err(ParseError::unexpected_token(
                     "Wrong namespace prefix",
-                    "",
+                    describe(&other),
                     TokenMatchType::Custom,
                     Some(line),
                 ));
@@ -726,10 +775,10 @@ fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseEr
         let ns_url = match url_val {
             Value::String(s) => NamespaceUrl::String(s),
             Value::Url(u) => NamespaceUrl::Url(u),
-            _ => {
+            other => {
                 return Err(ParseError::unexpected_token(
                     "Wrong namespace url of invalid type",
-                    "",
+                    describe(&other),
                     TokenMatchType::Custom,
                     Some(line),
                 ));
@@ -743,10 +792,8 @@ fn parse_at_rule(state: &mut ParserState) -> Result<Option<CssListItem>, ParseEr
     }
 
     // Generic at-rule: either statement (`;`), block list (`{`), or rule set (`{`).
-    let arguments = state
-        .consume_until(&['{', ';'], false, false, false, &mut ignored)?
-        .trim()
-        .to_string();
+    let arguments = state.consume_until(&['{', ';'], false, false, false, &mut ignored)?;
+    let arguments = php_trim(&arguments).to_string();
     if state.comes(";", false) {
         state.consume_str(";")?;
         return Ok(Some(CssListItem::AtRuleStatement(AtRuleStatement::new(
@@ -860,11 +907,12 @@ pub(crate) fn parse_single_selector_str(
     let mut comments = Vec::new();
     let components = parse_selector_components(&mut state, &mut comments)?;
     if !state.is_end() {
+        // PHP raises this one without a line number.
         return Err(ParseError::unexpected_token(
             "EOF",
             state.peek(5),
             TokenMatchType::Literal,
-            Some(state.current_line()),
+            None,
         ));
     }
     Ok(components)
@@ -1170,9 +1218,32 @@ fn delimiters_for_property(property_name: &str) -> &'static [&'static str] {
     }
 }
 
+/// One entry of the stack PHP's `Value::parseValue()` builds: a parsed value, or a plain string
+/// (a keyword, an operator such as `/`, or a separator).
 enum StackItem {
     Val(Value),
-    Delim(String),
+    Str(String),
+}
+
+impl StackItem {
+    /// Whether PHP's `$delimiter !== $stack[$offset + 1]` is false. PHP keeps keywords and
+    /// operators as plain strings next to the separators and compares them as strings, so one
+    /// whose text equals a separator takes that separator's place.
+    fn is_str(&self, text: &str) -> bool {
+        let string = match self {
+            Self::Str(string) => Some(string.as_str()),
+            Self::Val(Value::Raw(string)) => Some(string.as_str()),
+            Self::Val(_) => None,
+        };
+        string == Some(text)
+    }
+
+    fn into_value(self) -> Value {
+        match self {
+            Self::Val(value) => value,
+            Self::Str(text) => Value::Raw(text),
+        }
+    }
 }
 
 fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Value, ParseError> {
@@ -1192,14 +1263,14 @@ fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Valu
             for &delim in list_delimiters {
                 if state.comes(delim, false) {
                     let consumed = state.consume_str(delim)?;
-                    stack.push(StackItem::Delim(consumed));
+                    stack.push(StackItem::Str(consumed));
                     state.consume_whitespace(&mut ignored)?;
                     found = true;
                     break;
                 }
             }
             if !found {
-                stack.push(StackItem::Delim(" ".to_string()));
+                stack.push(StackItem::Str(" ".to_string()));
             }
         }
         value_count = value_count.saturating_add(1);
@@ -1215,21 +1286,15 @@ fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Valu
     }
 
     for &delim in list_delimiters {
-        if stack.len() == 1 {
-            if let Some(StackItem::Val(v)) = stack.pop() {
-                return Ok(v);
-            }
-            break;
+        if let [single] = stack.as_mut_slice() {
+            return Ok(std::mem::replace(single, StackItem::Str(String::new())).into_value());
         }
         let mut new_stack: Vec<StackItem> = Vec::new();
         let stack_len = stack.len();
         let mut offset = 0;
         while offset < stack_len {
-            let is_match =
-                offset + 1 < stack_len && matches!(&stack[offset + 1], StackItem::Delim(d) if d == delim);
-            if !is_match {
-                // Move element at offset out using swap/replace placeholder.
-                let item = std::mem::replace(&mut stack[offset], StackItem::Delim(String::new()));
+            if offset + 1 >= stack_len || !stack[offset + 1].is_str(delim) {
+                let item = std::mem::replace(&mut stack[offset], StackItem::Str(String::new()));
                 new_stack.push(item);
                 offset += 1;
                 continue;
@@ -1237,7 +1302,7 @@ fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Valu
             let mut length = 2_usize;
             let mut i = offset + 3;
             while i < stack_len {
-                if matches!(&stack[i], StackItem::Delim(d) if d == delim) {
+                if stack[i].is_str(delim) {
                     length += 1;
                     i += 2;
                 } else {
@@ -1248,10 +1313,13 @@ fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Valu
             let mut list = RuleValueList::new(delim, Some(state.current_line()));
             let mut k = offset;
             while k - offset < length * 2 {
-                let item = std::mem::replace(&mut stack[k], StackItem::Delim(String::new()));
-                if let StackItem::Val(v) = item {
-                    list.add_list_component(v);
-                }
+                // For some inputs PHP reads past the end of its stack here and gets `null`.
+                let component = if k >= stack_len {
+                    Value::Raw(String::new())
+                } else {
+                    std::mem::replace(&mut stack[k], StackItem::Str(String::new())).into_value()
+                };
+                list.add_list_component(component);
                 k += 2;
             }
             new_stack.push(StackItem::Val(Value::RuleValueList(list)));
@@ -1260,15 +1328,14 @@ fn parse_value(state: &mut ParserState, list_delimiters: &[&str]) -> Result<Valu
         stack = new_stack;
     }
 
-    if let Some(StackItem::Val(v)) = stack.into_iter().next() {
-        Ok(v)
-    } else {
-        Err(ParseError::unexpected_token(
+    match stack.into_iter().next() {
+        Some(item) => Ok(item.into_value()),
+        None => Err(ParseError::unexpected_token(
             format!(" {} ", state.peek(1)),
             format!("{}{}", state.peek_offset(1, -1), state.peek(2)),
             TokenMatchType::Literal,
             Some(state.current_line()),
-        ))
+        )),
     }
 }
 
@@ -1393,7 +1460,7 @@ fn parse_size(state: &mut ParserState, is_color_component: bool) -> Result<Size,
         }
     }
 
-    let parsed: f64 = num.parse().unwrap_or(0.0);
+    let parsed = php_float_cast(&num);
     Ok(Size::new(
         parsed,
         unit,
@@ -1413,67 +1480,132 @@ fn parse_color(state: &mut ParserState) -> Result<Value, ParseError> {
 fn parse_hex_color(state: &mut ParserState) -> Result<Value, ParseError> {
     state.consume_str("#")?;
     let raw_hex = state.parse_identifier(false)?;
-    let expanded = match raw_hex.len() {
-        3 => {
-            let b: Vec<char> = raw_hex.chars().collect();
-            format!("{0}{0}{1}{1}{2}{2}", b[0], b[1], b[2])
+    // PHP measures the identifier with `strlen()` (characters, bytes without multibyte support)
+    // but expands it by byte offset, then measures the result again. Each step is mirrored, so
+    // every identifier yields the colour PHP computes or its "Invalid hex color value" error.
+    let multibyte = state.settings.has_multibyte_support();
+    let strlen = |bytes: &[u8]| {
+        if multibyte {
+            php_mb_strlen(bytes)
+        } else {
+            bytes.len()
         }
-        4 => {
-            let b: Vec<char> = raw_hex.chars().collect();
-            format!("{0}{0}{1}{1}{2}{2}{3}{3}", b[0], b[1], b[2], b[3])
+    };
+    let bytes = raw_hex.as_bytes();
+    let expanded: Vec<u8> = match strlen(bytes) {
+        3 | 4 => {
+            let count = strlen(bytes);
+            (0..count).flat_map(|i| [bytes[i], bytes[i]]).collect()
         }
-        _ => raw_hex.clone(),
+        _ => bytes.to_vec(),
+    };
+    let component = |pair: &[u8], line| Size::new(php_intval_base16(pair) as f64, None, true, Some(line));
+
+    let line = state.current_line();
+    let components = match strlen(&expanded) {
+        8 => {
+            let alpha = ((php_intval_base16(&expanded[6..8]) as f64 / 255.0) * 100.0).round() / 100.0;
+            vec![
+                ("r".to_string(), Value::Size(component(&expanded[0..2], line))),
+                ("g".to_string(), Value::Size(component(&expanded[2..4], line))),
+                ("b".to_string(), Value::Size(component(&expanded[4..6], line))),
+                (
+                    "a".to_string(),
+                    Value::Size(Size::new(alpha, None, true, Some(line))),
+                ),
+            ]
+        }
+        6 => vec![
+            ("r".to_string(), Value::Size(component(&expanded[0..2], line))),
+            ("g".to_string(), Value::Size(component(&expanded[2..4], line))),
+            ("b".to_string(), Value::Size(component(&expanded[4..6], line))),
+        ],
+        _ => {
+            return Err(ParseError::unexpected_token(
+                "Invalid hex color value",
+                String::from_utf8_lossy(&expanded),
+                TokenMatchType::Custom,
+                Some(line),
+            ));
+        }
     };
 
-    let line = Some(state.current_line());
-    let parse_byte = |slice: &str| -> f64 { u8::from_str_radix(slice, 16).unwrap_or(0) as f64 };
+    Ok(Value::Color(Color::new(components, Some(line))))
+}
 
-    let components = if expanded.len() == 8 && expanded.is_ascii() {
-        let a_raw = parse_byte(&expanded[6..8]);
-        let a_mapped = ((a_raw / 255.0) * 100.0).round() / 100.0;
-        vec![
-            (
-                "r".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[0..2]), None, true, line)),
-            ),
-            (
-                "g".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[2..4]), None, true, line)),
-            ),
-            (
-                "b".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[4..6]), None, true, line)),
-            ),
-            (
-                "a".to_string(),
-                Value::Size(Size::new(a_mapped, None, true, line)),
-            ),
-        ]
-    } else if expanded.len() == 6 && expanded.is_ascii() {
-        vec![
-            (
-                "r".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[0..2]), None, true, line)),
-            ),
-            (
-                "g".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[2..4]), None, true, line)),
-            ),
-            (
-                "b".to_string(),
-                Value::Size(Size::new(parse_byte(&expanded[4..6]), None, true, line)),
-            ),
-        ]
-    } else {
-        return Err(ParseError::unexpected_token(
-            "Invalid hex color value",
-            raw_hex,
-            TokenMatchType::Custom,
-            line,
-        ));
-    };
+/// PHP's `intval($string, 16)`: leading whitespace, an optional sign, then the leading hex digits.
+fn php_intval_base16(bytes: &[u8]) -> i64 {
+    let mut i = 0;
+    while i < bytes.len() && is_ascii_whitespace(bytes[i] as char) {
+        i += 1;
+    }
+    let mut negative = false;
+    if i < bytes.len() && matches!(bytes[i], b'+' | b'-') {
+        negative = bytes[i] == b'-';
+        i += 1;
+    }
+    let mut value: i64 = 0;
+    while i < bytes.len() && bytes[i].is_ascii_hexdigit() {
+        let digit = match bytes[i] {
+            b'0'..=b'9' => bytes[i] - b'0',
+            b'a'..=b'f' => bytes[i] - b'a' + 10,
+            _ => bytes[i] - b'A' + 10,
+        };
+        value = value.wrapping_mul(16).wrapping_add(i64::from(digit));
+        i += 1;
+    }
+    if negative { -value } else { value }
+}
 
-    Ok(Value::Color(Color::new(components, line)))
+/// PHP's `mb_strlen($string, 'UTF-8')`: one per character, and one per ill-formed sequence.
+fn php_mb_strlen(bytes: &[u8]) -> usize {
+    String::from_utf8_lossy(bytes).chars().count()
+}
+
+/// PHP's `(float)` cast of a string: the longest leading number, `0.0` when there is none.
+fn php_float_cast(text: &str) -> f64 {
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() && is_ascii_whitespace(bytes[i] as char) {
+        i += 1;
+    }
+    let start = i;
+    if i < bytes.len() && matches!(bytes[i], b'+' | b'-') {
+        i += 1;
+    }
+    let integer_start = i;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    let mut digit_count = i - integer_start;
+    if i < bytes.len() && bytes[i] == b'.' {
+        let fraction_start = i + 1;
+        let mut end = fraction_start;
+        while end < bytes.len() && bytes[end].is_ascii_digit() {
+            end += 1;
+        }
+        if digit_count > 0 || end > fraction_start {
+            digit_count += end - fraction_start;
+            i = end;
+        }
+    }
+    if digit_count == 0 {
+        return 0.0;
+    }
+    if i < bytes.len() && matches!(bytes[i], b'e' | b'E') {
+        let mut end = i + 1;
+        if end < bytes.len() && matches!(bytes[end], b'+' | b'-') {
+            end += 1;
+        }
+        let exponent_start = end;
+        while end < bytes.len() && bytes[end].is_ascii_digit() {
+            end += 1;
+        }
+        if end > exponent_start {
+            i = end;
+        }
+    }
+    text[start..i].parse().unwrap_or(0.0)
 }
 
 fn parse_color_function(state: &mut ParserState) -> Result<Value, ParseError> {
@@ -1573,16 +1705,28 @@ fn parse_css_string(state: &mut ParserState) -> Result<CssString, ParseError> {
     }
     let mut result = String::new();
     match quote {
-        None => {
-            while let Some(ch) = state.peek_char() {
-                if is_php_whitespace(ch) || matches!(ch, '{' | '}' | '(' | ')' | '<' | '>' | '[' | ']') {
-                    break;
+        None => loop {
+            match state.peek_char() {
+                // PHP reads one more character, so an unquoted string cannot end at the end of the input.
+                None => {
+                    return Err(ParseError::unexpected_eof(
+                        "1",
+                        state.peek(5),
+                        TokenMatchType::Count,
+                        Some(state.line_number),
+                    ));
                 }
-                if let Some(piece) = state.parse_character(false)? {
-                    result.push_str(&piece);
+                Some(ch)
+                    if !(state.is_whitespace(ch)
+                        || matches!(ch, '{' | '}' | '(' | ')' | '<' | '>' | '[' | ']')) =>
+                {
+                    if let Some(piece) = state.parse_character(false)? {
+                        result.push_str(&piece);
+                    }
                 }
+                Some(_) => break,
             }
-        }
+        },
         Some(q) => {
             let q_str = q.to_string();
             while !state.comes(&q_str, false) {
@@ -1694,7 +1838,9 @@ fn parse_calc_body(state: &mut ParserState, name: String) -> Result<CalcFunction
     }
 
     let mut calc_list = CalcRuleValueList::new(Some(state.current_line()));
-    let mut nesting: usize = 0;
+    // PHP decrements the level without checking it, so whitespace before the closing parenthesis
+    // makes the body run on and fail; the level is signed to follow it there.
+    let mut nesting: isize = 0;
     let mut last_kind = LastKind::None;
     let mut value_count = 0_usize;
     let mut ignored = Vec::new();
@@ -1705,8 +1851,8 @@ fn parse_calc_body(state: &mut ParserState, name: String) -> Result<CalcFunction
         }
         state.consume_whitespace(&mut ignored)?;
         if state.comes("(", false) {
-            nesting = nesting.saturating_add(1);
-            if nesting + state.nesting_depth > state.limits().max_nesting_depth {
+            nesting += 1;
+            if nesting as usize + state.nesting_depth > state.limits().max_nesting_depth {
                 return Err(ParseError::LimitExceeded(format!(
                     "calc() nesting depth exceeds max_nesting_depth {}",
                     state.limits().max_nesting_depth
@@ -1716,9 +1862,6 @@ fn parse_calc_body(state: &mut ParserState, name: String) -> Result<CalcFunction
             state.consume_whitespace(&mut ignored)?;
             continue;
         } else if state.comes(")", false) {
-            if nesting == 0 {
-                break;
-            }
             nesting -= 1;
             calc_list.add_list_component(Value::Raw(state.consume_count(1)?));
             state.consume_whitespace(&mut ignored)?;
@@ -1745,12 +1888,12 @@ fn parse_calc_body(state: &mut ParserState, name: String) -> Result<CalcFunction
                         .peek_offset(1, -1)
                         .chars()
                         .next()
-                        .is_some_and(is_php_whitespace);
+                        .is_some_and(is_ascii_whitespace);
                     let after_ws = state
                         .peek_offset(1, 1)
                         .chars()
                         .next()
-                        .is_some_and(is_php_whitespace);
+                        .is_some_and(is_ascii_whitespace);
                     if !before_ws || !after_ws {
                         return Err(ParseError::unexpected_token(
                             format!(" {} ", state.peek(1)),

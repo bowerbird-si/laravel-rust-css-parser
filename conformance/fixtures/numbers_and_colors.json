@@ -1,0 +1,2136 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "numbers_and_colors",
+    "cases": [
+        {
+            "id": "size-leading-number-of-malformed-run",
+            "op": "parse",
+            "css": ".a { a: 1.2.3px; b: 1e5e5; c: 1..2px; d: 1.5.5.5em; e: 1e+px; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.2,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 18,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 100000.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 28,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 39,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.5,
+                                        "unit": "em",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 53,
+                                    "comments": [],
+                                    "property": "e",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: 1.2px;b: 100000;c: 1px;d: 1.5em;e: 1px;}",
+                    "compact": ".a{a:1.2px;b:100000;c:1px;d:1.5em;e:1px}",
+                    "pretty": "\n.a {\n\ta: 1.2px;\n\tb: 100000;\n\tc: 1px;\n\td: 1.5em;\n\te: 1px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "size-infinite",
+            "op": "parse",
+            "css": ".a { a: 1e999px; b: -1e999px; c: 1e400; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": "INF",
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 18,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": "-INF",
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 31,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": "INF",
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: INFpx;b: -INFpx;c: INF;}",
+                    "compact": ".a{a:INFpx;b:-INFpx;c:INF}",
+                    "pretty": "\n.a {\n\ta: INFpx;\n\tb: -INFpx;\n\tc: INF;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "size-fixed-point-boundaries",
+            "op": "parse",
+            "css": ".a { a: 0.0001px; b: 0.00001px; c: 99999999999999px; d: 100000000000000px; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.0001,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 19,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0e-5,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 33,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 99999999999999.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 54,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 100000000000000.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: .0001px;b: .00001px;c: 99999999999999px;d: 100000000000000px;}",
+                    "compact": ".a{a:.0001px;b:.00001px;c:99999999999999px;d:100000000000000px}",
+                    "pretty": "\n.a {\n\ta: .0001px;\n\tb: .00001px;\n\tc: 99999999999999px;\n\td: 100000000000000px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "size-rounds-up-to-scientific-notation",
+            "op": "parse",
+            "css": ".a { a: 99999999999999.9px; b: 99999999999999.5px; c: 99999999999999.4px; d: 99999999999999.95px; e: 9999999999999.95px; f: -99999999999999.9px; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 99999999999999.9,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 29,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 99999999999999.5,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 52,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 99999999999999.4,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 75,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 99999999999999.95,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 99,
+                                    "comments": [],
+                                    "property": "e",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 9999999999999.95,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 122,
+                                    "comments": [],
+                                    "property": "f",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": -99999999999999.9,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: 99999999999999.90625px;b: 99999999999999.5px;c: 99999999999999px;d: 99999999999999.953125px;e: 9999999999999.9px;f: -99999999999999.90625px;}",
+                    "compact": ".a{a:99999999999999.90625px;b:99999999999999.5px;c:99999999999999px;d:99999999999999.953125px;e:9999999999999.9px;f:-99999999999999.90625px}",
+                    "pretty": "\n.a {\n\ta: 99999999999999.90625px;\n\tb: 99999999999999.5px;\n\tc: 99999999999999px;\n\td: 99999999999999.953125px;\n\te: 9999999999999.9px;\n\tf: -99999999999999.90625px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "size-negative-zero-and-unit-order",
+            "op": "parse",
+            "css": ".a { a: -0px; b: -0; c: 1PX; d: 1Em; e: 1mozmm; f: 1kHz; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": -0.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": -0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 22,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 30,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "em",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "e",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "mozmm",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 49,
+                                    "comments": [],
+                                    "property": "f",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "kHz",
+                                        "is_color_component": false,
+                                        "is_size": false,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: -0px;b: -0;c: 1px;d: 1em;e: 1mozmm;f: 1kHz;}",
+                    "compact": ".a{a:-0px;b:-0;c:1px;d:1em;e:1mozmm;f:1kHz}",
+                    "pretty": "\n.a {\n\ta: -0px;\n\tb: -0;\n\tc: 1px;\n\td: 1em;\n\te: 1mozmm;\n\tf: 1kHz;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "size-long-significand",
+            "op": "parse",
+            "css": ".a { a: 0.1px; b: 0.30000000000000004px; c: 1.00000000000001px; d: 123456789.123456789px; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.1,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 16,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.30000000000000004,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 42,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.00000000000001,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 65,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 123456789.12345679,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: .1px;b: .3px;c: 1px;d: 123456789.12346px;}",
+                    "compact": ".a{a:.1px;b:.3px;c:1px;d:123456789.12346px}",
+                    "pretty": "\n.a {\n\ta: .1px;\n\tb: .3px;\n\tc: 1px;\n\td: 123456789.12346px;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "hex-partial-digits",
+            "op": "parse",
+            "css": ".a { a: #12345g; b: #1g2; c: #zzzzzzzz; d: #12; e: #1; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 18.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 52.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 5.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 18,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 34.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 27,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgba",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "a",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: #123405;b: #102;c: rgba(0,0,0,0);}",
+                    "compact": ".a{a:#123405;b:#102;c:rgba(0,0,0,0)}",
+                    "pretty": "\n.a {\n\ta: #123405;\n\tb: #102;\n\tc: rgba(0, 0, 0, 0);\n}\n"
+                }
+            }
+        },
+        {
+            "id": "hex-negative-components",
+            "op": "parse",
+            "css": ".a { color: #-1-1-1; background: #abcd; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": -1.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": -1.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": -1.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 31,
+                                    "comments": [],
+                                    "property": "background",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgba",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 170.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 187.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 204.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "a",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.87,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: #fff;background: rgba(170,187,204,.87);}",
+                    "compact": ".a{color:#fff;background:rgba(170,187,204,.87)}",
+                    "pretty": "\n.a {\n\tcolor: #fff;\n\tbackground: rgba(170, 187, 204, .87);\n}\n"
+                }
+            }
+        },
+        {
+            "id": "hex-multibyte-expanded",
+            "op": "parse",
+            "css": ".a { a: #abé; b: #ééab; c: #aa中; d: #a中中a; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 170.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 187.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 25,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 170.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 170.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 34,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 170.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: #ab0;b: #000;c: #aa0;d: #a00;}",
+                    "compact": ".a{a:#ab0;b:#000;c:#aa0;d:#a00}",
+                    "pretty": "\n.a {\n\ta: #ab0;\n\tb: #000;\n\tc: #aa0;\n\td: #a00;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "hex-multibyte-rejected",
+            "op": "parse",
+            "css": ".a { a: #éab; b: #aééé; c: #中; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": []
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {}",
+                    "compact": ".a{}",
+                    "pretty": "\n.a {}\n"
+                }
+            }
+        },
+        {
+            "id": "rgb-out-of-range-components",
+            "op": "parse",
+            "css": ".a { color: rgb(300, -1, 1.9); background: rgb(255.5, 0, 0); }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 300.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": -1.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 1.9,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 41,
+                                    "comments": [],
+                                    "property": "background",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 255.5,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: #12cffffffffffffffff01;background: #f00;}",
+                    "compact": ".a{color:#12cffffffffffffffff01;background:#f00}",
+                    "pretty": "\n.a {\n\tcolor: #12cffffffffffffffff01;\n\tbackground: #f00;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "rgb-hash-short-variant",
+            "op": "parse",
+            "css": ".a { a: rgb(17, 17, 17); b: rgb(18, 18, 18); c: rgb(0, 0, 0); d: rgb(255, 255, 255); }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 17.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 26,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 18.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 18.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 18.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 46,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 0.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 63,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 255.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 255.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 255.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: #111;b: #121212;c: #000;d: #fff;}",
+                    "compact": ".a{a:#111;b:#121212;c:#000;d:#fff}",
+                    "pretty": "\n.a {\n\ta: #111;\n\tb: #121212;\n\tc: #000;\n\td: #fff;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "color-hex-and-function-mixed-with-operators",
+            "op": "parse",
+            "css": ".a { color: #fff/#000 rgb(1,2,3); }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": "/",
+                                        "components": [
+                                            {
+                                                "type": "Color",
+                                                "line": 1,
+                                                "mode": "rgb",
+                                                "components": [
+                                                    {
+                                                        "key": "r",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 255.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "g",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 255.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "b",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 255.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": " ",
+                                                "components": [
+                                                    {
+                                                        "type": "Color",
+                                                        "line": 1,
+                                                        "mode": "rgb",
+                                                        "components": [
+                                                            {
+                                                                "key": "r",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 0.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": false
+                                                                }
+                                                            },
+                                                            {
+                                                                "key": "g",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 0.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": false
+                                                                }
+                                                            },
+                                                            {
+                                                                "key": "b",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 0.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": false
+                                                                }
+                                                            }
+                                                        ]
+                                                    },
+                                                    {
+                                                        "type": "Color",
+                                                        "line": 1,
+                                                        "mode": "rgb",
+                                                        "components": [
+                                                            {
+                                                                "key": "r",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 1.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": true
+                                                                }
+                                                            },
+                                                            {
+                                                                "key": "g",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 2.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": true
+                                                                }
+                                                            },
+                                                            {
+                                                                "key": "b",
+                                                                "value": {
+                                                                    "type": "Size",
+                                                                    "line": 1,
+                                                                    "size": 3.0,
+                                                                    "unit": null,
+                                                                    "is_color_component": true,
+                                                                    "is_size": false,
+                                                                    "is_relative": true
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {color: #fff/#000 #010203;}",
+                    "compact": ".a{color:#fff/#000 #010203}",
+                    "pretty": "\n.a {\n\tcolor: #fff/#000 #010203;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "color-function-var-and-none",
+            "op": "parse",
+            "css": ".a { a: rgb(var(--a), 2, 3); b: rgb(none, 2, 3); c: rgb(1px 2% 3); d: hsl(1,2%,3%); }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 6,
+                                    "comments": [],
+                                    "property": "a",
+                                    "value": {
+                                        "type": "CSSFunction",
+                                        "line": 1,
+                                        "name": "rgb",
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "CSSFunction",
+                                                "line": 1,
+                                                "name": "var",
+                                                "separator": ",",
+                                                "components": [
+                                                    {
+                                                        "type": "String",
+                                                        "value": "--a"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 2.0,
+                                                "unit": null,
+                                                "is_color_component": true,
+                                                "is_size": false,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 3.0,
+                                                "unit": null,
+                                                "is_color_component": true,
+                                                "is_size": false,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 50,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "rgb",
+                                        "components": [
+                                            {
+                                                "key": "r",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 1.0,
+                                                    "unit": "px",
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": false
+                                                }
+                                            },
+                                            {
+                                                "key": "g",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 2.0,
+                                                    "unit": "%",
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "b",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 3.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 68,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "Color",
+                                        "line": 1,
+                                        "mode": "hsl",
+                                        "components": [
+                                            {
+                                                "key": "h",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 1.0,
+                                                    "unit": null,
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "s",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 2.0,
+                                                    "unit": "%",
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            },
+                                            {
+                                                "key": "l",
+                                                "value": {
+                                                    "type": "Size",
+                                                    "line": 1,
+                                                    "size": 3.0,
+                                                    "unit": "%",
+                                                    "is_color_component": true,
+                                                    "is_size": false,
+                                                    "is_relative": true
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": ".a {a: rgb(var(--a),2,3);c: rgb(1px,2%,3);d: hsl(1,2%,3%);}",
+                    "compact": ".a{a:rgb(var(--a),2,3);c:rgb(1px,2%,3);d:hsl(1,2%,3%)}",
+                    "pretty": "\n.a {\n\ta: rgb(var(--a), 2, 3);\n\tc: rgb(1px, 2%, 3);\n\td: hsl(1, 2%, 3%);\n}\n"
+                }
+            }
+        }
+    ]
+}

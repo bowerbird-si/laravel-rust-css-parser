@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "id": "stray-closing-braces-between-rules",
+      "op": "parse",
+      "css": "}a { color: red; }}b { color: blue; }}}"
+    },
+    {
+      "id": "stray-closing-brace-after-rule",
+      "op": "parse",
+      "css": "a { color: red; }}"
+    },
+    {
+      "id": "stray-closing-braces-only",
+      "op": "parse",
+      "css": "}}}"
+    },
+    {
+      "id": "stray-closing-braces-around-comment",
+      "op": "parse",
+      "css": "}/* kept */}a { color: red; }"
+    },
+    {
+      "id": "stray-closing-braces-with-newlines",
+      "op": "parse",
+      "css": "}\n}\na { color: red; }\n}\n"
+    },
+    {
+      "id": "stray-closing-braces-then-at-rule",
+      "op": "parse",
+      "css": "}}@media screen { a { color: red; } }"
+    },
+    {
+      "id": "stray-closing-brace-inside-block-ends-block",
+      "op": "parse",
+      "css": "a { color: red; } } b { color: blue; }"
+    },
+    {
+      "id": "unquoted-import-location-at-eof-lenient",
+      "op": "parse",
+      "css": "@import x"
+    },
+    {
+      "id": "unquoted-import-location-at-eof-strict",
+      "op": "parse",
+      "css": "@import x",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "import-without-location-at-eof-lenient",
+      "op": "parse",
+      "css": "@import"
+    },
+    {
+      "id": "charset-without-value-at-eof-lenient",
+      "op": "parse",
+      "css": "@charset"
+    },
+    {
+      "id": "unquoted-url-at-eof-lenient",
+      "op": "parse",
+      "css": "a { background: url(x }"
+    },
+    {
+      "id": "unquoted-url-at-eof-strict",
+      "op": "parse",
+      "css": "a { background: url(x }",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "calc-whitespace-only-lenient",
+      "op": "parse",
+      "css": "a { width: calc( ); }"
+    },
+    {
+      "id": "calc-whitespace-only-strict",
+      "op": "parse",
+      "css": "a { width: calc( ); }",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "calc-whitespace-only-keeps-next-declaration",
+      "op": "parse",
+      "css": "a { width: calc( ) !important; color: red; }"
+    },
+    {
+      "id": "calc-empty-is-valid",
+      "op": "parse",
+      "css": "a { width: calc(); height: calc(\t); }"
+    },
+    {
+      "id": "calc-whitespace-only-in-group",
+      "op": "parse",
+      "css": "a { width: calc(( )); }"
+    },
+    {
+      "id": "calc-whitespace-only-inside-function",
+      "op": "parse",
+      "css": "a { width: foo(calc( )); }"
+    },
+    {
+      "id": "calc-whitespace-only-before-operator",
+      "op": "parse",
+      "css": "a { width: calc(1px calc( ) + 2px); }"
+    },
+    {
+      "id": "failed-function-operator-recovery",
+      "op": "parse",
+      "css": "a { b: 1--x(,; color: red; }"
+    },
+    {
+      "id": "failed-function-after-color",
+      "op": "parse",
+      "css": "a { b: rgb(0, 0, 0)--x(, #1234; c: 1; }"
+    },
+    {
+      "id": "failed-search-reports-last-line",
+      "op": "parse",
+      "css": "@import url(example.com/a.css) print\nand (x)\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "failed-block-search-reports-last-line",
+      "op": "parse",
+      "css": "@media screen\nand (x)\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "failed-keyframes-search-reports-last-line",
+      "op": "parse",
+      "css": "@keyframes k\nname\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "selector-error-line-inside-nested-block",
+      "op": "parse",
+      "css": "@media screen {\n  a ) { color: red; }\n}\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "unterminated-quote-error-line",
+      "op": "parse",
+      "css": ".a {\n  content: \"unterminated\n  ;\n}\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "hex-error-line",
+      "op": "parse",
+      "css": ".a {\n  color: #1234567;\n}\n",
+      "settings": {
+        "lenient": false
+      }
+    },
+    {
+      "id": "namespace-string-prefix-and-url",
+      "op": "parse",
+      "css": "@namespace svg url(example.com/ns);"
+    }
+  ]
+}

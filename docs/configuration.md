@@ -9,8 +9,8 @@ When `CssParserServiceProvider` is registered on a Laravel for Rust application,
 | Environment variable | Field | Default | Meaning |
 | --- | --- | --- | --- |
 | `CSS_PARSER_LENIENT` | `lenient_parsing` | `true` | Skip invalid rules/selectors instead of returning `ParseError` |
-| `CSS_PARSER_DEFAULT_CHARSET` | `default_charset` | `"utf-8"` | Fallback charset when no `@charset` directive is present |
-| `CSS_PARSER_MULTIBYTE` | `multibyte_support` | `true` | Enable Unicode-aware case folding and character indexing |
+| `CSS_PARSER_DEFAULT_CHARSET` | `default_charset` | `"utf-8"` | Charset `parse_bytes` decodes with when the bytes do not start with an `@charset` rule |
+| `CSS_PARSER_MULTIBYTE` | `multibyte_support` | `true` | Unicode case folding and Unicode whitespace; off, only ASCII is folded and only ASCII whitespace separates tokens |
 | `CSS_PARSER_MAX_INPUT_BYTES` | `max_input_bytes` | `4194304` (4 MiB) | Maximum input size in bytes |
 | `CSS_PARSER_MAX_NESTING_DEPTH` | `max_nesting_depth` | `64` | Maximum nesting depth for block at-rules, functions, and `calc()` |
 | `CSS_PARSER_MAX_NODES` | `max_nodes` | `100000` | Maximum total parsed AST nodes per document |

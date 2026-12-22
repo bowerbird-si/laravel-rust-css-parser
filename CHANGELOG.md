@@ -21,6 +21,7 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - Bounded `ParserLimits` (`max_input_bytes`, `max_nesting_depth`, `max_nodes`,
   `max_values_per_declaration`) enforced on untrusted CSS without fetching `@import` or `url()`
   targets, plus libFuzzer targets (`parse_css`, `parse_selector`) and threat model.
-- PHP parity oracle pinning `sabberworm/php-css-parser` v9.5.0 on PHP 8.5 with 112 conformance
-  fixtures covering all 38 abilities in `parity.toml`.
+- PHP parity oracle pinning `sabberworm/php-css-parser` v9.5.0 on PHP 8.5 with 263 conformance
+  fixtures. Of the 43 abilities in `parity.toml`, 39 are covered and four differ on purpose;
+  each has a fixture with PHP's answer, and the README lists them.
 - User documentation under `docs/` and compiled `quickstart` example.

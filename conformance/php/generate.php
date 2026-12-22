@@ -120,7 +120,8 @@ function encodeValue($value): ?array
         return [
             'type' => 'Size',
             'line' => $value->getLineNumber(),
-            'size' => $value->getSize(),
+            // JSON has no infinity or NaN; PHP prints them in upper case.
+            'size' => is_finite($value->getSize()) ? $value->getSize() : (string) $value->getSize(),
             'unit' => $value->getUnit(),
             'is_color_component' => $value->isColorComponent(),
             'is_size' => $value->isSize(),

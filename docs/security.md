@@ -12,6 +12,8 @@ Stylesheets supplied by end users, email messages, or third-party themes are unt
 - **Linear-time scanning:** selector validation and specificity calculation use hand-written linear-time scanners rather than backtracking regular expressions.
 - **No network or file fetches:** `@import` directives and `url(...)` values are parsed strictly as AST data. The parser never opens sockets, resolves DNS, or reads local files.
 - **Memory safety:** both crates declare `#![forbid(unsafe_code)]` and deny `clippy::unwrap_used` and `clippy::expect_used` in library code.
+- **No recursion on input size:** nesting is the only thing that recurses, and the depth limit bounds it. Every other loop, including the lenient recovery from stray closing braces, malformed values and unterminated strings, advances through the input.
+- **Every value checked:** a hex colour is measured before anything indexes it, whatever characters it holds.
 
 ## Tightening limits for untrusted inputs
 

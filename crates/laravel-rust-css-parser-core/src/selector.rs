@@ -4,6 +4,7 @@
 
 use crate::error::{ParseError, TokenMatchType, ValidationError};
 use crate::output::OutputFormat;
+use crate::parser::is_pcre_space;
 
 /// A CSS selector combinator (` `, `>`, `+`, or `~`).
 ///
@@ -123,12 +124,12 @@ impl CompoundSelector {
         }
         let mut chars = value.chars();
         if let Some(first) = chars.next()
-            && is_css_ws(first)
+            && is_pcre_space(first)
         {
             return false;
         }
         if let Some(last) = value.chars().next_back()
-            && is_css_ws(last)
+            && is_pcre_space(last)
         {
             return false;
         }
@@ -242,7 +243,7 @@ impl Selector {
     /// (`Selector::isValid()`).
     #[must_use]
     pub fn is_valid(selector: &str) -> bool {
-        if selector.chars().all(is_css_ws) {
+        if selector.chars().all(is_pcre_space) {
             return false;
         }
         validate_selector_chars(selector, true)
@@ -252,7 +253,7 @@ impl Selector {
     /// (`KeyframeSelector::isValid()`).
     #[must_use]
     pub fn is_valid_keyframe(selector: &str) -> bool {
-        if is_keyframe_percentage(selector.trim()) {
+        if is_keyframe_percentage(selector.trim_matches(is_pcre_space)) {
             return true;
         }
         validate_selector_chars(selector, false)
@@ -352,10 +353,6 @@ impl SpecificityCalculator {
     pub const fn clear_cache() {}
 }
 
-fn is_css_ws(c: char) -> bool {
-    matches!(c, ' ' | '\t' | '\n' | '\r' | '\x0C' | '\x0B')
-}
-
 fn is_keyframe_percentage(s: &str) -> bool {
     let Some(digits) = s.strip_suffix('%') else {
         return false;
@@ -375,29 +372,8 @@ fn is_valid_unescaped_selector_char(c: char, allow_comma: bool) -> bool {
     }
     matches!(
         c,
-        '_' | '^'
-            | '$'
-            | '|'
-            | '*'
-            | '='
-            | '~'
-            | '['
-            | ']'
-            | '('
-            | ')'
-            | '-'
-            | '.'
-            | ':'
-            | '#'
-            | '+'
-            | '>'
-            | ' '
-            | '\t'
-            | '\n'
-            | '\r'
-            | '\x0C'
-            | '\x0B'
-    )
+        '_' | '^' | '$' | '|' | '*' | '=' | '~' | '[' | ']' | '(' | ')' | '-' | '.' | ':' | '#' | '+' | '>'
+    ) || is_pcre_space(c)
 }
 
 /// Linear-time scanner equivalent to `Selector::SELECTOR_VALIDATION_RX` and
@@ -427,7 +403,11 @@ fn validate_selector_chars(input: &str, allow_comma: bool) -> bool {
                     }
                     i += 2;
                 } else if q == '\n' {
-                    return false;
+                    // `.` never matches a newline; only `$`, which also holds before a final one.
+                    if i + 1 < chars.len() {
+                        return false;
+                    }
+                    break;
                 } else {
                     i += 1;
                 }

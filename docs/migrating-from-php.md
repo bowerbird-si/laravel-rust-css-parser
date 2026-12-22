@@ -62,9 +62,13 @@ fn migrate_example(css: &str) -> Result<String, Box<dyn std::error::Error>> {
 
 ## Notable notes and differences
 
-All 38 abilities in [`parity.toml`](../parity.toml) are `covered` against PHP 8.5 fixtures. Keep these practical points in mind when migrating:
+Every ability in [`parity.toml`](../parity.toml) is covered by PHP 8.5 fixtures; four of them differ from PHP on purpose. Keep these practical points in mind when migrating:
 
 - **No shorthand expand/create methods in v9.5.0:** `sabberworm/php-css-parser` removed `expandShorthands()`, `createShorthands()`, and the per-property shorthand helpers in v9.0.0. Neither upstream v9.5.0 nor this port includes them.
 - **Resource limits enforced by default:** `ParserLimits` caps input size (4 MiB), nesting depth (64), total AST nodes (100,000), and values per declaration (4,096) in both lenient and strict modes. Raise or tighten them with `Settings::with_limits` if your workload processes larger trusted stylesheets.
 - **Dense list indices after `Document::remove`:** Rust stores `Document::contents` in a dense `Vec<CssListItem>`, so calling `replace` after `remove` always targets the exact item rather than shifting by a sparse PHP array key.
-- **UTF-8 strings vs raw bytes:** `Parser::new` takes a valid UTF-8 `&str`. When parsing non-UTF-8 byte buffers (for example `iso-8859-1` with `@charset "iso-8859-1";`), call `Parser::from_bytes`.
+- **Searching after a rename:** PHP files each declaration under the property name it was added with and keeps searching by that name, so a declaration renamed with `setPropertyName()` is still found and removed under its old name. The port's `declarations(Some(pattern))`, `declarations_associative` and `remove_matching_declarations` go by the current name.
+- **UTF-8 strings vs raw bytes:** `Parser::new` takes a valid UTF-8 `&str`. When parsing non-UTF-8 byte buffers (for example `iso-8859-1` with `@charset "iso-8859-1";`), call `Parser::from_bytes`, which decodes with the leading `@charset` rule or the default charset. An `@charset` rule elsewhere in the document is kept as data: PHP switches to that charset from the rule on, the port does not.
+- **Multibyte support off:** PHP then reads single bytes, counts positions in bytes and fails with a `RuntimeException` on most input that is not ASCII. The port still reads characters; the setting only limits case folding and whitespace to ASCII.
+- **Inputs that fail inside PHP:** where PHP stops with a `TypeError` or a `ValueError`, the port parses on or returns a `ParseError`. That is an `@namespace` rule whose prefix or URL is a number, a colour or a function, and an `@charset` rule that names no known encoding.
+- **Deprecated `Rule` names:** the `addRule`, `getRules`, `getRulesAssoc`, `setRules`, `removeRule`, `removeMatchingRules` and `removeAllRules` aliases and the `Rule` type are still there as `add_rule`, `rules`, `rules_assoc`, `set_rules`, `remove_rule`, `remove_matching_rules` and `remove_all_rules`.

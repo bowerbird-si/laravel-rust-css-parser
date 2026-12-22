@@ -1,0 +1,1140 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "differences",
+    "cases": [
+        {
+            "id": "diff-replace-after-remove-acts-on-next-item",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "replace_index",
+                    "index": 0,
+                    "items": [
+                        {
+                            "type": "DeclarationBlock",
+                            "selectors": [
+                                "a",
+                                ".b"
+                            ],
+                            "declarations": [
+                                {
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "p",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": null,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".b",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 0,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "p {color: red;}\na, .b {color: red;}"
+            }
+        },
+        {
+            "id": "diff-replace-after-remove-appends",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "replace_index",
+                    "index": 1,
+                    "items": [
+                        {
+                            "type": "DeclarationBlock",
+                            "selectors": [
+                                "a",
+                                ".b"
+                            ],
+                            "declarations": [
+                                {
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "p",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "q",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 50,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "blue"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": null,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".b",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 0,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "p {color: red;}\nq {color: blue;}\na, .b {color: red;}"
+            }
+        },
+        {
+            "id": "diff-insert-before-after-remove-replaces-next",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "insert_before_index",
+                    "index": 0,
+                    "item": {
+                        "type": "Import",
+                        "url": "example.com/x.css"
+                    }
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "p",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Import",
+                            "line": null,
+                            "comments": [],
+                            "location": {
+                                "type": "URL",
+                                "line": null,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": null,
+                                    "string": "example.com/x.css"
+                                }
+                            },
+                            "media_query": null
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "p",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "p {color: red;}\n@import url(\"example.com/x.css\");\np {color: red;}"
+            }
+        },
+        {
+            "id": "diff-remove-middle-then-replace-appends",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 1
+                },
+                {
+                    "action": "replace_index",
+                    "index": 1,
+                    "items": [
+                        {
+                            "type": "CSSNamespace",
+                            "prefix": "svg",
+                            "url": "example.com/ns"
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "Import",
+                            "line": 1,
+                            "comments": [],
+                            "location": {
+                                "type": "URL",
+                                "line": 1,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": 1,
+                                    "string": "example.com/a.css"
+                                }
+                            },
+                            "media_query": null
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "q",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 50,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "blue"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "CSSNamespace",
+                            "line": null,
+                            "comments": [],
+                            "prefix": "svg",
+                            "url": {
+                                "type": "URL",
+                                "line": null,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": null,
+                                    "string": "example.com/ns"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "rendered": "@import url(\"example.com/a.css\");\nq {color: blue;}\n@namespace svg url(\"example.com/ns\");"
+            }
+        },
+        {
+            "id": "diff-replace-after-remove-and-append",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "append_item",
+                    "item": {
+                        "type": "CSSNamespace",
+                        "prefix": "svg",
+                        "url": "example.com/ns"
+                    }
+                },
+                {
+                    "action": "replace_index",
+                    "index": 0,
+                    "items": [
+                        {
+                            "type": "DeclarationBlock",
+                            "selectors": [
+                                "a",
+                                ".b"
+                            ],
+                            "declarations": [
+                                {
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "AtRuleStatement",
+                            "name": "media",
+                            "arguments": "x"
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "p",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 38,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": null,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".b",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 0,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "AtRuleStatement",
+                            "line": null,
+                            "comments": [],
+                            "name": "media",
+                            "arguments": "x"
+                        },
+                        {
+                            "type": "CSSNamespace",
+                            "line": null,
+                            "comments": [],
+                            "prefix": "svg",
+                            "url": {
+                                "type": "URL",
+                                "line": null,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": null,
+                                    "string": "example.com/ns"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "rendered": "p {color: red;}\na, .b {color: red;}\n@media x;\n@namespace svg url(\"example.com/ns\");"
+            }
+        },
+        {
+            "id": "diff-replace-after-two-removes-appends",
+            "op": "mutate",
+            "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+            "mutations": [
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "remove_index",
+                    "index": 0
+                },
+                {
+                    "action": "replace_index",
+                    "index": 0,
+                    "items": [
+                        {
+                            "type": "Charset",
+                            "charset": "utf-8"
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "q",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 50,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "blue"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Charset",
+                            "line": null,
+                            "comments": [],
+                            "charset": "utf-8"
+                        }
+                    ]
+                },
+                "rendered": "q {color: blue;}\n@charset \"utf-8\";"
+            }
+        },
+        {
+            "id": "diff-multibyte-off-non-ascii-value",
+            "op": "parse",
+            "css": "a { color: red ; margin: 0; }",
+            "settings": {
+                "multibyte": false
+            },
+            "out": {
+                "ok": false,
+                "error_class": "RuntimeException",
+                "line": null,
+                "message": "The CSS is not valid UTF-8."
+            }
+        },
+        {
+            "id": "diff-multibyte-off-non-ascii-selector",
+            "op": "parse",
+            "css": "a b { color: red; }",
+            "settings": {
+                "multibyte": false
+            },
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a b",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 12,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a b {color: red;}",
+                    "compact": "a b{color:red}",
+                    "pretty": "\na b {\n\tcolor: red;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "diff-charset-rule-non-utf8",
+            "op": "parse",
+            "css": "@charset \"latin1\"; a { content: é; }",
+            "out": {
+                "ok": false,
+                "error_class": "RuntimeException",
+                "line": null,
+                "message": "The CSS is not valid UTF-8."
+            }
+        },
+        {
+            "id": "diff-default-charset-non-utf8",
+            "op": "parse",
+            "css": "a { content: é; }",
+            "settings": {
+                "default_charset": "latin1"
+            },
+            "out": {
+                "ok": false,
+                "error_class": "RuntimeException",
+                "line": null,
+                "message": "The CSS is not valid UTF-8."
+            }
+        },
+        {
+            "id": "diff-namespace-prefix-is-a-number",
+            "op": "parse",
+            "css": "@namespace 1;",
+            "out": {
+                "ok": false,
+                "error_class": "TypeError",
+                "line": null,
+                "message": "Sabberworm\\CSS\\Parsing\\UnexpectedTokenException::__construct(): Argument #2 ($found) must be of type string, Sabberworm\\CSS\\Value\\Size given, called in /work/conformance/php/vendor/sabberworm/php-css-parser/src/CSSList/CSSList.php on line 205"
+            }
+        },
+        {
+            "id": "diff-namespace-url-is-a-colour",
+            "op": "parse",
+            "css": "@namespace a #fff;",
+            "out": {
+                "ok": false,
+                "error_class": "TypeError",
+                "line": null,
+                "message": "Sabberworm\\CSS\\Parsing\\UnexpectedTokenException::__construct(): Argument #2 ($found) must be of type string, Sabberworm\\CSS\\Value\\Color given, called in /work/conformance/php/vendor/sabberworm/php-css-parser/src/CSSList/CSSList.php on line 205"
+            }
+        },
+        {
+            "id": "diff-charset-names-no-encoding",
+            "op": "parse",
+            "css": "@charset \"\"; a { b: 1; }",
+            "out": {
+                "ok": false,
+                "error_class": "ValueError",
+                "line": null,
+                "message": "mb_strtolower(): Argument #2 ($encoding) must be a valid encoding, \"\" given"
+            }
+        },
+        {
+            "id": "diff-charset-names-an-unknown-encoding",
+            "op": "parse",
+            "css": "@charset \"bogus\"; a { b: 1; }",
+            "out": {
+                "ok": false,
+                "error_class": "ValueError",
+                "line": null,
+                "message": "mb_strtolower(): Argument #2 ($encoding) must be a valid encoding, \"bogus\" given"
+            }
+        },
+        {
+            "id": "diff-remove-after-rename-removes-under-old-name",
+            "op": "mutate",
+            "css": ".a { color: red; margin: 0; }",
+            "mutations": [
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "property": "padding"
+                },
+                {
+                    "action": "remove_matching_declarations",
+                    "block_index": 0,
+                    "pattern": "color"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 23,
+                                    "comments": [],
+                                    "property": "margin",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": ".a {margin: 0;}"
+            }
+        },
+        {
+            "id": "diff-remove-after-rename-misses-new-name",
+            "op": "mutate",
+            "css": ".a { color: red; margin: 0; }",
+            "mutations": [
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "property": "padding"
+                },
+                {
+                    "action": "remove_matching_declarations",
+                    "block_index": 0,
+                    "pattern": "padding"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 10,
+                                    "comments": [],
+                                    "property": "padding",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "red"
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 23,
+                                    "comments": [],
+                                    "property": "margin",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": ".a {padding: red;margin: 0;}"
+            }
+        },
+        {
+            "id": "diff-remove-after-rename-removes-both",
+            "op": "mutate",
+            "css": ".a { color: red; margin: 0; }",
+            "mutations": [
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "property": "padding"
+                },
+                {
+                    "action": "add_declaration",
+                    "block_index": 0,
+                    "declaration": {
+                        "property": "color",
+                        "value": {
+                            "type": "String",
+                            "value": "blue"
+                        }
+                    }
+                },
+                {
+                    "action": "remove_matching_declarations",
+                    "block_index": 0,
+                    "pattern": "color"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 23,
+                                    "comments": [],
+                                    "property": "margin",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": ".a {margin: 0;}"
+            }
+        },
+        {
+            "id": "diff-remove-after-renaming-another-property",
+            "op": "mutate",
+            "css": ".a { color: red; margin: 0; }",
+            "mutations": [
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 1,
+                    "property": "color"
+                },
+                {
+                    "action": "remove_matching_declarations",
+                    "block_index": 0,
+                    "pattern": "color"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 10,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": ".a",
+                                            "specificity": 10
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 23,
+                                    "comments": [],
+                                    "property": "color",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 0.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": ".a {color: 0;}"
+            }
+        }
+    ]
+}

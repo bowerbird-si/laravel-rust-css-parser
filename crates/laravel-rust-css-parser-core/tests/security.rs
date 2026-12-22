@@ -79,3 +79,29 @@ fn import_and_url_are_pure_data_never_fetched() {
     assert!(rendered.contains("https://example.invalid/unreachable.css"));
     assert!(rendered.contains("file:///etc/passwd"));
 }
+
+#[test]
+fn a_stylesheet_of_closing_braces_does_not_overflow_the_stack() {
+    // The whole default input budget of stray closing braces, in lenient mode.
+    let css = "}".repeat(ParserLimits::DEFAULT_MAX_INPUT_BYTES);
+    let document = Parser::new(&css, Settings::create()).parse().unwrap();
+    assert!(document.contents().is_empty());
+}
+
+#[test]
+fn multibyte_and_separator_values_never_index_out_of_bounds() {
+    for css in [
+        "a{color:#abé}",
+        "a{color:#aé}",
+        "a{color:#aééé}",
+        "a{b:1--x(,;}",
+        "a{b:1rad/\\ ;}",
+        "a{b:a,\\  }",
+    ] {
+        for settings in [Settings::create(), Settings::create().be_strict()] {
+            if let Ok(document) = Parser::new(css, settings).parse() {
+                let _ = document.render(&OutputFormat::create());
+            }
+        }
+    }
+}

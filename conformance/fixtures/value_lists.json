@@ -1,0 +1,1009 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "value_lists",
+    "cases": [
+        {
+            "id": "escaped-space-after-other-separator",
+            "op": "parse",
+            "css": "a { b: 1rad/\\ ; c: 1/\\ ; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": "rad",
+                                        "is_color_component": false,
+                                        "is_size": false,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 17,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: 1rad;c: 1;}",
+                    "compact": "a{b:1rad;c:1}",
+                    "pretty": "\na {\n\tb: 1rad;\n\tc: 1;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "escaped-space-in-font-family",
+            "op": "parse",
+            "css": "a { font-family: a\\ b; font-family: a\\ b, c; font-family: a\\ b ,c; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "font-family",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "a\\ b"
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 34,
+                                    "comments": [],
+                                    "property": "font-family",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "a\\ b"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "c"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 56,
+                                    "comments": [],
+                                    "property": "font-family",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "a\\ b"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "c"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {font-family: a\\ b;font-family: a\\ b,c;font-family: a\\ b,c;}",
+                    "compact": "a{font-family:a\\ b;font-family:a\\ b,c;font-family:a\\ b,c}",
+                    "pretty": "\na {\n\tfont-family: a\\ b;\n\tfont-family: a\\ b, c;\n\tfont-family: a\\ b, c;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "escaped-space-between-words",
+            "op": "parse",
+            "css": "a { b: a\\ b; c: a\\ b d; d: 1\\  2; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "a\\ b"
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 14,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": " ",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "a\\ b"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "d"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 25,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": " ",
+                                        "components": [
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": " "
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 2.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: a\\ b;c: a\\ b d;d: 1   2;}",
+                    "compact": "a{b:a\\ b;c:a\\ b d;d:1   2}",
+                    "pretty": "\na {\n\tb: a\\ b;\n\tc: a\\ b d;\n\td: 1   2;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "escaped-space-as-last-list-member",
+            "op": "parse",
+            "css": "a { b: a,\\  ; c: a,\\  b; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "a"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": " "
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": " ",
+                                        "components": [
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": ",",
+                                                "components": [
+                                                    {
+                                                        "type": "String",
+                                                        "value": "a"
+                                                    },
+                                                    {
+                                                        "type": "String",
+                                                        "value": " "
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "b"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: a, ;c: a,  b;}",
+                    "compact": "a{b:a, ;c:a,  b}",
+                    "pretty": "\na {\n\tb: a,  ;\n\tc: a,   b;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "escaped-comma-and-space",
+            "op": "parse",
+            "css": "a { b: a\\,\\ b; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "String",
+                                        "value": "a\\,\\ b"
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: a\\,\\ b;}",
+                    "compact": "a{b:a\\,\\ b}",
+                    "pretty": "\na {\n\tb: a\\,\\ b;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "raw-separator-confusion-in-comma-list",
+            "op": "parse",
+            "css": "a { b: 1--x(,; c: 1 , 2 ,; d: 1 , 2,; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: 1;}",
+                    "compact": "a{b:1}",
+                    "pretty": "\na {\n\tb: 1;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "whitespace-before-comma",
+            "op": "parse",
+            "css": "a { b: 1 , 2; c: #000 , red; d: rgb(1, 2, 3) , blue; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 2.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 15,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "Color",
+                                                "line": 1,
+                                                "mode": "rgb",
+                                                "components": [
+                                                    {
+                                                        "key": "r",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 0.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": false
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "g",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 0.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": false
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "b",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 0.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": false
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "red"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 30,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "Color",
+                                                "line": 1,
+                                                "mode": "rgb",
+                                                "components": [
+                                                    {
+                                                        "key": "r",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 1.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "g",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 2.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    },
+                                                    {
+                                                        "key": "b",
+                                                        "value": {
+                                                            "type": "Size",
+                                                            "line": 1,
+                                                            "size": 3.0,
+                                                            "unit": null,
+                                                            "is_color_component": true,
+                                                            "is_size": false,
+                                                            "is_relative": true
+                                                        }
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "blue"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: 1,2;c: #000,red;d: #010203,blue;}",
+                    "compact": "a{b:1,2;c:#000,red;d:#010203,blue}",
+                    "pretty": "\na {\n\tb: 1, 2;\n\tc: #000, red;\n\td: #010203, blue;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "mixed-separator-precedence",
+            "op": "parse",
+            "css": "a { b: 1 / 2 , 3; c: 1 , 2 / 3 / 4; d: 1 2 / 3 / 4; e: src: a , b / c; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": "/",
+                                        "components": [
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": ",",
+                                                "components": [
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 2.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    },
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 3.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 19,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": "/",
+                                        "components": [
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": ",",
+                                                "components": [
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 1.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    },
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 2.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 3.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 4.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 37,
+                                    "comments": [],
+                                    "property": "d",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": "/",
+                                        "components": [
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": " ",
+                                                "components": [
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 1.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    },
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 2.0,
+                                                        "unit": null,
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": true
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 3.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 4.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {b: 1/2,3;c: 1,2/3/4;d: 1 2/3/4;}",
+                    "compact": "a{b:1/2,3;c:1,2/3/4;d:1 2/3/4}",
+                    "pretty": "\na {\n\tb: 1/2, 3;\n\tc: 1, 2/3/4;\n\td: 1 2/3/4;\n}\n"
+                }
+            }
+        },
+        {
+            "id": "unicode-range-after-values",
+            "op": "parse",
+            "css": "a { unicode-range: U+0025-00FF, U+4??; b: 1 u+1; }",
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 17,
+                                    "comments": [],
+                                    "property": "unicode-range",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "U+0025-00FF"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "U+4??"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 40,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": " ",
+                                        "components": [
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "u"
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "+"
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": {
+                    "default": "a {unicode-range: U+0025-00FF,U+4??;b: 1 u + 1;}",
+                    "compact": "a{unicode-range:U+0025-00FF,U+4??;b:1 u + 1}",
+                    "pretty": "\na {\n\tunicode-range: U+0025-00FF, U+4??;\n\tb: 1 u + 1;\n}\n"
+                }
+            }
+        }
+    ]
+}

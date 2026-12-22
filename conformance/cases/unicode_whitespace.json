@@ -1,0 +1,156 @@
+{
+  "cases": [
+    {
+      "id": "nbsp-joins-compound-selector",
+      "op": "parse",
+      "css": "a b { color: red; }"
+    },
+    {
+      "id": "nbsp-around-child-combinator",
+      "op": "parse",
+      "css": "a > b { color: red; }"
+    },
+    {
+      "id": "nbsp-before-comma-and-brace",
+      "op": "parse",
+      "css": "a , b { color: red; }"
+    },
+    {
+      "id": "nbsp-inside-attribute-selector",
+      "op": "parse",
+      "css": "a[data-x= \"y z\"] { color: red; }"
+    },
+    {
+      "id": "nel-separates-declarations",
+      "op": "parse",
+      "css": "a {\n  color: red;  margin: 0;\n}\n"
+    },
+    {
+      "id": "ideographic-space-before-rule",
+      "op": "parse",
+      "css": "　a { color: red; }"
+    },
+    {
+      "id": "em-quad-between-selectors",
+      "op": "parse",
+      "css": "a b { color: red; }"
+    },
+    {
+      "id": "ogham-space-in-value",
+      "op": "parse",
+      "css": "a { color: red; }"
+    },
+    {
+      "id": "narrow-no-break-space-in-value",
+      "op": "parse",
+      "css": "a { color: red; }"
+    },
+    {
+      "id": "medium-mathematical-space-in-value",
+      "op": "parse",
+      "css": "a { color: red; }"
+    },
+    {
+      "id": "line-separator-ends-value",
+      "op": "parse",
+      "css": "a { color: red ; }"
+    },
+    {
+      "id": "mongolian-vowel-separator-is-whitespace",
+      "op": "parse",
+      "css": "a { color:᠎red; }"
+    },
+    {
+      "id": "unicode-whitespace-only-document",
+      "op": "parse",
+      "css": " 　 "
+    },
+    {
+      "id": "nbsp-after-at-rule-name",
+      "op": "parse",
+      "css": "@media screen { a { color: red; } }"
+    },
+    {
+      "id": "nbsp-after-property-colon",
+      "op": "parse",
+      "css": "a { color: red; }"
+    },
+    {
+      "id": "nbsp-before-important",
+      "op": "parse",
+      "css": "a { color: red !important; }"
+    },
+    {
+      "id": "nbsp-ends-unquoted-url",
+      "op": "parse",
+      "css": "a { background: url(x ); }"
+    },
+    {
+      "id": "nel-in-keyframe-selector",
+      "op": "parse",
+      "css": "@keyframes k {from { opacity: 0; }}"
+    },
+    {
+      "id": "nbsp-ends-comment-run",
+      "op": "parse",
+      "css": "/* lead */ a { color: red; }"
+    },
+    {
+      "id": "form-feed-kept-in-media-query",
+      "op": "parse",
+      "css": "@media x\f{ a { color: red; } }"
+    },
+    {
+      "id": "form-feed-kept-in-keyframes-name",
+      "op": "parse",
+      "css": "@keyframes k\f{ from { color: red; } }"
+    },
+    {
+      "id": "form-feed-kept-in-import-media-query",
+      "op": "parse",
+      "css": "@import url(example.com/a.css) print\f;"
+    },
+    {
+      "id": "vertical-tab-kept-in-media-query",
+      "op": "parse",
+      "css": "@media x\u000b{ a { color: red; } }"
+    },
+    {
+      "id": "null-byte-trimmed-from-media-query",
+      "op": "parse",
+      "css": "@media x\u0000{ a { color: red; } }"
+    },
+    {
+      "id": "nbsp-inside-compound-selector-validation",
+      "op": "specificity",
+      "selector": "a b:hover"
+    },
+    {
+      "id": "nel-inside-compound-selector-validation",
+      "op": "specificity",
+      "selector": "ab"
+    },
+    {
+      "id": "selector-leading-nbsp-is-invalid",
+      "op": "specificity",
+      "selector": " a:hover"
+    },
+    {
+      "id": "selector-trailing-nbsp-is-invalid",
+      "op": "specificity",
+      "selector": "a:hover "
+    },
+    {
+      "id": "keyframe-selector-wrapped-in-ideographic-space",
+      "op": "specificity",
+      "selector": "　50%　",
+      "keyframe": true
+    },
+    {
+      "id": "keyframe-selector-wrapped-in-nbsp",
+      "op": "specificity",
+      "selector": " from ",
+      "keyframe": true
+    }
+  ]
+}

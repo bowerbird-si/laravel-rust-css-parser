@@ -1,0 +1,314 @@
+{
+  "cases": [
+    {
+      "id": "diff-replace-after-remove-acts-on-next-item",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "replace_index",
+          "index": 0,
+          "items": [
+            {
+              "type": "DeclarationBlock",
+              "selectors": [
+                "a",
+                ".b"
+              ],
+              "declarations": [
+                {
+                  "property": "color",
+                  "value": {
+                    "type": "String",
+                    "value": "red"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diff-replace-after-remove-appends",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "replace_index",
+          "index": 1,
+          "items": [
+            {
+              "type": "DeclarationBlock",
+              "selectors": [
+                "a",
+                ".b"
+              ],
+              "declarations": [
+                {
+                  "property": "color",
+                  "value": {
+                    "type": "String",
+                    "value": "red"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diff-insert-before-after-remove-replaces-next",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "insert_before_index",
+          "index": 0,
+          "item": {
+            "type": "Import",
+            "url": "example.com/x.css"
+          }
+        }
+      ]
+    },
+    {
+      "id": "diff-remove-middle-then-replace-appends",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 1
+        },
+        {
+          "action": "replace_index",
+          "index": 1,
+          "items": [
+            {
+              "type": "CSSNamespace",
+              "prefix": "svg",
+              "url": "example.com/ns"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diff-replace-after-remove-and-append",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "append_item",
+          "item": {
+            "type": "CSSNamespace",
+            "prefix": "svg",
+            "url": "example.com/ns"
+          }
+        },
+        {
+          "action": "replace_index",
+          "index": 0,
+          "items": [
+            {
+              "type": "DeclarationBlock",
+              "selectors": [
+                "a",
+                ".b"
+              ],
+              "declarations": [
+                {
+                  "property": "color",
+                  "value": {
+                    "type": "String",
+                    "value": "red"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "AtRuleStatement",
+              "name": "media",
+              "arguments": "x"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diff-replace-after-two-removes-appends",
+      "op": "mutate",
+      "css": "@import url(example.com/a.css);p{color:red}q{color:blue}",
+      "mutations": [
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "remove_index",
+          "index": 0
+        },
+        {
+          "action": "replace_index",
+          "index": 0,
+          "items": [
+            {
+              "type": "Charset",
+              "charset": "utf-8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diff-multibyte-off-non-ascii-value",
+      "op": "parse",
+      "css": "a { color: red ; margin: 0; }",
+      "settings": {
+        "multibyte": false
+      }
+    },
+    {
+      "id": "diff-multibyte-off-non-ascii-selector",
+      "op": "parse",
+      "css": "a b { color: red; }",
+      "settings": {
+        "multibyte": false
+      }
+    },
+    {
+      "id": "diff-charset-rule-non-utf8",
+      "op": "parse",
+      "css": "@charset \"latin1\"; a { content: é; }"
+    },
+    {
+      "id": "diff-default-charset-non-utf8",
+      "op": "parse",
+      "css": "a { content: é; }",
+      "settings": {
+        "default_charset": "latin1"
+      }
+    },
+    {
+      "id": "diff-namespace-prefix-is-a-number",
+      "op": "parse",
+      "css": "@namespace 1;"
+    },
+    {
+      "id": "diff-namespace-url-is-a-colour",
+      "op": "parse",
+      "css": "@namespace a #fff;"
+    },
+    {
+      "id": "diff-charset-names-no-encoding",
+      "op": "parse",
+      "css": "@charset \"\"; a { b: 1; }"
+    },
+    {
+      "id": "diff-charset-names-an-unknown-encoding",
+      "op": "parse",
+      "css": "@charset \"bogus\"; a { b: 1; }"
+    },
+    {
+      "id": "diff-remove-after-rename-removes-under-old-name",
+      "op": "mutate",
+      "css": ".a { color: red; margin: 0; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "property": "padding"
+        },
+        {
+          "action": "remove_matching_declarations",
+          "block_index": 0,
+          "pattern": "color"
+        }
+      ]
+    },
+    {
+      "id": "diff-remove-after-rename-misses-new-name",
+      "op": "mutate",
+      "css": ".a { color: red; margin: 0; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "property": "padding"
+        },
+        {
+          "action": "remove_matching_declarations",
+          "block_index": 0,
+          "pattern": "padding"
+        }
+      ]
+    },
+    {
+      "id": "diff-remove-after-rename-removes-both",
+      "op": "mutate",
+      "css": ".a { color: red; margin: 0; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "property": "padding"
+        },
+        {
+          "action": "add_declaration",
+          "block_index": 0,
+          "declaration": {
+            "property": "color",
+            "value": {
+              "type": "String",
+              "value": "blue"
+            }
+          }
+        },
+        {
+          "action": "remove_matching_declarations",
+          "block_index": 0,
+          "pattern": "color"
+        }
+      ]
+    },
+    {
+      "id": "diff-remove-after-renaming-another-property",
+      "op": "mutate",
+      "css": ".a { color: red; margin: 0; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 1,
+          "property": "color"
+        },
+        {
+          "action": "remove_matching_declarations",
+          "block_index": 0,
+          "pattern": "color"
+        }
+      ]
+    }
+  ]
+}

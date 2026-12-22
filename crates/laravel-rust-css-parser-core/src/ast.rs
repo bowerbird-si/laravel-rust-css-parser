@@ -678,6 +678,75 @@ impl AtRuleSet {
         self.rule_set.declarations(search_pattern)
     }
 
+    /// Returns mutable access to the declarations.
+    #[must_use]
+    pub fn declarations_mut(&mut self) -> Vec<&mut Declaration> {
+        self.rule_set.declarations_mut()
+    }
+
+    /// Delegates to [`RuleSet::declarations_associative`].
+    #[must_use]
+    pub fn declarations_associative(&self, search_pattern: Option<&str>) -> BTreeMap<String, &Declaration> {
+        self.rule_set.declarations_associative(search_pattern)
+    }
+
+    /// Delegates to [`RuleSet::set_declarations`].
+    pub fn set_declarations(&mut self, declarations: Vec<Declaration>) {
+        self.rule_set.set_declarations(declarations);
+    }
+
+    /// Delegates to [`RuleSet::remove_declaration`].
+    pub fn remove_declaration(&mut self, declaration: &Declaration) {
+        self.rule_set.remove_declaration(declaration);
+    }
+
+    /// Delegates to [`RuleSet::remove_matching_declarations`].
+    pub fn remove_matching_declarations(&mut self, search_pattern: &str) {
+        self.rule_set.remove_matching_declarations(search_pattern);
+    }
+
+    /// Delegates to [`RuleSet::remove_all_declarations`].
+    pub fn remove_all_declarations(&mut self) {
+        self.rule_set.remove_all_declarations();
+    }
+
+    /// Legacy alias for [`AtRuleSet::add_declaration`] (`RuleSet::addRule()`, deprecated since 9.2).
+    pub fn add_rule(&mut self, declaration: Declaration, sibling: Option<&Declaration>) {
+        self.rule_set.add_rule(declaration, sibling);
+    }
+
+    /// Legacy alias for [`AtRuleSet::declarations`] (`RuleSet::getRules()`, deprecated since 9.2).
+    #[must_use]
+    pub fn rules(&self, search_pattern: Option<&str>) -> Vec<&Declaration> {
+        self.rule_set.rules(search_pattern)
+    }
+
+    /// Legacy alias for [`AtRuleSet::declarations_associative`] (`RuleSet::getRulesAssoc()`).
+    #[must_use]
+    pub fn rules_assoc(&self, search_pattern: Option<&str>) -> BTreeMap<String, &Declaration> {
+        self.rule_set.rules_assoc(search_pattern)
+    }
+
+    /// Legacy alias for [`AtRuleSet::set_declarations`] (`RuleSet::setRules()`, deprecated since 9.2).
+    pub fn set_rules(&mut self, declarations: Vec<Declaration>) {
+        self.rule_set.set_rules(declarations);
+    }
+
+    /// Legacy alias for [`AtRuleSet::remove_declaration`] (`RuleSet::removeRule()`, deprecated since 9.2).
+    pub fn remove_rule(&mut self, declaration: &Declaration) {
+        self.rule_set.remove_rule(declaration);
+    }
+
+    /// Legacy alias for [`AtRuleSet::remove_matching_declarations`] (`RuleSet::removeMatchingRules()`).
+    pub fn remove_matching_rules(&mut self, search_pattern: &str) {
+        self.rule_set.remove_matching_rules(search_pattern);
+    }
+
+    /// Legacy alias for [`AtRuleSet::remove_all_declarations`] (`RuleSet::removeAllRules()`).
+    pub fn remove_all_rules(&mut self) {
+        self.rule_set.remove_all_rules();
+    }
+
     /// Returns attached comments (`Commentable::getComments()`).
     #[must_use]
     pub fn comments(&self) -> &[Comment] {
@@ -1585,8 +1654,9 @@ impl Document {
                         } else {
                             ("===", parts[0])
                         };
-                        let target: usize = target_str.parse().unwrap_or(0);
-                        let spec = selector.specificity();
+                        // PHP casts the operand with `(int)`.
+                        let target = php_intval(target_str);
+                        let spec = selector.specificity() as i64;
                         match comparator {
                             "<=" => spec <= target,
                             "<" => spec < target,
@@ -1677,6 +1747,54 @@ fn render_list_contents(
         result.push_str(&output_format.formatted_space_after_blocks());
     }
     Ok(result)
+}
+
+/// PHP's `(int)` cast of a string: the leading integer, or the leading number when it has a
+/// fraction or an exponent; out-of-range values saturate as they do on a 64-bit build.
+fn php_intval(text: &str) -> i64 {
+    let bytes = text.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() && matches!(bytes[i], b' ' | b'\t' | b'\n' | b'\r' | 0x0B | 0x0C) {
+        i += 1;
+    }
+    let start = i;
+    if i < bytes.len() && matches!(bytes[i], b'+' | b'-') {
+        i += 1;
+    }
+    let digits_start = i;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    let integer_end = i;
+    if i < bytes.len() && bytes[i] == b'.' {
+        i += 1;
+        while i < bytes.len() && bytes[i].is_ascii_digit() {
+            i += 1;
+        }
+    }
+    if i < bytes.len() && matches!(bytes[i], b'e' | b'E') {
+        let mut end = i + 1;
+        if end < bytes.len() && matches!(bytes[end], b'+' | b'-') {
+            end += 1;
+        }
+        if end < bytes.len() && bytes[end].is_ascii_digit() {
+            i = end;
+            while i < bytes.len() && bytes[i].is_ascii_digit() {
+                i += 1;
+            }
+        }
+    }
+    if i == digits_start {
+        return 0;
+    }
+    if i == integer_end {
+        return text[start..i].parse::<i64>().unwrap_or(if bytes[start] == b'-' {
+            i64::MIN
+        } else {
+            i64::MAX
+        });
+    }
+    text[start..i].parse::<f64>().map_or(0, |number| number as i64)
 }
 
 fn compare_positions(a: &Declaration, b: &Declaration) -> std::cmp::Ordering {

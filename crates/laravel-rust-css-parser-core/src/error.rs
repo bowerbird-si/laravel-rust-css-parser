@@ -6,6 +6,8 @@ use std::fmt;
 
 use thiserror::Error;
 
+use crate::parser::php_trim;
+
 /// Match style used by [`ParseError::UnexpectedToken`] and [`ParseError::UnexpectedEof`].
 ///
 /// Mirrors the `$matchType` parameter of `Sabberworm\CSS\Parsing\UnexpectedTokenException`.
@@ -226,7 +228,7 @@ fn format_token_message(
         TokenMatchType::Expression => {
             format!("Token \u{201c}{expected}\u{201d} (expression) not found. Got \u{201c}{found}\u{201d}.")
         }
-        TokenMatchType::Custom => format!("{expected} {found}").trim().to_string(),
+        TokenMatchType::Custom => php_trim(&format!("{expected} {found}")).to_string(),
     };
     format_source_message(&base, line)
 }

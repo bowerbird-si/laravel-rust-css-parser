@@ -1,0 +1,481 @@
+{
+  "cases": [
+    {
+      "id": "selector-unterminated-quote-before-final-newline",
+      "op": "specificity",
+      "selector": "::before a[a=b\"]\n"
+    },
+    {
+      "id": "keyframe-selector-unterminated-quote-before-final-newline",
+      "op": "specificity",
+      "selector": "a :hover\"[x\n",
+      "keyframe": true
+    },
+    {
+      "id": "selector-unterminated-quote-before-internal-newline",
+      "op": "specificity",
+      "selector": "a[b\"\nc"
+    },
+    {
+      "id": "selector-newline-after-closing-quote",
+      "op": "specificity",
+      "selector": "a[b\"]\n"
+    },
+    {
+      "id": "selector-astral-character-is-invalid",
+      "op": "specificity",
+      "selector": "a😀"
+    },
+    {
+      "id": "keyframe-astral-character-is-invalid",
+      "op": "specificity",
+      "selector": "😀",
+      "keyframe": true
+    },
+    {
+      "id": "selector-control-character-is-invalid",
+      "op": "specificity",
+      "selector": "a\u0001"
+    },
+    {
+      "id": "selector-trailing-backslash-is-invalid",
+      "op": "specificity",
+      "selector": "a\\"
+    },
+    {
+      "id": "selector-escaped-backslash-is-valid",
+      "op": "specificity",
+      "selector": "a\\\\"
+    },
+    {
+      "id": "selector-escaped-newline-is-invalid",
+      "op": "specificity",
+      "selector": "a\\\nb"
+    },
+    {
+      "id": "selector-pseudo-class-prefix-not-counted",
+      "op": "specificity",
+      "selector": "a:linkx:hover"
+    },
+    {
+      "id": "selector-pseudo-element-case-insensitive",
+      "op": "specificity",
+      "selector": "a::BEFORE"
+    },
+    {
+      "id": "selector-pseudo-element-prefix-not-counted",
+      "op": "specificity",
+      "selector": "a::afterwards::before"
+    },
+    {
+      "id": "selector-operators-between-compounds",
+      "op": "specificity",
+      "selector": "a>b+c~d e"
+    },
+    {
+      "id": "selector-nested-pseudo-function",
+      "op": "specificity",
+      "selector": "a:not(.x):is(b, c)"
+    },
+    {
+      "id": "keyframe-percentage-with-sign-and-decimals",
+      "op": "specificity",
+      "selector": "+5%",
+      "keyframe": true
+    },
+    {
+      "id": "keyframe-decimal-percentage",
+      "op": "specificity",
+      "selector": "50.5%",
+      "keyframe": true
+    },
+    {
+      "id": "keyframe-selector-with-comma-is-invalid",
+      "op": "specificity",
+      "selector": "from,to",
+      "keyframe": true
+    },
+    {
+      "id": "selector-with-double-colon-class",
+      "op": "specificity",
+      "selector": "a:::before"
+    },
+    {
+      "id": "filter-leading-space-in-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b #c { y: 2; }",
+      "search": " 11"
+    },
+    {
+      "id": "filter-trailing-garbage-in-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b #c { y: 2; }",
+      "search": ">=1x"
+    },
+    {
+      "id": "filter-non-numeric-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b { y: 2; }",
+      "search": "abc"
+    },
+    {
+      "id": "filter-empty-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b { y: 2; }",
+      "search": ""
+    },
+    {
+      "id": "filter-negative-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b { y: 2; }",
+      "search": "< -1"
+    },
+    {
+      "id": "filter-huge-search",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b { y: 2; }",
+      "search": "<=99999999999999999999"
+    },
+    {
+      "id": "filter-exact-with-three-equals",
+      "op": "specificity",
+      "mode": "document_filter",
+      "css": "a { x: 1; } .b { y: 2; } #c { z: 3; }",
+      "search": "=== 10"
+    },
+    {
+      "id": "query-declarations-associative-order",
+      "op": "query",
+      "css": ".a { color: red; margin: 0; color: blue; }",
+      "query": "declarations"
+    },
+    {
+      "id": "query-declarations-empty-pattern-match",
+      "op": "query",
+      "css": ".a { color: red; }",
+      "query": "declarations",
+      "pattern": "padding-"
+    },
+    {
+      "id": "query-all-values-skips-colors",
+      "op": "query",
+      "css": ".a { color: #123 rgb(1,2,3); b: 1px 2px foo(3px); }",
+      "query": "all_values"
+    },
+    {
+      "id": "query-all-values-in-function-arguments",
+      "op": "query",
+      "css": ".a { color: #123 rgb(1,2,3); b: 1px 2px foo(3px); }",
+      "query": "all_values",
+      "search_in_function_arguments": true
+    },
+    {
+      "id": "query-all-rule-sets-nested",
+      "op": "query",
+      "css": "@media x { a { b: 1; } } @font-face { c: 2; }",
+      "query": "all_rule_sets"
+    },
+    {
+      "id": "mutate-remove-block-by-selector-keeps-nested",
+      "op": "mutate",
+      "css": "a, .b { x: 1; } @media screen { a, .b { y: 2; } } c { z: 3; }",
+      "mutations": [
+        {
+          "action": "remove_block_by_selector",
+          "selectors": "a,.b",
+          "remove_all": true
+        }
+      ]
+    },
+    {
+      "id": "mutate-remove-block-by-selector-first-match-only",
+      "op": "mutate",
+      "css": "a { x: 1; } a { y: 2; }",
+      "mutations": [
+        {
+          "action": "remove_block_by_selector",
+          "selectors": "a"
+        }
+      ]
+    },
+    {
+      "id": "mutate-set-selectors-array",
+      "op": "mutate",
+      "css": "a { x: 1; }",
+      "mutations": [
+        {
+          "action": "set_selectors",
+          "block_index": 0,
+          "selectors": [
+            "h1",
+            ".b, #c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mutate-set-selectors-empty-string-fails",
+      "op": "mutate",
+      "css": "a { x: 1; }",
+      "mutations": [
+        {
+          "action": "set_selectors",
+          "block_index": 0,
+          "selectors": ""
+        }
+      ]
+    },
+    {
+      "id": "mutate-set-selectors-trailing-comma-fails",
+      "op": "mutate",
+      "css": "a { x: 1; }",
+      "mutations": [
+        {
+          "action": "set_selectors",
+          "block_index": 0,
+          "selectors": "h1,"
+        }
+      ]
+    },
+    {
+      "id": "mutate-first-size-inside-list",
+      "op": "mutate",
+      "css": "a { b: red 1px 2px; c: 3px; }",
+      "mutations": [
+        {
+          "action": "mutate_first_size",
+          "size": 9,
+          "unit": "em"
+        }
+      ]
+    },
+    {
+      "id": "mutate-first-size-ignores-function-arguments",
+      "op": "mutate",
+      "css": "a { b: foo(1px); c: 2px; }",
+      "mutations": [
+        {
+          "action": "mutate_first_size",
+          "size": 9
+        }
+      ]
+    },
+    {
+      "id": "mutate-first-size-infinite",
+      "op": "mutate",
+      "css": "a { b: 1px; }",
+      "mutations": [
+        {
+          "action": "mutate_first_size",
+          "size": "1e999"
+        }
+      ]
+    },
+    {
+      "id": "mutate-first-size-overflow-saturates",
+      "op": "mutate",
+      "css": "a { b: 1px; }",
+      "mutations": [
+        {
+          "action": "mutate_first_size",
+          "size": 9223372036854775807
+        }
+      ]
+    },
+    {
+      "id": "mutate-declaration-add-value-list",
+      "op": "mutate",
+      "css": "a { b: 1px; }",
+      "mutations": [
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "add_value": {
+            "type": "String",
+            "value": "solid"
+          },
+          "add_value_type": " "
+        },
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "add_value": {
+            "type": "String",
+            "value": "red"
+          },
+          "add_value_type": " "
+        },
+        {
+          "action": "mutate_declaration",
+          "block_index": 0,
+          "decl_index": 0,
+          "add_value": {
+            "type": "String",
+            "value": "x"
+          },
+          "add_value_type": ","
+        }
+      ]
+    },
+    {
+      "id": "mutate-at-rule-of-other-type-is-left-alone",
+      "op": "mutate",
+      "css": "@media screen { a { x: 1; } }",
+      "mutations": [
+        {
+          "action": "mutate_at_rule",
+          "index": 0,
+          "charset": "utf-8"
+        }
+      ]
+    },
+    {
+      "id": "mutate-replace-with-two-items",
+      "op": "mutate",
+      "css": "@media screen { a { x: 1; } }",
+      "mutations": [
+        {
+          "action": "replace_index",
+          "index": 0,
+          "items": [
+            {
+              "type": "Charset",
+              "charset": "utf-8"
+            },
+            {
+              "type": "AtRuleStatement",
+              "name": "layer",
+              "arguments": "reset, base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mutate-splice-negative-offset-and-length",
+      "op": "mutate",
+      "css": "a { x: 1; } b { y: 2; } c { z: 3; }",
+      "mutations": [
+        {
+          "action": "splice",
+          "offset": -2,
+          "length": -1,
+          "items": [
+            {
+              "type": "Import",
+              "url": "example.com/x.css"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mutate-insert-before-unknown-sibling-appends",
+      "op": "mutate",
+      "css": "a { x: 1; }",
+      "mutations": [
+        {
+          "action": "splice",
+          "offset": 0,
+          "length": 0,
+          "items": []
+        },
+        {
+          "action": "insert_before_index",
+          "index": 0,
+          "item": {
+            "type": "Import",
+            "url": "example.com/x.css",
+            "media_query": "print"
+          }
+        }
+      ]
+    },
+    {
+      "id": "format-list-separator-overrides",
+      "op": "format",
+      "css": ".a { color: #123 rgb(1, 2, 3); margin: 1px, 2px; }",
+      "format": {
+        "space_before_list_argument_separator": "-",
+        "space_after_list_argument_separator": "+",
+        "space_before_list_argument_separators": {
+          ",": "<"
+        },
+        "space_after_list_argument_separators": {
+          ",": ">"
+        }
+      }
+    },
+    {
+      "id": "format-selector-separator-and-combinator-spacing",
+      "op": "format",
+      "css": ".a > .b, .c + .d ~ .e { x: 1; }",
+      "format": {
+        "space_before_selector_separator": " <",
+        "space_after_selector_separator": "> ",
+        "space_around_selector_combinator": "_"
+      }
+    },
+    {
+      "id": "format-indent-with-spaces-and-tabs",
+      "op": "format",
+      "css": "@media screen {\n  .a {\n    color: red;\n  }\n}\n",
+      "format": {
+        "space_before_rules": "\n",
+        "space_between_rules": "\n",
+        "space_after_rules": "\n",
+        "space_before_blocks": "\n",
+        "space_between_blocks": "\n",
+        "space_after_blocks": "\n",
+        "indent_with_spaces": 4
+      }
+    },
+    {
+      "id": "format-indent-with-three-tabs",
+      "op": "format",
+      "css": "@media screen {\n  .a {\n    color: red;\n  }\n}\n",
+      "format": {
+        "space_before_rules": "\n",
+        "space_after_rules": "\n",
+        "space_after_blocks": "\n",
+        "indent_with_tabs": 3
+      }
+    },
+    {
+      "id": "format-lenient-skips-block-without-selectors",
+      "op": "format",
+      "css": "a { x: 1; }",
+      "format": {
+        "be_lenient": true
+      },
+      "mutations": [
+        {
+          "action": "remove_selector",
+          "block_index": 0,
+          "selector": "a"
+        }
+      ]
+    },
+    {
+      "id": "format-strict-block-without-selectors-fails",
+      "op": "format",
+      "css": "a { x: 1; }",
+      "format": {},
+      "mutations": [
+        {
+          "action": "remove_selector",
+          "block_index": 0,
+          "selector": "a"
+        }
+      ]
+    }
+  ]
+}

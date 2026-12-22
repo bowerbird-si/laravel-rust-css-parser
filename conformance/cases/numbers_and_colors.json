@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "id": "size-leading-number-of-malformed-run",
+      "op": "parse",
+      "css": ".a { a: 1.2.3px; b: 1e5e5; c: 1..2px; d: 1.5.5.5em; e: 1e+px; }"
+    },
+    {
+      "id": "size-infinite",
+      "op": "parse",
+      "css": ".a { a: 1e999px; b: -1e999px; c: 1e400; }"
+    },
+    {
+      "id": "size-fixed-point-boundaries",
+      "op": "parse",
+      "css": ".a { a: 0.0001px; b: 0.00001px; c: 99999999999999px; d: 100000000000000px; }"
+    },
+    {
+      "id": "size-rounds-up-to-scientific-notation",
+      "op": "parse",
+      "css": ".a { a: 99999999999999.9px; b: 99999999999999.5px; c: 99999999999999.4px; d: 99999999999999.95px; e: 9999999999999.95px; f: -99999999999999.9px; }"
+    },
+    {
+      "id": "size-negative-zero-and-unit-order",
+      "op": "parse",
+      "css": ".a { a: -0px; b: -0; c: 1PX; d: 1Em; e: 1mozmm; f: 1kHz; }"
+    },
+    {
+      "id": "size-long-significand",
+      "op": "parse",
+      "css": ".a { a: 0.1px; b: 0.30000000000000004px; c: 1.00000000000001px; d: 123456789.123456789px; }"
+    },
+    {
+      "id": "hex-partial-digits",
+      "op": "parse",
+      "css": ".a { a: #12345g; b: #1g2; c: #zzzzzzzz; d: #12; e: #1; }"
+    },
+    {
+      "id": "hex-negative-components",
+      "op": "parse",
+      "css": ".a { color: #-1-1-1; background: #abcd; }"
+    },
+    {
+      "id": "hex-multibyte-expanded",
+      "op": "parse",
+      "css": ".a { a: #abé; b: #ééab; c: #aa中; d: #a中中a; }"
+    },
+    {
+      "id": "hex-multibyte-rejected",
+      "op": "parse",
+      "css": ".a { a: #éab; b: #aééé; c: #中; }"
+    },
+    {
+      "id": "rgb-out-of-range-components",
+      "op": "parse",
+      "css": ".a { color: rgb(300, -1, 1.9); background: rgb(255.5, 0, 0); }"
+    },
+    {
+      "id": "rgb-hash-short-variant",
+      "op": "parse",
+      "css": ".a { a: rgb(17, 17, 17); b: rgb(18, 18, 18); c: rgb(0, 0, 0); d: rgb(255, 255, 255); }"
+    },
+    {
+      "id": "color-hex-and-function-mixed-with-operators",
+      "op": "parse",
+      "css": ".a { color: #fff/#000 rgb(1,2,3); }"
+    },
+    {
+      "id": "color-function-var-and-none",
+      "op": "parse",
+      "css": ".a { a: rgb(var(--a), 2, 3); b: rgb(none, 2, 3); c: rgb(1px 2% 3); d: hsl(1,2%,3%); }"
+    }
+  ]
+}

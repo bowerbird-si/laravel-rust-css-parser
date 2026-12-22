@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "id": "escaped-space-after-other-separator",
+      "op": "parse",
+      "css": "a { b: 1rad/\\ ; c: 1/\\ ; }"
+    },
+    {
+      "id": "escaped-space-in-font-family",
+      "op": "parse",
+      "css": "a { font-family: a\\ b; font-family: a\\ b, c; font-family: a\\ b ,c; }"
+    },
+    {
+      "id": "escaped-space-between-words",
+      "op": "parse",
+      "css": "a { b: a\\ b; c: a\\ b d; d: 1\\  2; }"
+    },
+    {
+      "id": "escaped-space-as-last-list-member",
+      "op": "parse",
+      "css": "a { b: a,\\  ; c: a,\\  b; }"
+    },
+    {
+      "id": "escaped-comma-and-space",
+      "op": "parse",
+      "css": "a { b: a\\,\\ b; }"
+    },
+    {
+      "id": "raw-separator-confusion-in-comma-list",
+      "op": "parse",
+      "css": "a { b: 1--x(,; c: 1 , 2 ,; d: 1 , 2,; }"
+    },
+    {
+      "id": "whitespace-before-comma",
+      "op": "parse",
+      "css": "a { b: 1 , 2; c: #000 , red; d: rgb(1, 2, 3) , blue; }"
+    },
+    {
+      "id": "mixed-separator-precedence",
+      "op": "parse",
+      "css": "a { b: 1 / 2 , 3; c: 1 , 2 / 3 / 4; d: 1 2 / 3 / 4; e: src: a , b / c; }"
+    },
+    {
+      "id": "unicode-range-after-values",
+      "op": "parse",
+      "css": "a { unicode-range: U+0025-00FF, U+4??; b: 1 u+1; }"
+    }
+  ]
+}

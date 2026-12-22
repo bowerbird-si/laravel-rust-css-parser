@@ -1,0 +1,1722 @@
+{
+    "format_version": 1,
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "sabberworm/php-css-parser": "v9.5.0"
+        }
+    },
+    "group": "selectors_edge",
+    "cases": [
+        {
+            "id": "selector-unterminated-quote-before-final-newline",
+            "op": "specificity",
+            "selector": "::before a[a=b\"]\n",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "::before",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "::before",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "keyframe-selector-unterminated-quote-before-final-newline",
+            "op": "specificity",
+            "selector": "a :hover\"[x\n",
+            "keyframe": true,
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "a",
+                "selector": {
+                    "type": "KeyframeSelector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-unterminated-quote-before-internal-newline",
+            "op": "specificity",
+            "selector": "a[b\"\nc",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 3,
+                "message": "Token “\"” (literal) not found. Got “”. [line no: 3]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-newline-after-closing-quote",
+            "op": "specificity",
+            "selector": "a[b\"]\n",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 3,
+                "message": "Token “\"” (literal) not found. Got “”. [line no: 3]",
+                "is_valid": true
+            }
+        },
+        {
+            "id": "selector-astral-character-is-invalid",
+            "op": "specificity",
+            "selector": "a😀",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Selector component is not valid: `a😀` [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "keyframe-astral-character-is-invalid",
+            "op": "specificity",
+            "selector": "😀",
+            "keyframe": true,
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Selector component is not valid: `😀` [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-control-character-is-invalid",
+            "op": "specificity",
+            "selector": "a\u0001",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Selector component is not valid: `a\u0001` [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-trailing-backslash-is-invalid",
+            "op": "specificity",
+            "selector": "a\\",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Selector component is not valid: `a\\` [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-escaped-backslash-is-valid",
+            "op": "specificity",
+            "selector": "a\\\\",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 1,
+                "rendered": "a\\\\",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 1,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a\\\\",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-escaped-newline-is-invalid",
+            "op": "specificity",
+            "selector": "a\\\nb",
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 2,
+                "message": "Selector component is not valid: `a\\` [line no: 2]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-pseudo-class-prefix-not-counted",
+            "op": "specificity",
+            "selector": "a:linkx:hover",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 21,
+                "rendered": "a:linkx:hover",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 21,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a:linkx:hover",
+                            "specificity": 21
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-pseudo-element-case-insensitive",
+            "op": "specificity",
+            "selector": "a::BEFORE",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 2,
+                "rendered": "a::BEFORE",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 2,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a::BEFORE",
+                            "specificity": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-pseudo-element-prefix-not-counted",
+            "op": "specificity",
+            "selector": "a::afterwards::before",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 3,
+                "rendered": "a::afterwards::before",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 3,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a::afterwards::before",
+                            "specificity": 3
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-operators-between-compounds",
+            "op": "specificity",
+            "selector": "a>b+c~d e",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 5,
+                "rendered": "a > b + c ~ d e",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 5,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a",
+                            "specificity": 1
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": ">"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "b",
+                            "specificity": 1
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": "+"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "c",
+                            "specificity": 1
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": "~"
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "d",
+                            "specificity": 1
+                        },
+                        {
+                            "type": "Combinator",
+                            "value": " "
+                        },
+                        {
+                            "type": "CompoundSelector",
+                            "value": "e",
+                            "specificity": 1
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "selector-nested-pseudo-function",
+            "op": "specificity",
+            "selector": "a:not(.x):is(b, c)",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 12,
+                "rendered": "a:not(.x):is(b, c)",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 12,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a:not(.x):is(b, c)",
+                            "specificity": 12
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "keyframe-percentage-with-sign-and-decimals",
+            "op": "specificity",
+            "selector": "+5%",
+            "keyframe": true,
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Token “selector” (literal) not found. Got “+”. [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "keyframe-decimal-percentage",
+            "op": "specificity",
+            "selector": "50.5%",
+            "keyframe": true,
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": 1,
+                "message": "Selector component is not valid: `50.5%` [line no: 1]",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "keyframe-selector-with-comma-is-invalid",
+            "op": "specificity",
+            "selector": "from,to",
+            "keyframe": true,
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": null,
+                "message": "Token “EOF” (literal) not found. Got “,to”.",
+                "is_valid": false
+            }
+        },
+        {
+            "id": "selector-with-double-colon-class",
+            "op": "specificity",
+            "selector": "a:::before",
+            "out": {
+                "ok": true,
+                "is_valid": true,
+                "specificity": 2,
+                "rendered": "a:::before",
+                "selector": {
+                    "type": "Selector",
+                    "specificity": 2,
+                    "components": [
+                        {
+                            "type": "CompoundSelector",
+                            "value": "a:::before",
+                            "specificity": 2
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "filter-leading-space-in-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b #c { y: 2; }",
+            "search": " 11",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-trailing-garbage-in-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b #c { y: 2; }",
+            "search": ">=1x",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-non-numeric-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b { y: 2; }",
+            "search": "abc",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-empty-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b { y: 2; }",
+            "search": "",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-negative-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b { y: 2; }",
+            "search": "< -1",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-huge-search",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b { y: 2; }",
+            "search": "<=99999999999999999999",
+            "out": {
+                "ok": true,
+                "selectors": []
+            }
+        },
+        {
+            "id": "filter-exact-with-three-equals",
+            "op": "specificity",
+            "mode": "document_filter",
+            "css": "a { x: 1; } .b { y: 2; } #c { z: 3; }",
+            "search": "=== 10",
+            "out": {
+                "ok": true,
+                "selectors": [
+                    {
+                        "rendered": ".b",
+                        "specificity": 10
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-declarations-associative-order",
+            "op": "query",
+            "css": ".a { color: red; margin: 0; color: blue; }",
+            "query": "declarations",
+            "out": {
+                "ok": true,
+                "declarations": [
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 10,
+                        "comments": [],
+                        "property": "color",
+                        "value": {
+                            "type": "String",
+                            "value": "red"
+                        },
+                        "important": false
+                    },
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 23,
+                        "comments": [],
+                        "property": "margin",
+                        "value": {
+                            "type": "Size",
+                            "line": 1,
+                            "size": 0.0,
+                            "unit": null,
+                            "is_color_component": false,
+                            "is_size": true,
+                            "is_relative": false
+                        },
+                        "important": false
+                    },
+                    {
+                        "type": "Declaration",
+                        "line": 1,
+                        "column": 33,
+                        "comments": [],
+                        "property": "color",
+                        "value": {
+                            "type": "String",
+                            "value": "blue"
+                        },
+                        "important": false
+                    }
+                ],
+                "associative": {
+                    "color": "color: blue;",
+                    "margin": "margin: 0;"
+                }
+            }
+        },
+        {
+            "id": "query-declarations-empty-pattern-match",
+            "op": "query",
+            "css": ".a { color: red; }",
+            "query": "declarations",
+            "pattern": "padding-",
+            "out": {
+                "ok": true,
+                "declarations": [],
+                "associative": []
+            }
+        },
+        {
+            "id": "query-all-values-skips-colors",
+            "op": "query",
+            "css": ".a { color: #123 rgb(1,2,3); b: 1px 2px foo(3px); }",
+            "query": "all_values",
+            "out": {
+                "ok": true,
+                "values": [
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 1.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 2.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-all-values-in-function-arguments",
+            "op": "query",
+            "css": ".a { color: #123 rgb(1,2,3); b: 1px 2px foo(3px); }",
+            "query": "all_values",
+            "search_in_function_arguments": true,
+            "out": {
+                "ok": true,
+                "values": [
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 17.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 34.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 51.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 1.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 2.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 3.0,
+                        "unit": null,
+                        "is_color_component": true,
+                        "is_size": false,
+                        "is_relative": true
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 1.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 2.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    },
+                    {
+                        "type": "Size",
+                        "line": 1,
+                        "size": 3.0,
+                        "unit": "px",
+                        "is_color_component": false,
+                        "is_size": true,
+                        "is_relative": false
+                    }
+                ]
+            }
+        },
+        {
+            "id": "query-all-rule-sets-nested",
+            "op": "query",
+            "css": "@media x { a { b: 1; } } @font-face { c: 2; }",
+            "query": "all_rule_sets",
+            "out": {
+                "ok": true,
+                "rule_sets": [
+                    "b: 1;",
+                    "@font-face {c: 2;}"
+                ]
+            }
+        },
+        {
+            "id": "mutate-remove-block-by-selector-keeps-nested",
+            "op": "mutate",
+            "css": "a, .b { x: 1; } @media screen { a, .b { y: 2; } } c { z: 3; }",
+            "mutations": [
+                {
+                    "action": "remove_block_by_selector",
+                    "selectors": "a,.b",
+                    "remove_all": true
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "AtRuleBlockList",
+                            "line": 1,
+                            "comments": [],
+                            "name": "media",
+                            "arguments": "screen",
+                            "contents": [
+                                {
+                                    "type": "DeclarationBlock",
+                                    "line": 1,
+                                    "comments": [],
+                                    "selectors": [
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 1,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": "a",
+                                                    "specificity": 1
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 10,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": ".b",
+                                                    "specificity": 10
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "declarations": [
+                                        {
+                                            "type": "Declaration",
+                                            "line": 1,
+                                            "column": 41,
+                                            "comments": [],
+                                            "property": "y",
+                                            "value": {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 2.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            "important": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "c",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 55,
+                                    "comments": [],
+                                    "property": "z",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 3.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "@media screen {a, .b {y: 2;}}\nc {z: 3;}"
+            }
+        },
+        {
+            "id": "mutate-remove-block-by-selector-first-match-only",
+            "op": "mutate",
+            "css": "a { x: 1; } a { y: 2; }",
+            "mutations": [
+                {
+                    "action": "remove_block_by_selector",
+                    "selectors": "a"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 17,
+                                    "comments": [],
+                                    "property": "y",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 2.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {y: 2;}"
+            }
+        },
+        {
+            "id": "mutate-set-selectors-array",
+            "op": "mutate",
+            "css": "a { x: 1; }",
+            "mutations": [
+                {
+                    "action": "set_selectors",
+                    "block_index": 0,
+                    "selectors": [
+                        "h1",
+                        ".b, #c"
+                    ]
+                }
+            ],
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": null,
+                "message": "Token “EOF” (literal) not found. Got “, #c”."
+            }
+        },
+        {
+            "id": "mutate-set-selectors-empty-string-fails",
+            "op": "mutate",
+            "css": "a { x: 1; }",
+            "mutations": [
+                {
+                    "action": "set_selectors",
+                    "block_index": 0,
+                    "selectors": ""
+                }
+            ],
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": null,
+                "message": "Selector(s) string is not valid."
+            }
+        },
+        {
+            "id": "mutate-set-selectors-trailing-comma-fails",
+            "op": "mutate",
+            "css": "a { x: 1; }",
+            "mutations": [
+                {
+                    "action": "set_selectors",
+                    "block_index": 0,
+                    "selectors": "h1,"
+                }
+            ],
+            "out": {
+                "ok": false,
+                "error_class": "UnexpectedTokenException",
+                "line": null,
+                "message": "Selector(s) string is not valid. h1,"
+            }
+        },
+        {
+            "id": "mutate-first-size-inside-list",
+            "op": "mutate",
+            "css": "a { b: red 1px 2px; c: 3px; }",
+            "mutations": [
+                {
+                    "action": "mutate_first_size",
+                    "size": 9,
+                    "unit": "em"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": " ",
+                                        "components": [
+                                            {
+                                                "type": "String",
+                                                "value": "red"
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 9.0,
+                                                "unit": "em",
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 2.0,
+                                                "unit": "px",
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": false
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 21,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 3.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {b: red 9em 2px;c: 3px;}"
+            }
+        },
+        {
+            "id": "mutate-first-size-ignores-function-arguments",
+            "op": "mutate",
+            "css": "a { b: foo(1px); c: 2px; }",
+            "mutations": [
+                {
+                    "action": "mutate_first_size",
+                    "size": 9
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "CSSFunction",
+                                        "line": 1,
+                                        "name": "foo",
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": "px",
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": false
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                },
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 18,
+                                    "comments": [],
+                                    "property": "c",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 9.0,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {b: foo(1px);c: 9px;}"
+            }
+        },
+        {
+            "id": "mutate-first-size-infinite",
+            "op": "mutate",
+            "css": "a { b: 1px; }",
+            "mutations": [
+                {
+                    "action": "mutate_first_size",
+                    "size": "1e999"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": "INF",
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {b: INFpx;}"
+            }
+        },
+        {
+            "id": "mutate-first-size-overflow-saturates",
+            "op": "mutate",
+            "css": "a { b: 1px; }",
+            "mutations": [
+                {
+                    "action": "mutate_first_size",
+                    "size": 9223372036854775807
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 9.223372036854776e+18,
+                                        "unit": "px",
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": false
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {b: 9223372036854775808px;}"
+            }
+        },
+        {
+            "id": "mutate-declaration-add-value-list",
+            "op": "mutate",
+            "css": "a { b: 1px; }",
+            "mutations": [
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "add_value": {
+                        "type": "String",
+                        "value": "solid"
+                    },
+                    "add_value_type": " "
+                },
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "add_value": {
+                        "type": "String",
+                        "value": "red"
+                    },
+                    "add_value_type": " "
+                },
+                {
+                    "action": "mutate_declaration",
+                    "block_index": 0,
+                    "decl_index": 0,
+                    "add_value": {
+                        "type": "String",
+                        "value": "x"
+                    },
+                    "add_value_type": ","
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "b",
+                                    "value": {
+                                        "type": "RuleValueList",
+                                        "line": 1,
+                                        "separator": ",",
+                                        "components": [
+                                            {
+                                                "type": "RuleValueList",
+                                                "line": 1,
+                                                "separator": " ",
+                                                "components": [
+                                                    {
+                                                        "type": "Size",
+                                                        "line": 1,
+                                                        "size": 1.0,
+                                                        "unit": "px",
+                                                        "is_color_component": false,
+                                                        "is_size": true,
+                                                        "is_relative": false
+                                                    },
+                                                    {
+                                                        "type": "String",
+                                                        "value": "solid"
+                                                    },
+                                                    {
+                                                        "type": "String",
+                                                        "value": "red"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "type": "String",
+                                                "value": "x"
+                                            }
+                                        ]
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {b: 1px solid red,x;}"
+            }
+        },
+        {
+            "id": "mutate-at-rule-of-other-type-is-left-alone",
+            "op": "mutate",
+            "css": "@media screen { a { x: 1; } }",
+            "mutations": [
+                {
+                    "action": "mutate_at_rule",
+                    "index": 0,
+                    "charset": "utf-8"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "AtRuleBlockList",
+                            "line": 1,
+                            "comments": [],
+                            "name": "media",
+                            "arguments": "screen",
+                            "contents": [
+                                {
+                                    "type": "DeclarationBlock",
+                                    "line": 1,
+                                    "comments": [],
+                                    "selectors": [
+                                        {
+                                            "type": "Selector",
+                                            "specificity": 1,
+                                            "components": [
+                                                {
+                                                    "type": "CompoundSelector",
+                                                    "value": "a",
+                                                    "specificity": 1
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "declarations": [
+                                        {
+                                            "type": "Declaration",
+                                            "line": 1,
+                                            "column": 21,
+                                            "comments": [],
+                                            "property": "x",
+                                            "value": {
+                                                "type": "Size",
+                                                "line": 1,
+                                                "size": 1.0,
+                                                "unit": null,
+                                                "is_color_component": false,
+                                                "is_size": true,
+                                                "is_relative": true
+                                            },
+                                            "important": false
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "@media screen {a {x: 1;}}"
+            }
+        },
+        {
+            "id": "mutate-replace-with-two-items",
+            "op": "mutate",
+            "css": "@media screen { a { x: 1; } }",
+            "mutations": [
+                {
+                    "action": "replace_index",
+                    "index": 0,
+                    "items": [
+                        {
+                            "type": "Charset",
+                            "charset": "utf-8"
+                        },
+                        {
+                            "type": "AtRuleStatement",
+                            "name": "layer",
+                            "arguments": "reset, base"
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "Charset",
+                            "line": null,
+                            "comments": [],
+                            "charset": "utf-8"
+                        },
+                        {
+                            "type": "AtRuleStatement",
+                            "line": null,
+                            "comments": [],
+                            "name": "layer",
+                            "arguments": "reset, base"
+                        }
+                    ]
+                },
+                "rendered": "@charset \"utf-8\";\n@layer reset, base;"
+            }
+        },
+        {
+            "id": "mutate-splice-negative-offset-and-length",
+            "op": "mutate",
+            "css": "a { x: 1; } b { y: 2; } c { z: 3; }",
+            "mutations": [
+                {
+                    "action": "splice",
+                    "offset": -2,
+                    "length": -1,
+                    "items": [
+                        {
+                            "type": "Import",
+                            "url": "example.com/x.css"
+                        }
+                    ]
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "x",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        },
+                        {
+                            "type": "Import",
+                            "line": null,
+                            "comments": [],
+                            "location": {
+                                "type": "URL",
+                                "line": null,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": null,
+                                    "string": "example.com/x.css"
+                                }
+                            },
+                            "media_query": null
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "c",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 29,
+                                    "comments": [],
+                                    "property": "z",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 3.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "a {x: 1;}\n@import url(\"example.com/x.css\");\nc {z: 3;}"
+            }
+        },
+        {
+            "id": "mutate-insert-before-unknown-sibling-appends",
+            "op": "mutate",
+            "css": "a { x: 1; }",
+            "mutations": [
+                {
+                    "action": "splice",
+                    "offset": 0,
+                    "length": 0,
+                    "items": []
+                },
+                {
+                    "action": "insert_before_index",
+                    "index": 0,
+                    "item": {
+                        "type": "Import",
+                        "url": "example.com/x.css",
+                        "media_query": "print"
+                    }
+                }
+            ],
+            "out": {
+                "ok": true,
+                "ast": {
+                    "type": "Document",
+                    "line": 1,
+                    "comments": [],
+                    "contents": [
+                        {
+                            "type": "Import",
+                            "line": null,
+                            "comments": [],
+                            "location": {
+                                "type": "URL",
+                                "line": null,
+                                "url": {
+                                    "type": "CSSString",
+                                    "line": null,
+                                    "string": "example.com/x.css"
+                                }
+                            },
+                            "media_query": "print"
+                        },
+                        {
+                            "type": "DeclarationBlock",
+                            "line": 1,
+                            "comments": [],
+                            "selectors": [
+                                {
+                                    "type": "Selector",
+                                    "specificity": 1,
+                                    "components": [
+                                        {
+                                            "type": "CompoundSelector",
+                                            "value": "a",
+                                            "specificity": 1
+                                        }
+                                    ]
+                                }
+                            ],
+                            "declarations": [
+                                {
+                                    "type": "Declaration",
+                                    "line": 1,
+                                    "column": 5,
+                                    "comments": [],
+                                    "property": "x",
+                                    "value": {
+                                        "type": "Size",
+                                        "line": 1,
+                                        "size": 1.0,
+                                        "unit": null,
+                                        "is_color_component": false,
+                                        "is_size": true,
+                                        "is_relative": true
+                                    },
+                                    "important": false
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "rendered": "@import url(\"example.com/x.css\") print;\na {x: 1;}"
+            }
+        },
+        {
+            "id": "format-list-separator-overrides",
+            "op": "format",
+            "css": ".a { color: #123 rgb(1, 2, 3); margin: 1px, 2px; }",
+            "format": {
+                "space_before_list_argument_separator": "-",
+                "space_after_list_argument_separator": "+",
+                "space_before_list_argument_separators": {
+                    ",": "<"
+                },
+                "space_after_list_argument_separators": {
+                    ",": ">"
+                }
+            },
+            "out": {
+                "ok": true,
+                "rendered": ".a {color: #123- +#010203;margin: 1px<,>2px;}"
+            }
+        },
+        {
+            "id": "format-selector-separator-and-combinator-spacing",
+            "op": "format",
+            "css": ".a > .b, .c + .d ~ .e { x: 1; }",
+            "format": {
+                "space_before_selector_separator": " <",
+                "space_after_selector_separator": "> ",
+                "space_around_selector_combinator": "_"
+            },
+            "out": {
+                "ok": true,
+                "rendered": ".a_>_.b <,> .c_+_.d_~_.e {x: 1;}"
+            }
+        },
+        {
+            "id": "format-indent-with-spaces-and-tabs",
+            "op": "format",
+            "css": "@media screen {\n  .a {\n    color: red;\n  }\n}\n",
+            "format": {
+                "space_before_rules": "\n",
+                "space_between_rules": "\n",
+                "space_after_rules": "\n",
+                "space_before_blocks": "\n",
+                "space_between_blocks": "\n",
+                "space_after_blocks": "\n",
+                "indent_with_spaces": 4
+            },
+            "out": {
+                "ok": true,
+                "rendered": "\n@media screen {\n    .a {\n        color: red;\n    }\n}\n"
+            }
+        },
+        {
+            "id": "format-indent-with-three-tabs",
+            "op": "format",
+            "css": "@media screen {\n  .a {\n    color: red;\n  }\n}\n",
+            "format": {
+                "space_before_rules": "\n",
+                "space_after_rules": "\n",
+                "space_after_blocks": "\n",
+                "indent_with_tabs": 3
+            },
+            "out": {
+                "ok": true,
+                "rendered": "@media screen {.a {\n\t\t\t\t\t\tcolor: red;\n\t\t\t}\n}\n"
+            }
+        },
+        {
+            "id": "format-lenient-skips-block-without-selectors",
+            "op": "format",
+            "css": "a { x: 1; }",
+            "format": {
+                "be_lenient": true
+            },
+            "mutations": [
+                {
+                    "action": "remove_selector",
+                    "block_index": 0,
+                    "selector": "a"
+                }
+            ],
+            "out": {
+                "ok": true,
+                "rendered": ""
+            }
+        },
+        {
+            "id": "format-strict-block-without-selectors-fails",
+            "op": "format",
+            "css": "a { x: 1; }",
+            "format": [],
+            "mutations": [
+                {
+                    "action": "remove_selector",
+                    "block_index": 0,
+                    "selector": "a"
+                }
+            ],
+            "out": {
+                "ok": false,
+                "error_class": "OutputException",
+                "line": 1,
+                "message": "Attempt to print declaration block with missing selector [line no: 1]"
+            }
+        }
+    ]
+}
