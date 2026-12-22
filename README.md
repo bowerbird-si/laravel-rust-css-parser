@@ -1,7 +1,7 @@
 # laravel-rust-css-parser
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-css-parser/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-css-parser/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/css-parser/) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20263%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-css-parser/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-css-parser/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-css-parser?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-css-parser) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-css-parser?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-css-parser) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20263%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`sabberworm/php-css-parser`](https://github.com/MyIntervals/PHP-CSS-Parser): CSS parser, AST, mutation, and `OutputFormat` renderer with bounded limits.
@@ -12,7 +12,7 @@ It reproduces the parse trees, rendered CSS, selector specificity, and strict-mo
 
 ```toml
 [dependencies]
-laravel-rust-css-parser = { git = "https://github.com/bowerbird-si/laravel-rust-css-parser" }
+laravel-rust-css-parser = "0.1"
 ```
 
 ```rust

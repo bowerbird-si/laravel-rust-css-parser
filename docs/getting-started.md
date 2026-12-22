@@ -12,13 +12,13 @@ Install `laravel-rust-css-parser`, parse a CSS stylesheet into a typed AST, muta
 Add the adapter crate from Git before the first crates.io release:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-css-parser laravel-rust-css-parser
+cargo add laravel-rust-css-parser
 ```
 
 For framework-free projects, add only the core crate:
 
 ```shellscript
-cargo add --git https://github.com/bowerbird-si/laravel-rust-css-parser laravel-rust-css-parser-core
+cargo add laravel-rust-css-parser-core
 ```
 
 ## Parse, mutate, and render a stylesheet

@@ -1,6 +1,6 @@
 tagline = "Rust port of sabberworm/php-css-parser: CSS parser, AST, mutation, and OutputFormat renderer."
 lead = "Parses CSS stylesheets in lenient and strict modes into a typed AST covering selectors with specificity, declarations, at-rules, values, colors, calc expressions, and comments. Mutates rules and renders compact, pretty, or custom CSS with bounded input, depth, and node limits. Verified against 112 PHP-generated fixtures."
-install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-css-parser laravel-rust-css-parser"
+install = "cargo add laravel-rust-css-parser"
 
 [[feature]]
 title = "Lenient and strict CSS parser"

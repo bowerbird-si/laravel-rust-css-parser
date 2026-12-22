@@ -6,6 +6,8 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-22
+
 ### Added
 
 - Framework-free `laravel-rust-css-parser-core` crate porting `sabberworm/php-css-parser` v9.5.0:
