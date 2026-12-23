@@ -16,7 +16,7 @@ authors.workspace = true
 
 [dependencies]
 laravel-rust.workspace = true
-laravel-rust-css-parser-core = { version = "0.1.0", path = "../laravel-rust-css-parser-core" }
+laravel-rust-css-parser-core = { version = "0.2.0", path = "../laravel-rust-css-parser-core" }
 thiserror.workspace = true
 
 [dev-dependencies]

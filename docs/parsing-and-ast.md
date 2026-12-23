@@ -57,7 +57,7 @@ Each `Selector` is an alternating list of `SelectorComponent::Compound(CompoundS
 
 Declaration values are represented by the `Value` enum:
 
-- `Value::Size(Size)`: numeric values with optional absolute, relative, or non-size units (`px`, `rem`, `%`, `deg`, `ms`, `Hz`, and others).
+- `Value::Size(Size)`: numeric values with optional absolute, relative, or non-size units (`px`, `rem`, `%`, `deg`, `ms`, `Hz`, and others). A size renders as PHP renders it with its default `precision` setting of 14 significant digits; a PHP installation with another `precision` value renders sizes differently.
 - `Value::Color(Color)`: parsed from `#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`, or `rgb()`/`rgba()`/`hsl()`/`hsla()` in legacy comma or CSS Color 4 space/`/` syntax (including `none`). Color functions containing `var(...)` fall back to `Value::Function`.
 - `Value::String(CssString)` and `Value::Url(CssUrl)`: quoted/unquoted strings and `url(...)` references stored purely as data.
 - `Value::Function(CssFunction)` and `Value::CalcFunction(CalcFunction)`: generic functions (`linear-gradient()`, `clamp()`, `var()`, `oklch()`) and `calc(...)` expressions.

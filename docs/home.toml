@@ -23,7 +23,7 @@ title = "Bounded untrusted CSS parsing"
 text = "Enforces ParserLimits on input size, nesting depth, total AST nodes, and values per declaration. Never fetches @import or url() targets."
 
 [[feature]]
-title = "Framework-free core plus Laravel 0.4 adapter"
+title = "Framework-free core plus Laravel 0.5 adapter"
 text = "Use laravel-rust-css-parser-core standalone or register CssParserServiceProvider for typed CSS_PARSER_* config and container-bound CssParserService."
 
 [[example]]
