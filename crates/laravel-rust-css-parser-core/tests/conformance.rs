@@ -14,6 +14,11 @@ use laravel_rust_css_parser_core::{
 use serde_json::{Value as JsonValue, json};
 
 fn fixture_path(group: &str) -> PathBuf {
+    if matches!(group, "random" | "differences")
+        && let Some(path) = std::env::var_os("CSS_COMPARISON_DIR")
+    {
+        return PathBuf::from(path).join(format!("{group}.json"));
+    }
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../conformance/fixtures")
         .join(format!("{group}.json"))
@@ -1422,5 +1427,26 @@ fn conformance_differences() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn conformance_random() {
+    if std::env::var_os("CSS_COMPARISON_DIR").is_some() {
+        run_group("random");
+    }
+}
+
+#[test]
+fn specificity_folds_only_ascii() {
+    for (selector, score) in [
+        ("a:viſited", 1),
+        ("a:VISITED", 11),
+        ("a::ſelection", 1),
+        ("a:linK", 1),
+        (".ſ", 0),
+        ("#a:FOCUS", 110),
+    ] {
+        assert_eq!(SpecificityCalculator::calculate(selector), score, "{selector}");
     }
 }

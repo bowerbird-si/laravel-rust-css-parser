@@ -86,7 +86,8 @@ Of the abilities in [`parity.toml`](parity.toml), all but four are covered with 
 - **Byte-encoded inputs:** `Parser::new` takes UTF-8 text; `Parser::from_bytes` decodes a byte buffer with a leading `@charset` rule or the default charset. PHP reads the text in the charset that the default charset setting or an `@charset` rule names, wherever that rule appears. The port keeps the text it was given and treats the rule as data.
 - **Dense lists after `remove`:** a PHP list keeps a gap where an item was removed, and `replace()` and `insertBefore()` then act on a later item or append. The port's lists are dense, so both act on the item they are given.
 - **Searching after a rename:** PHP files each declaration under the property name it was added with and keeps searching by that name, so a declaration renamed with `setPropertyName()` is still found and removed under its old name. The port searches by the current property name.
-- **Text is always read as characters:** with multibyte support off, PHP reads single bytes: it counts positions in bytes and fails with a `RuntimeException` on most input that is not ASCII. The port keeps reading characters; the setting only limits case folding and whitespace to ASCII.
+- **Number formatting:** `Size` uses PHP’s default `precision=14`. Other PHP settings can change the rendered digits.
+- **Text is always read as characters:** with multibyte support off, PHP reads single bytes: it counts positions and quoted error snippets in bytes and fails with a `RuntimeException` on most input that is not ASCII. The port keeps reading characters; the setting only limits case folding and whitespace to ASCII.
 - **Inputs that fail inside PHP:** where PHP itself stops with a `TypeError` or a `ValueError` (an `@namespace` rule whose prefix or URL is a number, a colour or a function; an `@charset` rule that names no known encoding), the port parses on or returns a typed parse error.
 
 ## Installation and configuration
@@ -103,7 +104,7 @@ Use `laravel-rust-css-parser-core` for framework-free projects or `laravel-rust-
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-41 tests · 263 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+44 tests · 263 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

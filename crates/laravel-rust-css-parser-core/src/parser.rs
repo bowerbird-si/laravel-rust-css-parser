@@ -2006,3 +2006,18 @@ fn decode_bytes(bytes: &[u8], charset: &str) -> Result<String, ParseError> {
     }
     Ok(decoded.into_owned())
 }
+
+#[test]
+fn inclusive_limits() {
+    let limits = ParserLimits::new()
+        .with_max_input_bytes(1)
+        .with_max_nodes(1)
+        .with_max_nesting_depth(1);
+    let settings = Settings::create().with_limits(limits);
+    assert!(Parser::from_bytes(b"a", settings.clone()).is_ok());
+    let mut state = ParserState::new("a", settings, 1);
+    assert!(state.bump_node().is_ok());
+    assert!(state.bump_node().is_err());
+    assert!(state.enter_nesting().is_ok());
+    assert!(state.enter_nesting().is_err());
+}

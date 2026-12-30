@@ -72,3 +72,15 @@ Every ability in [`parity.toml`](../parity.toml) is covered by PHP 8.5 fixtures;
 - **Multibyte support off:** PHP then reads single bytes, counts positions in bytes and fails with a `RuntimeException` on most input that is not ASCII. The port still reads characters; the setting only limits case folding and whitespace to ASCII.
 - **Inputs that fail inside PHP:** where PHP stops with a `TypeError` or a `ValueError`, the port parses on or returns a `ParseError`. That is an `@namespace` rule whose prefix or URL is a number, a colour or a function, and an `@charset` rule that names no known encoding.
 - **Deprecated `Rule` names:** the `addRule`, `getRules`, `getRulesAssoc`, `setRules`, `removeRule`, `removeMatchingRules` and `removeAllRules` aliases and the `Rule` type are still there as `add_rule`, `rules`, `rules_assoc`, `set_rules`, `remove_rule`, `remove_matching_rules` and `remove_all_rules`.
+
+## Comparing output
+
+Size rendering assumes PHP's default `precision=14`. Set it to 14 when comparing rendered numbers.
+With multibyte support off, PHP counts positions and quoted error snippets in bytes. Both ports
+count characters, so a five-character snippet can contain more than five bytes.
+
+Go accepts 10 MiB and counts up to 200,000 elements across the document. Rust accepts 4 MiB,
+counts up to 100,000 nodes and allows 4,096 values per declaration. Both default to depth 64.
+The parsers count different units. Go counts individual components in one budget, while Rust
+also tracks declaration length separately. Keep the existing defaults when upgrading, or set
+explicit limits if the same stylesheet has to pass both parsers.
